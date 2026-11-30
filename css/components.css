@@ -351,7 +351,7 @@
 
 /* ---------- Project detail page ---------- */
 .project-page { padding-block: var(--space-4) var(--space-12); }
-.project-page[hidden] { display: none; }
+.project-page[hidden]:not(#project-page) { display: none; }
 .breadcrumb { margin: var(--space-4) 0 var(--space-6); font-size: var(--text-base); }
 .breadcrumb a { color: var(--color-text); }
 .project-major { display: flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-6); font-weight: 600; }
@@ -604,3 +604,8 @@ span.pill { cursor: default; }
 .submit-gate p { margin: 0 0 var(--space-6); color: var(--color-text-muted); font-size: 1.125rem; }
 .submit-gate__actions { display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: center; }
 .submit-gate .button--secondary { display: inline-block; padding: var(--space-3) var(--space-8); border-radius: 999px; text-decoration: none; font-weight: 600; }
+
+/* pages that fill in after loading keep their height, so the footer does not jump down */
+#projects, .project-page, #profile-page { min-height: 70vh; }
+#project-page[hidden] { display: block; visibility: hidden; }   /* keeps its height while loading */
+body:has(#project-page[hidden]) .site-footer { visibility: hidden; }   /* no footer jump while the project loads */
