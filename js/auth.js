@@ -1,19 +1,22 @@
 // Demo login for the browser only. No server, and passwords are never saved or sent anywhere.
 const USER_KEY = "lagccStudioUser";
 
-// Where to go after logging in or signing up: ?next=submit.html (only a plain page name on this site)
+// Where to go after logging in or signing up: ?next=submit.html or ?next=project.html%3Fid%3Dproj-005
+// (only a page on this site, optionally with simple ?id=... style parameters)
+const NEXT_PATTERN = /^[a-z-]+\.html(\?[\w=&.%-]*)?$/;
+
 function nextPage() {
   const next = new URLSearchParams(window.location.search).get("next") || "";
-  return /^[a-z-]+\.html$/.test(next) ? next : "index.html";
+  return NEXT_PATTERN.test(next) ? next : "index.html";
 }
 
 // Keep ?next= when moving between the login and sign-up pages
 function keepNext() {
   const next = new URLSearchParams(window.location.search).get("next");
-  if (!/^[a-z-]+\.html$/.test(next || "")) return;
+  if (!NEXT_PATTERN.test(next || "")) return;
   document.querySelectorAll('a[href="login.html"], a[href="signup.html"]').forEach(function (link) {
     if (link.closest(".site-header")) return;
-    link.href = link.getAttribute("href") + "?next=" + next;
+    link.href = link.getAttribute("href") + "?next=" + encodeURIComponent(next);
   });
 }
 
@@ -144,6 +147,61 @@ function setupHeaderLink() {
       window.location.reload();
     });
   }
+}
+
+// Used before actions that need an account (like a project). Returns true when someone is logged in.
+// If not, opens a popup with Log in / Sign up links that come back to this page afterwards.
+let loginPopup = null;
+
+function requireLogin(action) {
+  if (getUser()) return true;
+  if (typeof HTMLDialogElement === "undefined") {
+    window.location.href = "login.html?next=" + encodeURIComponent(window.location.pathname.split("/").pop() + window.location.search);
+    return false;
+  }
+  if (!loginPopup) {
+    loginPopup = document.createElement("dialog");
+    loginPopup.className = "login-popup";
+    loginPopup.setAttribute("aria-labelledby", "login-popup-title");
+    loginPopup.addEventListener("click", function (event) { if (event.target === loginPopup) loginPopup.close(); });
+    document.body.appendChild(loginPopup);
+  }
+  const page = window.location.pathname.split("/").pop() || "index.html";
+  const next = NEXT_PATTERN.test(page + window.location.search) ? "?next=" + encodeURIComponent(page + window.location.search) : "";
+  loginPopup.textContent = "";
+  const box = document.createElement("div");
+  box.className = "login-popup__box";
+  const icon = document.createElement("div");
+  icon.className = "login-popup__icon";
+  icon.setAttribute("aria-hidden", "true");
+  icon.innerHTML = '<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M12 21s-7.5-4.7-9.6-9.8C.9 7.7 3 4 6.6 4c2 0 3.7 1.1 5.4 3.1C13.7 5.1 15.4 4 17.4 4 21 4 23.1 7.7 21.6 11.2 19.500 16.300 12 21 12 21Z"/></svg>';   // fixed icon, no user data
+  const title = document.createElement("h2");
+  title.id = "login-popup-title";
+  title.textContent = "Log in to " + action;
+  const text = document.createElement("p");
+  text.textContent = "You need a STUDIO account for this. It only takes a minute.";
+  const actions = document.createElement("div");
+  actions.className = "login-popup__actions";
+  const login = document.createElement("a");
+  login.className = "about-button";
+  login.href = "login.html" + next;
+  login.textContent = "Log in";
+  const signup = document.createElement("a");
+  signup.className = "button button--secondary";
+  signup.href = "signup.html" + next;
+  signup.textContent = "Sign up";
+  const cancel = document.createElement("button");
+  cancel.type = "button";
+  cancel.className = "login-popup__close";
+  cancel.setAttribute("aria-label", "Close");
+  cancel.textContent = "\u00d7";
+  cancel.addEventListener("click", function () { loginPopup.close(); });
+  actions.append(login, signup);
+  box.append(cancel, icon, title, text, actions);
+  loginPopup.appendChild(box);
+  loginPopup.showModal();
+  login.focus();
+  return false;
 }
 
 setupShowButtons();
