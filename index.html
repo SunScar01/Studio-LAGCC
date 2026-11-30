@@ -98,18 +98,35 @@
             </select>
           </div>
         </div>
-        <div class="chips" role="group" aria-label="Filter by category">
-          <button class="chip" type="button" data-category="All" aria-pressed="true">All Projects</button>
-          <button class="chip" type="button" data-category="Game Design" aria-pressed="false">Game Design</button>
-          <button class="chip" type="button" data-category="Art &amp; Design" aria-pressed="false">Art &amp; Design</button>
-          <button class="chip" type="button" data-category="Technology" aria-pressed="false">Technology</button>
-          <button class="chip" type="button" data-category="Finance" aria-pressed="false">Finance</button>
-          <button class="chip" type="button" data-category="Engineering" aria-pressed="false">Engineering</button>
-          <button class="chip" type="button" data-category="Business" aria-pressed="false">Business</button>
-          <button class="chip" type="button" data-category="Healthcare" aria-pressed="false">Healthcare</button>
-          <button class="chip" type="button" data-category="Education" aria-pressed="false">Education</button>
-          <button class="chip" type="button" data-category="Science" aria-pressed="false">Science</button>
-          <button class="chip" type="button" data-category="Interactive Media" aria-pressed="false">Interactive Media</button>
+        <div class="filter-bar">
+          <button class="filter-button" type="button" id="filter-toggle" aria-expanded="false" aria-controls="filter-panel">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="7" r="2" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="17" r="2" stroke="currentColor" stroke-width="2"/></svg>
+            Filter<span class="filter-button__count" id="filter-count" hidden></span>
+          </button>
+          <div class="chips" role="group" aria-label="Filter by category">
+            <button class="chip" type="button" data-category="All" aria-pressed="true">All Projects</button>
+            <button class="chip" type="button" data-category="Game Design" aria-pressed="false">Game Design</button>
+            <button class="chip" type="button" data-category="Art &amp; Design" aria-pressed="false">Art &amp; Design</button>
+            <button class="chip" type="button" data-category="Technology" aria-pressed="false">Technology</button>
+            <button class="chip" type="button" data-category="Finance" aria-pressed="false">Finance</button>
+            <button class="chip" type="button" data-category="Engineering" aria-pressed="false">Engineering</button>
+            <button class="chip" type="button" data-category="Business" aria-pressed="false">Business</button>
+            <button class="chip" type="button" data-category="Healthcare" aria-pressed="false">Healthcare</button>
+            <button class="chip" type="button" data-category="Education" aria-pressed="false">Education</button>
+            <button class="chip" type="button" data-category="Science" aria-pressed="false">Science</button>
+            <button class="chip" type="button" data-category="Interactive Media" aria-pressed="false">Interactive Media</button>
+          </div>
+        </div>
+        <div class="filter-panel" id="filter-panel" role="group" aria-label="More filters" hidden>
+          <div class="filter-panel__field">
+            <label for="tool-select">Tool</label>
+            <select id="tool-select" class="sort__select"><option value="">All tools</option></select>
+          </div>
+          <div class="filter-panel__field">
+            <label for="major-select">Major</label>
+            <select id="major-select" class="sort__select"><option value="">All majors</option></select>
+          </div>
+          <button class="button button--secondary" type="button" id="filter-reset">Reset filters</button>
         </div>
         <p class="active-filter" id="major-filter" hidden>Major: <strong id="major-name"></strong>
           <button class="active-filter__clear" type="button" id="major-clear" aria-label="Clear major filter">&times;</button></p>
