@@ -87,6 +87,7 @@
       recommended: false
     };
     renderProjects([project], $("preview-grid"));
+    $("preview-grid").querySelectorAll(".stat--like").forEach(function (button) { button.disabled = true; });   // just a preview
     const list = $("preview-list");
     list.textContent = "";
     addRow(list, "Description", $("f-desc").value.trim());
