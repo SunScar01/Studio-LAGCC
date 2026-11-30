@@ -18,6 +18,12 @@ function renderProjects(projects, grid, append) {
       saveButton.setAttribute("aria-pressed", String(toggleBookmark(project.id)));
     });
 
+    // the picture link repeats the title link, so keyboard and screen reader users skip it
+    const imageLink = card.querySelector(".project-card__media > a");
+    imageLink.href = url;
+    imageLink.tabIndex = -1;
+    imageLink.setAttribute("aria-hidden", "true");
+
     const image = card.querySelector(".project-card__image");
     image.src = project.thumbnail;
     image.onerror = () => { image.src = "assets/images/no-image.svg"; };
