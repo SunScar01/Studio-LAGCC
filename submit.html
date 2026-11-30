@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Submit your project to LAGCC STUDIO in four short steps.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <title>Submit a Project | LAGCC STUDIO</title>
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/styles.css">
@@ -151,13 +153,15 @@
       <section class="step-panel step-done" id="panel-4" aria-labelledby="legend-4" hidden>
         <h2 id="legend-4" tabindex="-1">Thanks, <span id="done-name"></span>!</h2>
         <p>Your project &#8220;<strong id="done-title"></strong>&#8221; is ready.</p>
-        <p class="step-done__demo">This is a demo, so nothing was uploaded, saved or sent yet.</p>
+        <p class="step-done__demo">Demo: your project is saved in this browser only, so other people can&#8217;t see it yet.</p>
         <div class="step-done__actions">
-          <a class="about-button" href="index.html">Back to home</a>
+          <a class="about-button" id="done-view" href="index.html">View your project</a>
+          <a class="button button--secondary" href="my-profile.html">Go to my profile</a>
           <button class="button button--secondary" type="button" id="submit-another">Submit another project</button>
         </div>
       </section>
 
+      <p class="field__error" id="save-error" role="alert"></p>
       <div class="form-actions" id="form-actions">
         <button class="button button--secondary" type="button" id="btn-back" hidden>Back</button>
         <button class="submit-button" type="submit" id="btn-next">Next</button>
