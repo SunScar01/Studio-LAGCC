@@ -144,7 +144,9 @@
       show(4);
     } catch (problem) {
       console.error(problem);
-      error.textContent = "Could not save your project in this browser. Try a smaller image, or free up space and try again.";
+      error.textContent = problem.message === "storage full"
+        ? "Could not save your project in this browser. Try a smaller image, or free up space and try again."
+        : "Something went wrong while saving (" + problem.message + "). Reload the page and try again.";
     } finally {
       button.disabled = false;
     }
