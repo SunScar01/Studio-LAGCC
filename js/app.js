@@ -19,6 +19,7 @@ let allProjects = [];
 let currentCategory = "All";
 let currentQuery = "";
 let currentMajor = "";
+let currentTool = "";
 let currentSort = "trending";
 const PAGE_SIZE = 8;                                             // first screen
 const SCROLL_BATCH = 4;                                          // cards added each time the page end comes into view
@@ -51,9 +52,42 @@ function setupInfiniteScroll() {
   observer.observe(wrap);
 }
 
+// Fills the Tool and Major dropdowns from the projects, most used first, with how many projects use each
+function fillSelect(select, values, current) {
+  const counts = new Map();
+  for (const value of values) counts.set(value, (counts.get(value) || 0) + 1);
+  const names = [...counts.keys()].sort(function (a, b) { return counts.get(b) - counts.get(a) || a.localeCompare(b); });
+  select.length = 1;                                              // keep the "All ..." option
+  for (const name of names) {
+    const option = document.createElement("option");
+    option.value = name;
+    option.textContent = name + " (" + counts.get(name) + ")";
+    select.appendChild(option);
+  }
+  const match = names.find(function (name) { return name.toLowerCase() === current.toLowerCase(); });
+  select.value = match || "";
+  return match || "";                                             // unknown value in the address: ignored
+}
+
+function fillFilterMenus(projects) {
+  const toolSelect = document.getElementById("tool-select");
+  const majorSelect = document.getElementById("major-select");
+  if (!toolSelect || !majorSelect) return;
+  currentTool = fillSelect(toolSelect, projects.flatMap(function (p) { return p.tools || []; }), currentTool);
+  currentMajor = fillSelect(majorSelect, projects.map(function (p) { return p.major; }), currentMajor);
+}
+
+function updateFilterButton() {
+  const count = document.getElementById("filter-count");
+  if (!count) return;
+  const active = (currentTool ? 1 : 0) + (currentMajor ? 1 : 0);
+  count.textContent = active;
+  count.hidden = active === 0;
+}
+
 function updateGallery(append) {
   const grid = document.getElementById("project-grid");
-  const results = sortProjects(filterProjects(allProjects, currentCategory, currentQuery, currentMajor), currentSort);
+  const results = sortProjects(filterProjects(allProjects, currentCategory, currentQuery, currentMajor, currentTool), currentSort);
   const shown = results.slice(0, visibleCount);                  // scrolling to the end raises visibleCount
   const alreadyShown = append ? grid.children.length : 0;
 
@@ -68,10 +102,13 @@ function updateGallery(append) {
   document.getElementById("major-name").textContent = currentMajor;
 
   if (results.length === 0) {
-    const what = currentQuery ? "\u201c" + currentQuery + "\u201d" : (currentMajor || currentCategory);
+    const what = currentQuery ? "\u201c" + currentQuery + "\u201d" : (currentTool || currentMajor || currentCategory);
     document.getElementById("no-results-text").textContent = "No projects match " + what + ".";
   }
 
+  updateFilterButton();
+  const majorBox = document.getElementById("major-select");
+  if (majorBox) majorBox.value = currentMajor;
   saveToUrl();
 }
 
@@ -80,6 +117,7 @@ function saveToUrl() {
   if (currentCategory !== "All") params.set("category", currentCategory);
   if (currentQuery) params.set("q", currentQuery);
   if (currentMajor) params.set("major", currentMajor);
+  if (currentTool) params.set("tool", currentTool);
   const text = params.toString();
   history.replaceState(null, "", text ? "?" + text : window.location.pathname);   // refresh keeps the filters
 }
@@ -103,6 +141,9 @@ function scrollToResults() {
   if (!section || section.getBoundingClientRect().top < 120) return;
   section.scrollIntoView({ block: "start", behavior: "instant" });                    // instant: the grid changes with every key, so a smooth scroll keeps getting cut off
 }
+
+function currentToolFromUrl() { return new URLSearchParams(window.location.search).get("tool"); }
+function currentMajorFromUrl() { return new URLSearchParams(window.location.search).get("major"); }
 
 function setupFilters() {
   const search = document.getElementById("site-search");
@@ -140,6 +181,39 @@ function setupFilters() {
 
   setupInfiniteScroll();
 
+  const toolSelect = document.getElementById("tool-select");     // only on the collections page
+  if (toolSelect) {
+    toolSelect.addEventListener("change", function () {
+      currentTool = toolSelect.value;
+      visibleCount = PAGE_SIZE;
+      updateGallery();
+    });
+  }
+
+  const majorSelect = document.getElementById("major-select");
+  const toggle = document.getElementById("filter-toggle");
+  if (majorSelect && toggle) {
+    const panel = document.getElementById("filter-panel");
+    toggle.addEventListener("click", function () {
+      const open = panel.hidden;
+      panel.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+    majorSelect.addEventListener("change", function () {
+      currentMajor = majorSelect.value;
+      visibleCount = PAGE_SIZE;
+      updateGallery();
+    });
+    document.getElementById("filter-reset").addEventListener("click", function () {
+      currentTool = "";
+      currentMajor = "";
+      toolSelect.value = "";
+      visibleCount = PAGE_SIZE;
+      updateGallery();
+    });
+    if (currentToolFromUrl() || currentMajorFromUrl()) { panel.hidden = false; toggle.setAttribute("aria-expanded", "true"); }
+  }
+
   document.getElementById("major-clear").addEventListener("click", function () {
     currentMajor = "";
     visibleCount = PAGE_SIZE;
@@ -150,6 +224,8 @@ function setupFilters() {
     search.value = "";
     currentQuery = "";
     currentMajor = "";
+    currentTool = "";
+    if (toolSelect) toolSelect.value = "";
     setCategory("All");
     updateGallery();
   });
@@ -163,6 +239,7 @@ function setupFilters() {
   setCategory(known ? wanted : "All");
   currentQuery = (params.get("q") || "").trim();
   currentMajor = (params.get("major") || "").trim();
+  currentTool = (params.get("tool") || "").trim();
   search.value = currentQuery;
 }
 
@@ -178,6 +255,7 @@ async function init() {
     }
 
     allProjects = projects;
+    fillFilterMenus(projects);
     updateGallery();
 
     if (window.location.search && !hasScrolledToResults) {       // arrived from the menu or a search: show the results, not the hero
