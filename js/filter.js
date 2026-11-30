@@ -22,19 +22,25 @@ function matchesMajor(project, major) {
   return major === "" || project.major.toLowerCase() === major.toLowerCase();   // "" means any major
 }
 
-function filterProjects(projects, category, query, major) {
+function matchesTool(project, tool) {
+  return !tool || (project.tools || []).some(function (name) { return name.toLowerCase() === tool.toLowerCase(); });
+}
+
+function filterProjects(projects, category, query, major, tool) {
   return projects.filter(function (project) {
-    return matchesCategory(project, category) && matchesQuery(project, query) && matchesMajor(project, major || "");
+    return matchesCategory(project, category) && matchesQuery(project, query) && matchesMajor(project, major || "") && matchesTool(project, tool || "");
   });
 }
 
-// Returns a sorted copy. "Trending" uses likes for now (we have no weekly numbers).
+// Returns a sorted copy: "likes", "views", "comments" (most discussed) or "recent".
 function sortProjects(projects, mode) {
   const copy = projects.slice();
-  if (mode === "newest") {
+  if (mode === "recent") {
     copy.sort(function (a, b) { return b.date.localeCompare(a.date); });          // dates are YYYY-MM-DD
   } else if (mode === "comments") {
     copy.sort(function (a, b) { return (b.comments || []).length - (a.comments || []).length; });
+  } else if (mode === "views") {
+    copy.sort(function (a, b) { return (b.views || 0) - (a.views || 0); });
   } else {
     copy.sort(function (a, b) { return b.likes - a.likes; });
   }
