@@ -621,3 +621,13 @@ body:has(#project-page[hidden]) .site-footer { visibility: hidden; }   /* no foo
 /* sit on top of the first and last card (5 cards of 16% with a gap between) */
 .spotlight__arrow--prev { left: calc(10% - 2 * var(--space-8) + 10px); }
 .spotlight__arrow--next { right: calc(10% - 2 * var(--space-8) + 10px); }
+
+
+/* arrows only show while the mouse is over the spotlight (or a key focuses them) */
+@media (hover: hover) {
+  .spotlight__arrow { opacity: 0; pointer-events: none; }
+  .spotlight__stage:hover .spotlight__arrow,
+  .spotlight__stage:focus-within .spotlight__arrow { opacity: 1; pointer-events: auto; }
+  .spotlight__stage:hover .spotlight__arrow:disabled,
+  .spotlight__stage:focus-within .spotlight__arrow:disabled { opacity: 0.35; }
+}
