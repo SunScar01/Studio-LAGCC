@@ -1,4 +1,4 @@
-// Submit a project: 4 steps (Information, Upload, Preview, Submit).
+// Saves the submitted project in this browser (localStorage) only. Needs auth.js, data.js, bookmarks.js and cards.js.
 // Demo only: nothing is uploaded, saved or sent. Needs auth.js, bookmarks.js and cards.js.
 (function () {
   const $ = function (id) { return document.getElementById(id); };
@@ -93,6 +93,63 @@
     addRow(list, "Project link", $("f-link").value.trim() || "None");
   }
 
+  // Shrinks the chosen image so it fits in browser storage (800 px wide JPEG, about 60 KB)
+  function shrinkImage(file) {
+    return new Promise(function (resolve, reject) {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = function () {
+        const scale = Math.min(1, 800 / img.width);
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        resolve(canvas.toDataURL("image/jpeg", 0.8));
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("Could not read the image")); };
+      img.src = url;
+    });
+  }
+
+  async function saveProject() {
+    const button = $("btn-next");
+    const error = $("save-error");
+    error.textContent = "";
+    button.disabled = true;
+    try {
+      const thumbnail = await shrinkImage($("f-thumb").files[0]);
+      const name = $("f-name").value.trim();
+      const project = {
+        id: "local-" + Date.now(),
+        title: $("f-title").value.trim(),
+        creator: name,
+        creatorEmail: user.email,
+        major: $("f-major").value.trim(),
+        category: $("f-category").value,
+        tools: [],
+        description: $("f-desc").value.trim(),
+        thumbnail: thumbnail,
+        projectUrl: $("f-link").value.trim(),
+        date: new Date().toISOString().slice(0, 10),
+        likes: 0,
+        recommended: false,
+        images: [],
+        comments: [],
+        team: [{ name: name, role: "" }],
+        submitted: true
+      };
+      if (!addSubmission(project)) throw new Error("storage full");
+      $("done-view").href = "project.html?id=" + encodeURIComponent(project.id);
+      show(4);
+    } catch (problem) {
+      console.error(problem);
+      error.textContent = "Could not save your project in this browser. Try a smaller image, or free up space and try again.";
+    } finally {
+      button.disabled = false;
+    }
+  }
+
   function show(n) {
     step = n;
     for (let i = 1; i <= 4; i++) $("panel-" + i).hidden = i !== n;
@@ -121,7 +178,7 @@
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
-    if (step === 3) { show(4); return; }
+    if (step === 3) { saveProject(); return; }
     if (!validateStep(step)) return;
     show(step + 1);
   });
@@ -145,6 +202,14 @@
     if (!file) return;
     if (IMAGE_TYPES.indexOf(file.type) === -1 || file.size > MAX_IMAGE) { validateStep(2); return; }
     thumbUrl = URL.createObjectURL(file);
+    // a file can have the right extension but not be a real image
+    preview.onerror = function () {
+      URL.revokeObjectURL(thumbUrl);
+      thumbUrl = "";
+      preview.hidden = true;
+      $("f-thumb").value = "";
+      setError("thumb", "That file is not a readable image. Choose a PNG, JPG or WebP.");
+    };
     preview.src = thumbUrl;
     preview.hidden = false;
     setError("thumb", "");
