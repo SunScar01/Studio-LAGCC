@@ -54,6 +54,7 @@
   function windowList() { return pool.slice(start, start + SHOWN); }
 
   function updateArrows() {
+    if (!prev || !next) return;                    // index.html without the arrow buttons
     const hide = narrow.matches || pool.length <= SHOWN;
     prev.hidden = hide;
     next.hidden = hide;
@@ -72,7 +73,8 @@
     const target = start + direction;
     if (busy || target < 0 || target + SHOWN > pool.length) return;
     start = target;
-    document.getElementById("spotlight-status").textContent = "Showing projects " + (start + 1) + " to " + (start + SHOWN);
+    const status = document.getElementById("spotlight-status");
+    if (status) status.textContent = "Showing projects " + (start + 1) + " to " + (start + SHOWN);
     if (reduceMotion.matches) { render(); return; }
     busy = true;
     const old = track.querySelectorAll("li");
@@ -91,8 +93,10 @@
     };
   }
 
-  prev.addEventListener("click", function () { go(-1); });
-  next.addEventListener("click", function () { go(1); });
+  if (prev && next) {
+    prev.addEventListener("click", function () { go(-1); });
+    next.addEventListener("click", function () { go(1); });
+  }
   narrow.addEventListener("change", render);
 
   // swipe left / right with a finger on a tablet
