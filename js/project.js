@@ -37,6 +37,15 @@
     $("project-title").textContent = project.title;
     $("views-count").textContent = (project.views || 0).toLocaleString("en-US");
     $("like-count").textContent = project.likes;
+    const likeButton = $("like-pill");
+    likeButton.setAttribute("aria-pressed", String(isLiked(project.id)));
+    likeButton.addEventListener("click", function () {
+      if (!requireLogin("like projects")) return;
+      const liked = toggleLike(project.id);
+      if (liked !== (likeButton.getAttribute("aria-pressed") === "true")) project.likes += liked ? 1 : -1;
+      likeButton.setAttribute("aria-pressed", String(liked));
+      $("like-count").textContent = project.likes;
+    });
 
     const team = project.team && project.team.length ? project.team : [{ name: project.creator, role: project.role || "" }];
     const creator = $("creator-link");
