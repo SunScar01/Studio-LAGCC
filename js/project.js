@@ -35,6 +35,7 @@
     $("crumb-title").textContent = project.title;
     $("project-major").textContent = project.major;
     $("project-title").textContent = project.title;
+    $("views-count").textContent = (project.views || 0).toLocaleString("en-US");
     $("like-count").textContent = project.likes;
 
     const team = project.team && project.team.length ? project.team : [{ name: project.creator, role: project.role || "" }];
