@@ -1,5 +1,10 @@
 // Draws project cards into a grid. Used by the gallery (app.js) and the profile pages.
 // Needs bookmarks.js loaded first.
+// 1234 -> "1.2k"
+function formatCount(number) {
+  return number >= 1000 ? (number / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(number);
+}
+
 function renderProjects(projects, grid, append) {
   const template = document.getElementById("project-card-template");
 
@@ -42,6 +47,8 @@ function renderProjects(projects, grid, append) {
     tag.textContent = project.recommended ? "Featured" : project.category;
     tag.classList.toggle("project-card__tag--featured", Boolean(project.recommended));
 
+    const views = card.querySelector(".js-views");
+    if (views) views.textContent = formatCount(project.views || 0);
     card.querySelector(".js-likes").textContent = project.likes;
     card.querySelector(".js-comments").textContent = (project.comments || []).length;
 
