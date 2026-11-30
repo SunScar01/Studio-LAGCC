@@ -625,9 +625,9 @@ body:has(#project-page[hidden]) .site-footer { visibility: hidden; }   /* no foo
 
 /* arrows only show while the mouse is over the spotlight (or a key focuses them) */
 @media (hover: hover) {
-  .spotlight__arrow { opacity: 0; pointer-events: none; }
+  .spotlight__arrow, .spotlight__arrow:disabled { opacity: 0; pointer-events: none; }
   .spotlight__stage:hover .spotlight__arrow,
-  .spotlight__stage:focus-within .spotlight__arrow { opacity: 1; pointer-events: auto; }
+  .spotlight__stage:has(.spotlight__arrow:focus-visible) .spotlight__arrow { opacity: 1; pointer-events: auto; }
   .spotlight__stage:hover .spotlight__arrow:disabled,
-  .spotlight__stage:focus-within .spotlight__arrow:disabled { opacity: 0.35; }
+  .spotlight__stage:has(.spotlight__arrow:focus-visible) .spotlight__arrow:disabled { opacity: 0.35; }
 }
