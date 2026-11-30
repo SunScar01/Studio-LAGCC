@@ -49,7 +49,17 @@ function renderProjects(projects, grid, append) {
 
     const views = card.querySelector(".js-views");
     if (views) views.textContent = formatCount(project.views || 0);
-    card.querySelector(".js-likes").textContent = project.likes;
+    const likes = card.querySelector(".js-likes");
+    likes.textContent = project.likes;
+    const likeButton = card.querySelector(".stat--like");
+    likeButton.setAttribute("aria-pressed", String(isLiked(project.id)));
+    likeButton.addEventListener("click", function () {
+      if (!requireLogin("like projects")) return;
+      const liked = toggleLike(project.id);
+      if (liked !== (likeButton.getAttribute("aria-pressed") === "true")) project.likes += liked ? 1 : -1;
+      likeButton.setAttribute("aria-pressed", String(liked));
+      likes.textContent = project.likes;
+    });
     card.querySelector(".js-comments").textContent = (project.comments || []).length;
 
     if (append) {                                       // new cards fade in one after another
