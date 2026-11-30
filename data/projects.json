@@ -17,10 +17,7 @@
     "date": "2026-07-26",
     "likes": 120,
     "recommended": true,
-    "images": [
-      "assets/thumbnails/project-001-2.png",
-      "assets/thumbnails/project-001-3.png"
-    ],
+    "images": [],
     "comments": [
       {
         "id": "c-001",
@@ -68,9 +65,7 @@
     "date": "2026-09-22",
     "likes": 96,
     "recommended": false,
-    "images": [
-      "assets/thumbnails/project-002-2.png"
-    ],
+    "images": [],
     "comments": [
       {
         "id": "c-001",
