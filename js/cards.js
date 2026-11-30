@@ -11,6 +11,7 @@ function renderProjects(projects, grid, append) {
     const url = "project.html?id=" + encodeURIComponent(project.id);
 
     card.querySelector(".project-card__media > a").href = url;
+    card.firstElementChild.dataset.projectId = project.id;   // the hover preview looks the project up by this
 
     const saveButton = card.querySelector(".project-card__tools .icon-button[aria-pressed]");
     saveButton.setAttribute("aria-pressed", String(isBookmarked(project.id)));
