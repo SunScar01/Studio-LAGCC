@@ -198,6 +198,7 @@
       console.error(error);
     }
     if (!project) {
+      $("project-page").remove();                    // no placeholder, and the footer shows again
       $("project-missing").hidden = false;
       return;
     }
