@@ -616,5 +616,8 @@ body:has(#project-page[hidden]) .site-footer { visibility: hidden; }   /* no foo
 .spotlight__arrow:hover:not(:disabled) { background: var(--color-text); color: var(--color-bg); }
 .spotlight__arrow:disabled { opacity: 0.35; cursor: default; }
 .spotlight__arrow[hidden] { display: none; }
-.spotlight__arrow--prev { left: 0; }
-.spotlight__arrow--next { right: 0; }
+.spotlight__arrow { width: 40px; height: 40px; margin-top: -20px; border-color: transparent; background: rgba(255, 255, 255, 0.85); color: #111; backdrop-filter: blur(4px); }
+.spotlight__arrow:hover:not(:disabled) { background: var(--color-brand-red); color: #fff; }
+/* sit on top of the first and last card (5 cards of 16% with a gap between) */
+.spotlight__arrow--prev { left: calc(10% - 2 * var(--space-8) + 10px); }
+.spotlight__arrow--next { right: calc(10% - 2 * var(--space-8) + 10px); }
