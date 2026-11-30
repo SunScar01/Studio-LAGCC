@@ -133,6 +133,7 @@
         projectUrl: $("f-link").value.trim(),
         date: new Date().toISOString().slice(0, 10),
         likes: 0,
+        views: 0,
         recommended: false,
         images: [],
         comments: [],
