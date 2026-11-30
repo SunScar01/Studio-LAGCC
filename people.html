@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Meet the students behind the work on LAGCC STUDIO. Search by name or major and browse their projects.">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <title>Students | LAGCC STUDIO</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-logo" href="index.html"><img class="logo--light" src="assets/images/logo-horizontal.svg" alt="LAGCC STUDIO, home" width="162" height="46"><img class="logo--dark" src="assets/images/logo-horizontal-dark.svg" alt="LAGCC STUDIO, home" width="162" height="46"></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li class="nav-item"><a href="index.html#projects">Explore</a></li>
+          <li><a href="collections.html">Collections</a></li>
+          <li><a href="people.html" aria-current="page">Students</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+      <input class="site-search" id="site-search" type="search" placeholder="Search works, students" aria-label="Search projects">
+      <div class="site-actions">
+        <button class="icon-button icon-button--plain" type="button" id="theme-toggle" aria-label="Switch to dark theme">
+          <svg class="icon-moon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.3542 15.3542C19.3176 15.7708 18.1856 16.0001 17 16.0001C12.0294 16.0001 8 11.9706 8 7.00006C8 5.81449 8.22924 4.68246 8.64581 3.64587C5.33648 4.9758 3 8.21507 3 12.0001C3 16.9706 7.02944 21.0001 12 21.0001C15.785 21.0001 19.0243 18.6636 20.3542 15.3542Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" hidden><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <a class="header-avatar" id="profile-link" href="my-profile.html" aria-label="Your profile" hidden><svg class="avatar-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg><img id="header-avatar-img" src="" alt="" hidden></a>
+        <a href="login.html" id="auth-link">Log in</a>
+        <a class="button" href="signup.html" id="header-cta">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section section--featured" id="students">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h1>Students</h1>
+            <p class="section-sub" id="students-sub">Meet the people behind the work.</p>
+          </div>
+        </div>
+        <div class="filter-bar filter-bar--students">
+          <button class="filter-button" type="button" id="filter-toggle" aria-expanded="false" aria-controls="filter-panel">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="7" r="2" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="17" r="2" stroke="currentColor" stroke-width="2"/></svg>
+            Filter<span class="filter-button__count" id="filter-count" hidden></span>
+          </button>
+          <label class="visually-hidden" for="student-search">Search students by name or major</label>
+          <input class="student-search" id="student-search" type="search" placeholder="Search students by name or major" autocomplete="off">
+          <div class="sort">
+            <label for="sort-select">Sort by:</label>
+            <select id="sort-select" class="sort__select sort__select--bordered">
+              <option value="likes">Most Liked</option>
+              <option value="views">Most Viewed</option>
+              <option value="projects">Most Projects</option>
+              <option value="name">Name (A to Z)</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-panel" id="filter-panel" role="group" aria-label="More filters" hidden>
+          <div class="filter-panel__field">
+            <label for="major-select">Major</label>
+            <select id="major-select" class="sort__select"><option value="">All majors</option></select>
+          </div>
+          <button class="button button--secondary" type="button" id="filter-reset">Reset filters</button>
+        </div>
+        <div class="student-grid" id="student-grid"></div>
+        <p class="visually-hidden" id="result-count" role="status"></p>
+        <div class="load-more" id="load-more-wrap" hidden>
+          <button class="load-more__button" type="button" id="load-more">Load more students</button>
+        </div>
+        <div class="no-results" id="no-results" hidden>
+          <p class="no-results__title" id="no-results-text"></p>
+          <p>Try a different name or major.</p>
+          <button class="button button--secondary" type="button" id="clear-filters">Clear filters</button>
+        </div>
+        <section class="page-message" id="students-message" role="status" hidden>
+          <p class="page-message__title" id="students-message-title"></p>
+          <p id="students-message-text"></p>
+          <button class="button button--secondary" type="button" id="students-retry" hidden>Try Again</button>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <template id="student-card-template">
+    <article class="student-card">
+      <div class="student-card__work"></div>
+      <span class="student-card__avatar" aria-hidden="true"></span>
+      <div class="student-card__body">
+        <h2 class="student-card__name"><a class="js-name" href="#"></a></h2>
+        <p class="student-card__major js-major"></p>
+        <dl class="student-card__stats">
+          <div><dt>Projects</dt><dd class="js-projects"></dd></div>
+          <div><dt>Likes</dt><dd class="js-likes"></dd></div>
+          <div><dt>Views</dt><dd class="js-views"></dd></div>
+        </dl>
+        <a class="student-card__link js-link" href="#">View profile<span class="visually-hidden"> for <span class="js-link-name"></span></span> <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </article>
+  </template>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="site-logo" href="index.html"><img class="logo--light" src="assets/images/logo-horizontal.svg" alt="LAGCC STUDIO, home" width="140" height="40"><img class="logo--dark" src="assets/images/logo-horizontal-dark.svg" alt="LAGCC STUDIO, home" width="140" height="40"></a>
+          <p class="footer-brand__text">Student work from every major at LaGuardia Community College.</p>
+          <form class="footer-news" id="news-form" novalidate>
+            <label class="footer-news__label" for="news-email">Subscribe to monthly highlights</label>
+            <div class="footer-news__row">
+              <input id="news-email" type="email" placeholder="Enter your email" autocomplete="email" required>
+              <button class="button button--dark" type="submit">Join</button>
+            </div>
+            <p class="footer-news__status" id="news-status" role="status"></p>
+          </form>
+        </div>
+        <nav class="footer-col" aria-labelledby="footer-disciplines">
+          <h2 id="footer-disciplines">Disciplines</h2>
+          <ul>
+            <li><a href="index.html?q=graphic">Graphic Design</a></li>
+            <li><a href="index.html?category=Engineering">Engineering</a></li>
+            <li><a href="index.html?q=music">Music</a></li>
+            <li><a href="index.html?category=Art%20%26%20Design">Art</a></li>
+          </ul>
+        </nav>
+        <section class="footer-col" aria-labelledby="footer-campus">
+          <h2 id="footer-campus">Campus Location</h2>
+          <address>
+            <strong>LaGuardia Community College</strong>
+            31-10 Thomson Avenue<br>Long Island City, NY 11101
+          </address>
+          <a class="footer-link--accent" href="https://www.google.com/maps/search/?api=1&amp;query=31-10+Thomson+Avenue+Long+Island+City+NY+11101" target="_blank" rel="noopener noreferrer">Campus Maps &amp; Directions<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </section>
+        <nav class="footer-col footer-connect" aria-labelledby="footer-connect">
+          <h2 id="footer-connect">Connect</h2>
+          <ul>
+            <li><a href="https://www.linkedin.com/school/laguardia-community-college/" target="_blank" rel="noopener noreferrer"><img src="assets/icons/linkedin.svg" alt="" width="20" height="20">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.instagram.com/LaGuardiaCC/" target="_blank" rel="noopener noreferrer"><img src="assets/icons/instagram.svg" alt="" width="20" height="20">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li><a href="https://x.com/LaGuardiaCC" target="_blank" rel="noopener noreferrer"><img src="assets/icons/x.svg" alt="" width="20" height="20">X<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.youtube.com/user/LaGuardiaCCollege" target="_blank" rel="noopener noreferrer"><img src="assets/icons/youtube.svg" alt="" width="20" height="20">YouTube<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.facebook.com/LaGuardiaCC" target="_blank" rel="noopener noreferrer"><img src="assets/icons/facebook.svg" alt="" width="20" height="20">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-legal">
+        <p>&copy;2026 LaGuardia Community College, City University of New York. All rights reserved.</p>
+        <p><a href="#">Privacy</a> <a href="#">Policy</a></p>
+      </div>
+    </div>
+  </footer>
+  <script src="js/auth.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/explore.js"></script>
+  <script src="js/students.js"></script>
+  <script src="js/footer.js"></script>
+</body>
+</html>
