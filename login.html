@@ -25,6 +25,7 @@
           <li><a href="about.html">About</a></li>
         </ul>
       </nav>
+      <input class="site-search" id="site-search" type="search" placeholder="Search works, students" aria-label="Search projects">
       <div class="site-actions">
         <button class="icon-button icon-button--plain" type="button" id="theme-toggle" aria-label="Switch to dark theme">
           <svg class="icon-moon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.3542 15.3542C19.3176 15.7708 18.1856 16.0001 17 16.0001C12.0294 16.0001 8 11.9706 8 7.00006C8 5.81449 8.22924 4.68246 8.64581 3.64587C5.33648 4.9758 3 8.21507 3 12.0001C3 16.9706 7.02944 21.0001 12 21.0001C15.785 21.0001 19.0243 18.6636 20.3542 15.3542Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -39,17 +40,12 @@
 
   <main class="auth-split">
     <aside class="auth-visual" aria-hidden="true">
-      <div class="auth-collage" id="auth-collage"></div>
-      <div class="auth-visual__note"><p>Your work, seen by the whole campus.</p><small>Student projects from every major at LaGuardia</small></div>
+      <img src="assets/thumbnails/project-032.jpg" alt="">
     </aside>
     <section class="auth-panel" aria-labelledby="auth-title">
       <div class="auth-panel__inner">
-        <div class="auth-tabs" role="tablist" aria-label="Account">
-            <a class="auth-tab is-active" href="login.html" aria-current="page">Sign in</a>
-            <a class="auth-tab" href="signup.html">Create account</a>
-          </div>
-        <h1 class="auth-title" id="auth-title">Welcome back</h1>
-        <p class="auth-lead">Sign in to like, save and submit projects.</p>
+        <h1 class="auth-title" id="auth-title">Welcome Back</h1>
+        <p class="auth-lead">Sign in with your email</p>
         <form class="auth-form" id="login-form" novalidate>
           <div class="auth-field">
             <label class="auth-label" for="email">Email</label>
@@ -62,14 +58,14 @@
             <label class="auth-label" for="password">Password</label>
             <div class="auth-input-wrap">
               <input class="auth-input" id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" aria-describedby="password-error" required>
-              <button class="auth-show" type="button" data-show-for="password" aria-label="Show password">Show</button>
+              <button class="auth-show" type="button" data-show-for="password" aria-label="Show password"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/><path class="auth-show__slash" d="M4 4l16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
             </div>
             <p class="auth-error" id="password-error" role="alert" hidden></p>
           </div>
           <label class="auth-remember"><input type="checkbox" id="remember"> Keep me signed in</label>
-          <button class="auth-submit" type="submit">Sign in</button>
+          <button class="auth-submit" type="submit">Sign in <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </form>
-        <p class="auth-switch">New to STUDIO? <a href="signup.html">Create account</a></p>
+        <p class="auth-switch">New to Studio LAGCC? <a href="signup.html">Create account</a></p>
       </div>
     </section>
   </main>
@@ -125,6 +121,7 @@
   </footer>
 
   <script src="js/auth.js"></script>
+  <script src="js/search.js"></script>
   <script src="js/footer.js"></script>
 </body>
 </html>
