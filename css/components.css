@@ -687,7 +687,10 @@ button.stat--like[aria-pressed="true"] svg { color: var(--color-brand-red); fill
 
 /* Sign in / Create account: big project photo on the left, form on the right */
 .auth-split { flex: 1; display: grid; grid-template-columns: 2fr 1fr; min-height: 640px; }
-.auth-visual { position: relative; overflow: hidden; background: var(--color-surface); }
+.auth-visual { position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: var(--space-6); background: var(--color-surface); }
+.auth-visual__note { position: relative; max-width: 400px; padding: var(--space-4) var(--space-6); border-radius: var(--radius-card); background: rgba(20, 20, 20, 0.78); color: #fff; }
+.auth-visual__note p { margin: 0 0 var(--space-1); font-size: var(--text-lg); font-weight: 600; line-height: 1.35; }
+.auth-visual__note small { font-size: var(--text-sm); color: #e4e4e4; }
 .auth-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .auth-panel { display: flex; align-items: center; padding: var(--space-8) var(--space-6); background: var(--color-bg); }
 .auth-panel__inner { width: 100%; max-width: 420px; margin-inline: auto; }
@@ -707,6 +710,7 @@ button.stat--like[aria-pressed="true"] svg { color: var(--color-brand-red); fill
 .auth-panel .auth-submit { display: flex; align-items: center; justify-content: center; gap: var(--space-2); border-radius: 3px; }
 @media (max-width: 860px) {
   .auth-split { grid-template-columns: 1fr; min-height: 0; }
-  .auth-visual { height: 200px; }
+  .auth-visual { height: 200px; padding: var(--space-4); }
+  .auth-visual__note { display: none; }
   .auth-panel { padding-block: var(--space-6); }
 }
