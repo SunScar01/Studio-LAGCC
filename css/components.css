@@ -426,23 +426,10 @@ span.pill { cursor: default; }
 .spotlight[hidden] { display: none; }
 .spotlight__title { margin: 0; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: 0.02em; text-transform: uppercase; }
 .spotlight__sub { margin: var(--space-1) 0 var(--space-8); font-size: var(--text-sm); color: var(--color-text-muted); }
-.spotlight__track { display: flex; justify-content: center; align-items: center; gap: var(--space-8); height: 340px; margin: 0 0 var(--space-6); padding: 0; list-style: none; perspective: 1200px; }
-.spotlight__track li { flex: 0 1 16%; height: 82%; transform: rotateY(calc(var(--o) * -9deg)) scale(calc(1 + var(--a) * 0.02)); transition: transform 0.3s ease; }
-.spotlight__track a { display: block; height: 100%; border-radius: 4px; overflow: hidden; background: var(--color-surface); outline-offset: 4px; }
-.spotlight__track img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease, filter 0.3s ease; filter: saturate(0.9); }
-.spotlight__track a:hover img, .spotlight__track a:focus-visible img, .spotlight__track a.is-active img { filter: none; }
-.spotlight__track a:hover img { transform: scale(1.04); }
 .spotlight__caption[hidden] { display: none; }
 .spotlight__caption h3 { margin: var(--space-6) 0 var(--space-1); font-size: var(--text-lg); letter-spacing: 0.03em; text-transform: uppercase; }
 .spotlight__caption p { margin: 0 0 var(--space-3); font-size: var(--text-sm); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text-muted); }
 .spotlight__caption .link-arrow { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--color-text); font-weight: 600; text-decoration: none; }
-@media (max-width: 800px) {
-  .spotlight__track { justify-content: flex-start; height: 300px; overflow-x: auto; perspective: none; scroll-snap-type: x mandatory; padding-inline: var(--gutter); }
-  .spotlight__track li { flex: 0 0 62%; height: 100%; transform: none; scroll-snap-align: center; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .spotlight__track li, .spotlight__track img { transition: none; }
-}
 
 /* ---------- Start your project journey + call to action ---------- */
 .journey { padding-block: var(--space-12); text-align: center; background: var(--color-bg); }
@@ -611,26 +598,6 @@ span.pill { cursor: default; }
 body:has(#project-page[hidden]) .site-footer { visibility: hidden; }   /* no footer jump while the project loads */
 
 /* Spotlight arrows and slide */
-.spotlight__stage { position: relative; }
-.spotlight__arrow { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 48px; height: 48px; margin-top: -24px; padding: 0; border: 1px solid var(--color-border); border-radius: 50%; background: var(--color-surface); color: var(--color-text); cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); transition: background 0.2s ease, opacity 0.2s ease; }
-.spotlight__arrow:hover:not(:disabled) { background: var(--color-text); color: var(--color-bg); }
-.spotlight__arrow:disabled { opacity: 0.35; cursor: default; }
-.spotlight__arrow[hidden] { display: none; }
-.spotlight__arrow { width: 40px; height: 40px; margin-top: -20px; border-color: transparent; background: rgba(255, 255, 255, 0.85); color: #111; backdrop-filter: blur(4px); }
-.spotlight__arrow:hover:not(:disabled) { background: var(--color-brand-red); color: #fff; }
-/* sit on top of the first and last card (5 cards of 16% with a gap between) */
-.spotlight__arrow--prev { left: calc(10% - 2 * var(--space-8) + 10px); }
-.spotlight__arrow--next { right: calc(10% - 2 * var(--space-8) + 10px); }
-
-
-/* arrows only show while the mouse is over the spotlight (or a key focuses them) */
-@media (hover: hover) {
-  .spotlight__arrow, .spotlight__arrow:disabled { opacity: 0; pointer-events: none; }
-  .spotlight__stage:hover .spotlight__arrow,
-  .spotlight__stage:has(.spotlight__arrow:focus-visible) .spotlight__arrow { opacity: 1; pointer-events: auto; }
-  .spotlight__stage:hover .spotlight__arrow:disabled,
-  .spotlight__stage:has(.spotlight__arrow:focus-visible) .spotlight__arrow:disabled { opacity: 0.35; }
-}
 
 .sort-group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
 
@@ -701,3 +668,18 @@ button.stat--like[aria-pressed="true"] svg { color: var(--color-brand-red); fill
 .student-card__link:hover { background: var(--color-text); color: var(--color-bg); }
 .student-card:hover { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1); }
 .site-nav a[href="people.html"] { white-space: nowrap; }
+
+
+/* Spotlight: cards sit on the inside of a curved wall and slowly turn (see js/spotlight.js).
+   Each card is cut into thin slices so the picture itself bends. */
+.spotlight__stage { position: relative; overflow: hidden; margin-bottom: var(--space-4); cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.spotlight__stage.is-dragging { cursor: grabbing; }
+.spotlight__track { position: absolute; top: var(--top, 0); left: 50%; width: 0; height: calc(var(--ch) * 1px); margin: 0; padding: 0; list-style: none; transform-style: preserve-3d; }
+.spotlight__track li { position: absolute; top: 0; left: 0; width: 0; height: 100%; transform-style: preserve-3d; }
+.spotlight__card { position: absolute; inset: 0; display: block; transform-style: preserve-3d; outline: none; }
+.spotlight__slice { position: absolute; top: 0; left: 0; height: 100%; width: calc(var(--sw) * 1px + 1px); margin-left: calc(var(--sw) * -0.5px - 0.5px); overflow: hidden; background: var(--color-surface); transform: rotateY(calc(-1deg * (var(--base) + var(--d)))) translateZ(calc(-1px * var(--R))); }
+.spotlight__slice img { position: absolute; top: 0; display: block; max-width: none; object-fit: cover; pointer-events: none; }
+.spotlight__card:focus-visible .spotlight__slice { box-shadow: inset 0 -5px 0 var(--color-brand-red); }
+.spotlight__pause { margin-top: var(--space-4); padding: 6px 14px; border: 1px solid var(--color-border); border-radius: 999px; background: transparent; color: var(--color-text-muted); font: inherit; font-size: var(--text-sm); cursor: pointer; }
+.spotlight__pause:hover { color: var(--color-text); border-color: var(--color-text); }
+.spotlight__pause[hidden] { display: none; }
