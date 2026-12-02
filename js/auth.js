@@ -29,9 +29,9 @@ function getUser() {
   }
 }
 
-function saveUser(email, remember) {
+function saveUser(email, remember, fullName) {
   const prefix = email.split("@")[0];
-  const user = { email: email, name: prefix.charAt(0).toUpperCase() + prefix.slice(1) };   // jason@... -> Jason
+  const user = { email: email, name: fullName || prefix.charAt(0).toUpperCase() + prefix.slice(1) };   // jason@... -> Jason
   const store = remember ? localStorage : sessionStorage;   // "remember me" = keep after the tab closes
   localStorage.removeItem(USER_KEY);
   sessionStorage.removeItem(USER_KEY);
@@ -100,17 +100,39 @@ function setupLogin(form) {
   });
 }
 
+function passwordLevel(value) {
+  let level = 0;
+  if (value.length >= 8) level++;
+  if (/[a-z]/.test(value) && /[A-Z]/.test(value)) level++;
+  if (/\d/.test(value)) level++;
+  if (/[^A-Za-z0-9]/.test(value) || value.length >= 12) level++;
+  return value === "" ? 0 : Math.max(1, level);
+}
+
 function setupSignup(form) {
+  const bar = document.getElementById("strength");
+  const text = document.getElementById("strength-text");
+  const labels = ["Use at least 8 characters.", "Weak. Add more characters.", "Okay. Add a number or capital letter.", "Good.", "Strong."];
+  form.password.addEventListener("input", function () {
+    const level = passwordLevel(form.password.value);
+    bar.dataset.level = String(level);
+    text.textContent = labels[level];
+  });
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     clearErrors(form);
     const email = form.email.value.trim();
     let ok = true;
     if (!isValidEmail(email)) { showError("email", "Enter a valid email address."); ok = false; }
+    const name = form.name.value.trim();
+    if (name === "") { showError("name", "Enter your full name."); ok = false; }
     if (form.password.value.length < 8) { showError("password", "Use at least 8 characters."); ok = false; }
-    if (form.confirm.value !== form.password.value) { showError("confirm", "Passwords do not match."); ok = false; }
+    const terms = document.getElementById("terms");
+    const termsError = document.getElementById("terms-error");
+    termsError.hidden = terms.checked;
+    if (!terms.checked) { termsError.textContent = "Agree to the terms to continue."; ok = false; }
     if (!ok) return;
-    saveUser(email, form.remember.checked);
+    saveUser(email, form.remember.checked, name);
     window.location.href = nextPage();
   });
 }
