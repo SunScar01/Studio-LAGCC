@@ -9,9 +9,10 @@
 
   const MAX_PROJECTS = 15;
   const SLICES = 12;          // thin strips per card
+  const AUTO_TURN = false;     // set to true to make it turn by itself again
   const SPEED = 7;            // degrees per second while it turns by itself
-  const VISIBLE = 80;         // cards further round than this (degrees) are hidden
-  const FADE = 14;            // ... and fade out over the last bit before that
+  const VISIBLE = 60;         // cards further round than this (degrees) are hidden
+  const FADE = 12;            // ... and fade out over the last bit before that
   const SPACING = 1.07;       // card width plus a gap, as a multiple of the card width
 
   const pause = document.getElementById("spotlight-pause");
@@ -135,7 +136,7 @@
       const opacity = Math.max(0, Math.min(1, (VISIBLE - distance) / FADE));
       if (Math.abs(opacity - shown[i]) > 0.01) {
         shown[i] = opacity;
-        nodes[i].style.opacity = opacity.toFixed(2);
+        nodes[i].style.setProperty("--o", opacity.toFixed(2));   // faded on the slices, because opacity on a 3D parent flattens it
         nodes[i].style.visibility = opacity === 0 ? "hidden" : "visible";
       }
       if (distance < bestDistance) { bestDistance = distance; best = i; }
@@ -153,7 +154,7 @@
   }
 
   function canTurn(now) {
-    return !reduceMotion.matches && !hovering && !focusInside && !dragging && !userPaused &&
+    return AUTO_TURN && !reduceMotion.matches && !hovering && !focusInside && !dragging && !userPaused &&
       onScreen && !document.hidden && now >= resumeAt && target === null;
   }
 
