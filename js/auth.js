@@ -226,7 +226,29 @@ function requireLogin(action) {
   return false;
 }
 
+// Left side of the login / sign-up pages: a mosaic of the most liked projects (6 tiles)
+async function setupCollage() {
+  const box = document.getElementById("auth-collage");
+  if (!box) return;
+  try {
+    const response = await fetch("data/projects.json");
+    const projects = await response.json();
+    projects.sort(function (a, b) { return b.likes - a.likes; });
+    const start = document.getElementById("signup-form") ? 6 : 0;   // sign-up shows the next six
+    for (const project of projects.slice(start, start + 6)) {
+      const image = document.createElement("img");
+      image.src = project.thumbnail;
+      image.alt = "";
+      image.loading = "lazy";
+      box.appendChild(image);
+    }
+  } catch (error) {
+    console.error(error);                                  // no photos is fine, the panel stays plain
+  }
+}
+
 setupShowButtons();
+setupCollage();
 setupHeaderLink();
 const loginForm = document.getElementById("login-form");
 const signupForm = document.getElementById("signup-form");
