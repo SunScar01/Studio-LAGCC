@@ -80,8 +80,8 @@ function setupShowButtons() {
       const input = document.getElementById(button.dataset.showFor);
       const show = input.type === "password";
       input.type = show ? "text" : "password";
-      button.textContent = show ? "Hide" : "Show";
-      button.setAttribute("aria-label", (show ? "Hide " : "Show ") + input.placeholder.toLowerCase());
+      button.classList.toggle("is-shown", show);
+      button.setAttribute("aria-label", (show ? "Hide " : "Show ") + (button.dataset.showFor === "confirm" ? "confirm password" : "password"));
     });
   }
 }
@@ -100,24 +100,7 @@ function setupLogin(form) {
   });
 }
 
-function passwordLevel(value) {
-  let level = 0;
-  if (value.length >= 8) level++;
-  if (/[a-z]/.test(value) && /[A-Z]/.test(value)) level++;
-  if (/\d/.test(value)) level++;
-  if (/[^A-Za-z0-9]/.test(value) || value.length >= 12) level++;
-  return value === "" ? 0 : Math.max(1, level);
-}
-
 function setupSignup(form) {
-  const bar = document.getElementById("strength");
-  const text = document.getElementById("strength-text");
-  const labels = ["Use at least 8 characters.", "Weak. Add more characters.", "Okay. Add a number or capital letter.", "Good.", "Strong."];
-  form.password.addEventListener("input", function () {
-    const level = passwordLevel(form.password.value);
-    bar.dataset.level = String(level);
-    text.textContent = labels[level];
-  });
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     clearErrors(form);
@@ -127,12 +110,13 @@ function setupSignup(form) {
     const name = form.name.value.trim();
     if (name === "") { showError("name", "Enter your full name."); ok = false; }
     if (form.password.value.length < 8) { showError("password", "Use at least 8 characters."); ok = false; }
+    if (form.confirm.value !== form.password.value) { showError("confirm", "Passwords do not match."); ok = false; }
     const terms = document.getElementById("terms");
     const termsError = document.getElementById("terms-error");
     termsError.hidden = terms.checked;
     if (!terms.checked) { termsError.textContent = "Agree to the terms to continue."; ok = false; }
     if (!ok) return;
-    saveUser(email, form.remember.checked, name);
+    saveUser(email, false, name);   // signed in until the tab closes
     window.location.href = nextPage();
   });
 }
@@ -226,29 +210,22 @@ function requireLogin(action) {
   return false;
 }
 
-// Left side of the login / sign-up pages: a mosaic of the most liked projects (6 tiles)
-async function setupCollage() {
-  const box = document.getElementById("auth-collage");
-  if (!box) return;
+// Login / sign-up photo: a random project each visit (the HTML keeps a fixed one as a fallback)
+async function setupRandomPhoto() {
+  const image = document.querySelector(".auth-visual img");
+  if (!image) return;
   try {
     const response = await fetch("data/projects.json");
     const projects = await response.json();
-    projects.sort(function (a, b) { return b.likes - a.likes; });
-    const start = document.getElementById("signup-form") ? 6 : 0;   // sign-up shows the next six
-    for (const project of projects.slice(start, start + 6)) {
-      const image = document.createElement("img");
-      image.src = project.thumbnail;
-      image.alt = "";
-      image.loading = "lazy";
-      box.appendChild(image);
-    }
+    const pick = projects[Math.floor(Math.random() * projects.length)];
+    if (pick && pick.thumbnail) image.src = pick.thumbnail;
   } catch (error) {
-    console.error(error);                                  // no photos is fine, the panel stays plain
+    console.error(error);                                  // keep the fixed photo
   }
 }
 
 setupShowButtons();
-setupCollage();
+setupRandomPhoto();
 setupHeaderLink();
 const loginForm = document.getElementById("login-form");
 const signupForm = document.getElementById("signup-form");
