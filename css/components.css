@@ -674,3 +674,30 @@ button.stat--like[aria-pressed="true"] svg { color: var(--color-brand-red); fill
 .login-popup__actions .button--secondary { background: transparent; border: 2px solid var(--color-brand-red); color: var(--color-brand-red); }
 .login-popup__actions .button--secondary:hover { background: var(--color-brand-red); color: #fff; filter: none; }
 [data-theme="dark"] .login-popup__actions .button--secondary:not(:hover) { color: #ff8095; border-color: #ff8095; }
+
+/* Students page */
+.filter-bar--students { flex-wrap: wrap; gap: var(--space-4); }
+.student-search { flex: 1 1 260px; min-width: 0; height: 48px; padding: 0 20px; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-bg); color: var(--color-text); font: inherit; }
+.sort__select--bordered { border: 1px solid var(--color-border); height: 48px; border-radius: 999px; padding: 0 var(--space-4); }
+.student-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-6); }
+.student-grid[hidden] { display: none; }
+.student-card { position: relative; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-bg); }
+.student-card__work { display: grid; grid-template-columns: repeat(var(--tiles, 3), 1fr); gap: 2px; height: 120px; background: var(--color-bg); }
+.student-card__tile { display: block; overflow: hidden; background: var(--color-surface); }
+.student-card__tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.student-card__avatar { position: absolute; top: 88px; left: 20px; display: grid; place-items: center; width: 64px; height: 64px; border: 4px solid var(--color-bg); border-radius: 50%; background: #FBE9EC; color: var(--color-brand-red); font-size: 1.5rem; font-weight: 700; }
+.student-card__body { display: flex; flex-direction: column; gap: var(--space-3); padding: 44px 20px 20px; }
+.student-card .student-card__name { margin: 0; font-size: 1.375rem; line-height: 1.2; }
+.student-card__name a { color: var(--color-text); text-decoration: none; }
+.student-card__name a:hover { color: var(--color-brand-red); }
+.student-card__name a::after { content: ""; position: absolute; inset: 0; }     /* the whole card is clickable */
+.student-card__major { margin: 0; min-height: 2.6em; font-size: var(--text-sm); color: var(--color-text-muted); }
+.student-card__stats { display: flex; margin: 0; padding: var(--space-3) 0; border-block: 1px solid var(--color-border); }
+.student-card__stats div { flex: 1; text-align: center; }
+.student-card__stats dd { margin: 0; font-size: 1.125rem; font-weight: 800; }
+.student-card__stats dt { order: 2; font-size: 0.75rem; color: var(--color-text-muted); }
+.student-card__stats div { display: flex; flex-direction: column; }
+.student-card__link { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: 42px; border: 2px solid var(--color-text); border-radius: 999px; color: var(--color-text); font-weight: 600; text-decoration: none; }
+.student-card__link:hover { background: var(--color-text); color: var(--color-bg); }
+.student-card:hover { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1); }
+.site-nav a[href="people.html"] { white-space: nowrap; }
