@@ -677,7 +677,7 @@ button.stat--like[aria-pressed="true"] svg { color: var(--color-brand-red); fill
 .spotlight__track { position: absolute; top: var(--top, 0); left: 50%; width: 0; height: calc(var(--ch) * 1px); margin: 0; padding: 0; list-style: none; transform-style: preserve-3d; }
 .spotlight__track li { position: absolute; top: 0; left: 0; width: 0; height: 100%; transform-style: preserve-3d; }
 .spotlight__card { position: absolute; inset: 0; display: block; transform-style: preserve-3d; outline: none; }
-.spotlight__slice { position: absolute; top: 0; left: 0; height: 100%; width: calc(var(--sw) * 1px + 1px); margin-left: calc(var(--sw) * -0.5px - 0.5px); overflow: hidden; background: var(--color-surface); opacity: var(--o, 1); transform: rotateY(calc(-1deg * (var(--base) + var(--d)))) translateZ(calc(-1px * var(--R))); }
+.spotlight__slice { position: absolute; top: 0; left: 0; height: 100%; width: calc(var(--sw) * 1px + 1px); margin-left: calc(var(--sw) * -0.5px - 0.5px); overflow: hidden; background: var(--color-surface); transform: rotateY(calc(-1deg * (var(--base) + var(--d)))) translateZ(calc(-1px * var(--R))); }
 .spotlight__slice img { position: absolute; top: 0; display: block; max-width: none; object-fit: cover; pointer-events: none; }
 .spotlight__card:focus-visible .spotlight__slice { box-shadow: inset 0 -5px 0 var(--color-brand-red); }
 .spotlight__pause { margin-top: var(--space-4); padding: 6px 14px; border: 1px solid var(--color-border); border-radius: 999px; background: transparent; color: var(--color-text-muted); font: inherit; font-size: var(--text-sm); cursor: pointer; }
@@ -714,3 +714,25 @@ button.stat--like[aria-pressed="true"] svg { color: var(--color-brand-red); fill
   .auth-visual__note { display: none; }
   .auth-panel { padding-block: var(--space-6); }
 }
+
+
+/* Phone menu button (js/theme.js adds it) */
+.nav-toggle { display: none; margin-left: auto; width: 44px; height: 44px; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--color-text); cursor: pointer; }
+.nav-toggle:hover { background: var(--color-surface); }
+.nav-toggle:focus-visible { outline: 2px solid var(--color-brand-red); outline-offset: 2px; }
+.nav-toggle .nav-toggle__x { display: none; }
+.is-menu-open .nav-toggle .nav-toggle__bars { display: none; }
+.is-menu-open .nav-toggle .nav-toggle__x { display: block; }
+@media (max-width: 700px) {
+  .nav-toggle { display: grid; }
+  .site-header__inner { gap: var(--space-2) var(--space-4); padding-block: var(--space-3); }
+  .site-header:not(.is-menu-open) .site-nav,
+  .site-header:not(.is-menu-open) .site-search,
+  .site-header:not(.is-menu-open) .site-actions { display: none; }
+  .site-nav { order: 3; width: 100%; }
+  .site-nav > ul { flex-direction: column; align-items: stretch; gap: 0; }
+  .site-nav > ul > li > a, .site-nav .nav-explore { display: block; width: 100%; padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); text-align: left; font-size: var(--text-lg); }
+  .site-search { order: 4; flex: 1 1 100%; max-width: none; margin: var(--space-2) 0 0; }
+  .site-actions { order: 5; width: 100%; margin: var(--space-2) 0 var(--space-2); justify-content: space-between; }
+}
+.spotlight__slice::after { content: ""; position: absolute; inset: 0; background: var(--color-bg); opacity: calc(1 - var(--o, 1)); pointer-events: none; }   /* fades the card without seams between slices */
