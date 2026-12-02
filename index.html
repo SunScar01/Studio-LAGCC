@@ -69,17 +69,15 @@
       <div class="container">
         <h2 class="spotlight__title" id="spotlight-title">November</h2>
         <p class="spotlight__sub">Spotlight of the month</p>
-        <div class="spotlight__stage">
-          <button class="spotlight__arrow spotlight__arrow--prev" id="spotlight-prev" type="button" aria-label="Previous projects" disabled><svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="spotlight__stage" id="spotlight-stage">
           <ul class="spotlight__track" id="spotlight-track"></ul>
-          <button class="spotlight__arrow spotlight__arrow--next" id="spotlight-next" type="button" aria-label="Next projects"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
-        <p class="visually-hidden" id="spotlight-status" role="status"></p>
         <div class="spotlight__caption" id="spotlight-caption" hidden>
           <h3 id="spotlight-name"></h3>
           <p id="spotlight-meta"></p>
           <a class="link-arrow" id="spotlight-link" href="#">View Project <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
+        <button class="spotlight__pause" id="spotlight-pause" type="button" aria-pressed="false">Pause motion</button>
       </div>
     </section>
 
