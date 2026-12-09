@@ -1,4 +1,6 @@
-// Demo login for the browser only. No server, and passwords are never saved or sent anywhere.
+// Accounts: real cloud accounts through Firebase Authentication once js/firebase-config.js has the project keys.
+// Until then (keys still say PASTE...), this falls back to a demo login that only lives in this browser.
+// Passwords are never saved by this site: Firebase checks them.
 const USER_KEY = "lagccStudioUser";
 
 // Where to go after logging in or signing up: ?next=submit.html or ?next=project.html%3Fid%3Dproj-005
@@ -86,8 +88,75 @@ function setupShowButtons() {
   }
 }
 
+// ---------- Cloud accounts (Firebase) ----------
+const FIREBASE_VERSION = "10.14.1";
+let firebasePromise = null;
+
+function loadScript(src) {
+  return new Promise(function (resolve, reject) {
+    const script = document.createElement("script");
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = function () { reject(new Error("Could not load " + src)); };
+    document.head.appendChild(script);
+  });
+}
+
+// Gives back the Firebase auth object, or null when cloud accounts are not set up yet (or could not load).
+// The Firebase scripts are only downloaded when needed: on the login and sign-up pages, and when someone logs out.
+function loadFirebase() {
+  if (!firebasePromise) {
+    firebasePromise = (async function () {
+      try {
+        await loadScript("js/firebase-config.js");
+        const config = window.FIREBASE_CONFIG;
+        if (!config || !config.apiKey || config.apiKey.indexOf("PASTE") === 0) return null;
+        const base = "https://www.gstatic.com/firebasejs/" + FIREBASE_VERSION + "/";
+        await loadScript(base + "firebase-app-compat.js");
+        await loadScript(base + "firebase-auth-compat.js");
+        if (!firebase.apps.length) firebase.initializeApp(config);
+        return firebase.auth();
+      } catch (error) {
+        console.error(error);
+        return null;
+      }
+    })();
+  }
+  return firebasePromise;
+}
+
+// Turns a Firebase error into a message for the person
+function authMessage(error) {
+  switch (error && error.code) {
+    case "auth/invalid-credential":
+    case "auth/wrong-password":
+    case "auth/user-not-found":
+    case "auth/invalid-login-credentials": return "Wrong email or password.";
+    case "auth/email-already-in-use": return "An account with this email already exists. Try logging in.";
+    case "auth/weak-password": return "Use at least 8 characters.";
+    case "auth/invalid-email": return "Enter a valid email address.";
+    case "auth/too-many-requests": return "Too many tries. Wait a few minutes and try again.";
+    case "auth/network-request-failed": return "No connection. Check your internet and try again.";
+    default: return "Something went wrong. Please try again.";
+  }
+}
+
+// Saves who is signed in on this browser, so every page can show the header without waiting for Firebase
+function cacheCloudUser(cloudUser, remember, fullName) {
+  const old = getUser();
+  saveUser(cloudUser.email, remember, fullName || cloudUser.displayName || undefined);
+  const keep = { cloud: true };
+  if (old && old.email === cloudUser.email && old.avatar) keep.avatar = old.avatar;   // keep a profile photo chosen here
+  updateUser(keep);
+}
+
+function setBusy(form, busy) {
+  const button = form.querySelector(".auth-submit");
+  if (button) button.disabled = busy;
+}
+
 function setupLogin(form) {
-  form.addEventListener("submit", function (event) {
+  form.addEventListener("submit", async function (event) {
     event.preventDefault();
     clearErrors(form);
     const email = form.email.value.trim();
@@ -95,13 +164,28 @@ function setupLogin(form) {
     if (!isValidEmail(email)) { showError("email", "Enter a valid email address."); ok = false; }
     if (form.password.value === "") { showError("password", "Enter your password."); ok = false; }
     if (!ok) return;
-    saveUser(email, form.remember.checked);
-    window.location.href = nextPage();
+    setBusy(form, true);
+    const auth = await loadFirebase();
+    if (!auth) {                                      // cloud accounts not set up: demo login
+      saveUser(email, form.remember.checked);
+      window.location.href = nextPage();
+      return;
+    }
+    try {
+      const remember = form.remember.checked;
+      await auth.setPersistence(remember ? firebase.auth.Auth.Persistence.LOCAL : firebase.auth.Auth.Persistence.SESSION);
+      const result = await auth.signInWithEmailAndPassword(email, form.password.value);
+      cacheCloudUser(result.user, remember);
+      window.location.href = nextPage();
+    } catch (error) {
+      showError("password", authMessage(error));
+      setBusy(form, false);
+    }
   });
 }
 
 function setupSignup(form) {
-  form.addEventListener("submit", function (event) {
+  form.addEventListener("submit", async function (event) {
     event.preventDefault();
     clearErrors(form);
     const email = form.email.value.trim();
@@ -116,9 +200,39 @@ function setupSignup(form) {
     termsError.hidden = terms.checked;
     if (!terms.checked) { termsError.textContent = "Agree to the terms to continue."; ok = false; }
     if (!ok) return;
-    saveUser(email, false, name);   // signed in until the tab closes
-    window.location.href = nextPage();
+    setBusy(form, true);
+    const auth = await loadFirebase();
+    if (!auth) {                                      // cloud accounts not set up: demo sign-up
+      saveUser(email, false, name);                   // signed in until the tab closes
+      window.location.href = nextPage();
+      return;
+    }
+    try {
+      await auth.setPersistence(firebase.auth.Auth.Persistence.SESSION);   // signed in until the tab closes
+      const result = await auth.createUserWithEmailAndPassword(email, form.password.value);
+      await result.user.updateProfile({ displayName: name });
+      cacheCloudUser(result.user, false, name);
+      window.location.href = nextPage();
+    } catch (error) {
+      const field = error && (error.code === "auth/email-already-in-use" || error.code === "auth/invalid-email") ? "email" : "password";
+      showError(field, authMessage(error));
+      setBusy(form, false);
+    }
   });
+}
+
+// A signed-in person whose cloud session has ended (for example, signed out in another tab) gets logged out here too
+function verifyCloudSession() {
+  const user = getUser();
+  if (!user || !user.cloud) return;
+  setTimeout(async function () {
+    const auth = await loadFirebase();
+    if (!auth) return;
+    const stop = auth.onAuthStateChanged(function (current) {
+      stop();
+      if (!current) { clearUser(); window.location.reload(); }
+    });
+  }, 1500);
 }
 
 // Header: signed-in people get a profile icon (their photo if they set one)
@@ -147,9 +261,17 @@ function setupHeaderLink() {
     }
     link.textContent = "Log out";
     link.title = "Signed in as " + user.email;
-    link.addEventListener("click", function (event) {
+    link.addEventListener("click", async function (event) {
       event.preventDefault();
       clearUser();
+      if (user.cloud) {                                  // also end the cloud session (but never get stuck waiting)
+        try {
+          const auth = await Promise.race([loadFirebase(), new Promise(function (resolve) { setTimeout(resolve, 3000); })]);
+          if (auth) await auth.signOut();
+        } catch (error) {
+          console.error(error);
+        }
+      }
       window.location.reload();
     });
   }
@@ -231,4 +353,6 @@ const loginForm = document.getElementById("login-form");
 const signupForm = document.getElementById("signup-form");
 if (loginForm) setupLogin(loginForm);
 if (signupForm) setupSignup(signupForm);
+if (loginForm || signupForm) loadFirebase();      // start downloading Firebase while the person types
+verifyCloudSession();
 keepNext();
