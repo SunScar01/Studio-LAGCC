@@ -49,13 +49,17 @@
           </ol>
         </nav>
 
-        <div class="profile-header profile-header--mine">
+        <div class="profile-card profile-card--mine">
+          <div class="profile-banner" aria-hidden="true"></div>
+          <div class="profile-card__body">
+            <div class="profile-card__top">
           <div class="editable editable--avatar">
             <div class="profile-avatar" id="my-avatar"><svg class="avatar-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg><img id="my-avatar-img" src="" alt="" hidden></div>
             <button class="edit-pencil" type="button" id="edit-avatar" aria-label="Change profile picture"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4zM13.5 6.5l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <input type="file" id="avatar-file" accept="image/*" hidden>
           </div>
 
+              <div class="profile-card__id">
           <div class="editable editable--text">
             <h1 class="profile-name" id="my-name"></h1>
             <input class="inline-input inline-input--name" id="name-input" aria-label="Name" maxlength="40" hidden>
@@ -67,9 +71,20 @@
             <input class="inline-input" id="major-input" aria-label="Major" maxlength="60" hidden>
             <button class="edit-pencil" type="button" id="edit-major" aria-label="Edit major"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4zM13.5 6.5l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </div>
-          <p class="auth-error" id="my-profile-error" role="alert" hidden></p>
+              </div>
+              <div class="profile-card__actions">
+                <a class="button profile-contact" href="submit.html">New project</a>
+                <button class="button button--secondary profile-share" type="button" id="my-share">Share</button>
+              </div>
+            </div>
+            <p class="auth-error" id="my-profile-error" role="alert" hidden></p>
+          <div class="profile-stats">
+            <div class="profile-stat"><span class="profile-stat__label">Projects</span><span class="profile-stat__value" id="my-stat-projects">0</span></div>
+            <div class="profile-stat"><span class="profile-stat__label">Views</span><span class="profile-stat__value" id="my-stat-views">0</span></div>
+            <div class="profile-stat"><span class="profile-stat__label">Likes</span><span class="profile-stat__value" id="my-stat-likes">0</span></div>
+          </div>
+          </div>
         </div>
-
         <div class="profile-tabs" role="tablist" aria-label="Your profile">
           <button class="profile-tab" type="button" role="tab" id="tab-projects" aria-selected="true" aria-controls="panel-projects">Projects <span class="count count--red" id="my-count"></span></button>
           <button class="profile-tab" type="button" role="tab" id="tab-saved" aria-selected="false" aria-controls="panel-saved" tabindex="-1">Saved <span class="count" id="saved-count"></span></button>

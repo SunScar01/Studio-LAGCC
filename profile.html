@@ -49,11 +49,26 @@
           </ol>
         </nav>
 
-        <div class="profile-header">
-          <div class="profile-avatar" id="profile-avatar" aria-hidden="true"></div>
-          <h1 class="profile-name" id="profile-name"></h1>
-          <p class="profile-major" id="profile-major"></p>
-          <a class="button button--dark" id="profile-contact" href="#">Contact</a>
+        <div class="profile-card">
+          <div class="profile-banner" aria-hidden="true"></div>
+          <div class="profile-card__body">
+            <div class="profile-card__top">
+              <div class="profile-avatar" id="profile-avatar" aria-hidden="true"></div>
+              <div class="profile-card__id">
+                <h1 class="profile-name" id="profile-name"></h1>
+                <p class="profile-major" id="profile-major"></p>
+              </div>
+              <div class="profile-card__actions">
+                <a class="button profile-contact" id="profile-contact" href="#">Contact</a>
+                <button class="button button--secondary profile-share" type="button" id="profile-share">Share</button>
+              </div>
+            </div>
+          <div class="profile-stats">
+            <div class="profile-stat"><span class="profile-stat__label">Projects</span><span class="profile-stat__value" id="profile-stat-projects">0</span></div>
+            <div class="profile-stat"><span class="profile-stat__label">Views</span><span class="profile-stat__value" id="profile-stat-views">0</span></div>
+            <div class="profile-stat"><span class="profile-stat__label">Likes</span><span class="profile-stat__value" id="profile-stat-likes">0</span></div>
+          </div>
+          </div>
         </div>
 
         <section class="profile-projects" aria-labelledby="profile-projects-title">
