@@ -736,3 +736,71 @@ button.stat--like[aria-pressed="true"] svg { color: var(--color-brand-red); fill
   .site-actions { order: 5; width: 100%; margin: var(--space-2) 0 var(--space-2); justify-content: space-between; }
 }
 .spotlight__slice::after { content: ""; position: absolute; inset: 0; background: var(--color-bg); opacity: calc(1 - var(--o, 1)); pointer-events: none; }   /* fades the card without seams between slices */
+
+/* ---------- Project page redesign ---------- */
+.project-title { margin-bottom: var(--space-2); }
+.project-lede { max-width: 70ch; margin: 0 0 var(--space-6); font-size: var(--text-lg); color: var(--color-text-muted); }
+.project-lede[hidden] { display: none; }
+.project-bar { border-top: 1px solid var(--color-border); }
+.pill { height: 44px; padding: 0 var(--space-4); border-width: 1.5px; }
+.pill--like { border-color: var(--color-brand-red); color: var(--color-brand-red); }
+.pill--like[aria-pressed="true"] { background: var(--color-brand-red); color: #fff; }
+.pill--like[aria-pressed="true"] svg { fill: currentColor; }
+button.pill--like:hover { background: var(--color-surface); }
+button.pill--like[aria-pressed="true"]:hover { background: var(--color-brand-red-hover); }
+.project-view { display: inline-flex; align-items: center; height: 44px; padding: 0 var(--space-6); border-radius: 999px; text-decoration: none; font-weight: 600; }
+
+.project-section--plain { border-top: 0; padding-top: 0; }
+.count-badge { display: inline-block; min-width: 28px; margin-left: var(--space-2); padding: 2px var(--space-2); border-radius: 999px; background: var(--color-surface); font-size: var(--text-sm); font-weight: 600; text-align: center; vertical-align: middle; }
+#comments { max-width: none; border-top: 1px solid var(--color-border); }
+
+/* team cards */
+.team-list { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-6); }
+.team-list .member-card { display: grid; gap: var(--space-4); align-items: start; padding: var(--space-4) var(--space-6); border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-bg); }
+.member-card__top { display: flex; align-items: center; gap: var(--space-4); }
+.member-card__top > div { display: grid; min-width: 0; }
+.member-card__top strong { font-size: var(--text-lg); }
+.member-card__top span { font-size: var(--text-sm); }
+.member-card__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.member-card__follow, .member-card__profile { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 var(--space-6); border: 1.5px solid transparent; border-radius: 999px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+.member-card__profile { border-color: var(--color-text); background: transparent; color: var(--color-text); }
+.member-card__profile:hover { background: var(--color-surface); }
+.member-card__follow[aria-pressed="true"] { border-color: var(--color-text); background: transparent; color: var(--color-text); }
+.member-card__follow[aria-pressed="true"]:hover { background: var(--color-surface); }
+.team-list .avatar-dot, .comment-list .avatar-dot, .comment-form .avatar-dot { background: #FBE3E7; color: var(--color-brand-red); border: 0; }
+[data-theme="dark"] .team-list .avatar-dot, [data-theme="dark"] .comment-list .avatar-dot, [data-theme="dark"] .comment-form .avatar-dot { background: #3A2328; color: #FF7A8A; }
+.team-list .avatar-dot { width: 56px; height: 56px; font-size: var(--text-lg); }
+
+/* comments */
+.comment-form__main { padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-card); }
+.comment-form textarea { padding: 0; border: 0; background: transparent; outline: none; resize: none; }
+.comment-form__main:focus-within { border-color: var(--color-text); }
+.comment-form .button { height: 40px; padding: 0 var(--space-6); border: 0; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; }
+.comment-form .button:disabled { opacity: 0.45; cursor: not-allowed; }
+.comment-list li { border-top: 0; }
+.comment-list__head strong { font-size: var(--text-base); }
+.comment-list__head span { font-size: var(--text-sm); }
+.comment-list__actions { display: flex; gap: var(--space-4); margin-top: var(--space-2) !important; }
+.comment-list__actions button { display: inline-flex; align-items: center; gap: var(--space-1); padding: 0; border: 0; background: none; color: var(--color-text-muted); font: inherit; font-size: var(--text-sm); cursor: pointer; }
+.comment-list__actions button:hover { color: var(--color-text); }
+.comment-list__actions button[aria-pressed="true"] { color: var(--color-brand-red); }
+.comment-list__actions button[aria-pressed="true"] svg { fill: currentColor; }
+
+/* related projects + call to action */
+#related-section .project-section__head { margin-bottom: var(--space-4); }
+#related-section .link-arrow { color: var(--color-brand-red); font-weight: 600; text-decoration: none; }
+#related-section .link-arrow:hover { text-decoration: underline; }
+.project-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6); margin-top: var(--space-12); padding: var(--space-8) var(--space-12); border-radius: var(--radius-card); background: var(--color-brand-red); color: #fff; }
+.project-cta h2 { margin: 0 0 var(--space-1); font-size: 2rem; }
+.project-cta p { margin: 0; }
+.project-cta__button { display: inline-flex; align-items: center; gap: var(--space-2); height: 52px; padding: 0 var(--space-8); border-radius: 999px; background: #fff; color: var(--color-brand-red); font-weight: 700; text-decoration: none; transition: background-color var(--transition); }
+.project-cta__button:hover { background: #F1F1F1; }
+@media (max-width: 700px) {
+  .project-cta { padding: var(--space-6); }
+  .project-cta__button { width: 100%; justify-content: center; }
+  .team-list { grid-template-columns: 1fr; }
+}
+.team-list .member-card > .member-card__top { display: flex; }
+.team-list .member-card > .member-card__actions { display: flex; }
+.comment-form .button { flex: none; white-space: nowrap; }
+.comment-form__foot { flex-wrap: wrap; }
