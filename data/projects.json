@@ -490,8 +490,8 @@
   {
     "id": "proj-013",
     "title": "Oil Portrait Series",
-    "creator": "Wen",
-    "creatorEmail": "wen@example.com",
+    "creator": "Camila",
+    "creatorEmail": "camila@example.com",
     "major": "Fine Arts",
     "category": "Art & Design",
     "tools": [
@@ -525,7 +525,7 @@
     "duration": "12 weeks",
     "team": [
       {
-        "name": "Wen",
+        "name": "Camila",
         "role": "Painter"
       }
     ],
@@ -701,8 +701,8 @@
   {
     "id": "proj-018",
     "title": "Folding Bike Helmet",
-    "creator": "Ravi",
-    "creatorEmail": "ravi@example.com",
+    "creator": "Aisha",
+    "creatorEmail": "aisha@example.com",
     "major": "Industrial Design",
     "category": "Engineering",
     "tools": [
@@ -742,7 +742,7 @@
     "duration": "11 weeks",
     "team": [
       {
-        "name": "Ravi",
+        "name": "Aisha",
         "role": "Product designer"
       },
       {
@@ -755,8 +755,8 @@
   {
     "id": "proj-019",
     "title": "Street Portraits of Long Island City",
-    "creator": "Imani",
-    "creatorEmail": "imani@example.com",
+    "creator": "Noah",
+    "creatorEmail": "noah@example.com",
     "major": "Photography",
     "category": "Art & Design",
     "tools": [
@@ -777,7 +777,7 @@
     "duration": "8 weeks",
     "team": [
       {
-        "name": "Imani",
+        "name": "Noah",
         "role": "Photographer"
       }
     ],
@@ -918,8 +918,8 @@
   {
     "id": "proj-023",
     "title": "Weather Dashboard",
-    "creator": "Bryan",
-    "creatorEmail": "bryan@example.com",
+    "creator": "Tomas",
+    "creatorEmail": "tomas@example.com",
     "major": "Computer Science",
     "category": "Technology",
     "tools": [
@@ -941,7 +941,7 @@
     "duration": "4 weeks",
     "team": [
       {
-        "name": "Bryan",
+        "name": "Tomas",
         "role": "Front-end developer"
       }
     ],
@@ -950,8 +950,8 @@
   {
     "id": "proj-024",
     "title": "Library Seat Finder",
-    "creator": "Bryan",
-    "creatorEmail": "bryan@example.com",
+    "creator": "Priyanka",
+    "creatorEmail": "priyanka@example.com",
     "major": "Computer Science",
     "category": "Technology",
     "tools": [
@@ -979,7 +979,7 @@
     "duration": "9 weeks",
     "team": [
       {
-        "name": "Bryan",
+        "name": "Priyanka",
         "role": "Full-stack developer"
       },
       {
@@ -1158,8 +1158,8 @@
   {
     "id": "proj-029",
     "title": "Home Network Security Audit",
-    "creator": "Zara",
-    "creatorEmail": "zara@example.com",
+    "creator": "Malik",
+    "creatorEmail": "malik@example.com",
     "major": "Cybersecurity",
     "category": "Technology",
     "tools": [
@@ -1193,7 +1193,7 @@
     "duration": "7 weeks",
     "team": [
       {
-        "name": "Zara",
+        "name": "Malik",
         "role": "Security tester"
       }
     ],
@@ -1588,8 +1588,8 @@
   {
     "id": "proj-039",
     "title": "Boutique Hotel Concept",
-    "creator": "Nia",
-    "creatorEmail": "nia@example.com",
+    "creator": "Lucas",
+    "creatorEmail": "lucas@example.com",
     "major": "Hospitality & Events",
     "category": "Business",
     "tools": [
@@ -1610,7 +1610,7 @@
     "duration": "10 weeks",
     "team": [
       {
-        "name": "Nia",
+        "name": "Lucas",
         "role": "Concept designer"
       }
     ],
@@ -1755,8 +1755,8 @@
   {
     "id": "proj-043",
     "title": "Patient Care Plan Template",
-    "creator": "Grace",
-    "creatorEmail": "grace@example.com",
+    "creator": "Daniel",
+    "creatorEmail": "daniel@example.com",
     "major": "Nursing",
     "category": "Healthcare",
     "tools": [
@@ -1777,7 +1777,7 @@
     "duration": "4 weeks",
     "team": [
       {
-        "name": "Grace",
+        "name": "Daniel",
         "role": "Designer"
       }
     ],
@@ -2272,6 +2272,282 @@
       {
         "name": "Kim",
         "role": "Music"
+      }
+    ],
+    "spotlight": false
+  },
+  {
+    "id": "proj-056",
+    "title": "Neighborhood Sketchbook Zine",
+    "creator": "Wen",
+    "creatorEmail": "wen@example.com",
+    "major": "Fine Arts",
+    "category": "Art & Design",
+    "tools": [
+      "Ink",
+      "Procreate",
+      "InDesign"
+    ],
+    "description": "A 24-page zine of ink sketches from walks around Queens, with short captions about each spot.",
+    "thumbnail": "assets/thumbnails/project-056.jpg",
+    "projectUrl": "https://example.com",
+    "date": "2026-10-20",
+    "likes": 58,
+    "views": 447,
+    "recommended": false,
+    "images": [],
+    "comments": [],
+    "role": "Illustrator",
+    "duration": "5 weeks",
+    "team": [
+      {
+        "name": "Wen",
+        "role": "Illustrator"
+      }
+    ],
+    "spotlight": false
+  },
+  {
+    "id": "proj-057",
+    "title": "Faces of the 7 Train",
+    "creator": "Imani",
+    "creatorEmail": "imani@example.com",
+    "major": "Photography",
+    "category": "Art & Design",
+    "tools": [
+      "Sony A7",
+      "Lightroom",
+      "Photoshop"
+    ],
+    "description": "A portrait series of commuters photographed at stations along the 7 line, with a short quote from each person.",
+    "thumbnail": "assets/thumbnails/project-057.jpg",
+    "projectUrl": "https://example.com",
+    "date": "2026-11-05",
+    "likes": 74,
+    "views": 602,
+    "recommended": false,
+    "images": [],
+    "comments": [
+      {
+        "id": "c-057-1",
+        "author": "Mei",
+        "text": "The quotes next to the portraits make this so personal.",
+        "date": "2026-11-12"
+      }
+    ],
+    "role": "Photographer",
+    "duration": "7 weeks",
+    "team": [
+      {
+        "name": "Imani",
+        "role": "Photographer"
+      },
+      {
+        "name": "Kofi",
+        "role": "Interviews"
+      }
+    ],
+    "spotlight": false
+  },
+  {
+    "id": "proj-058",
+    "title": "Stackable Seed Starter Trays",
+    "creator": "Ravi",
+    "creatorEmail": "ravi@example.com",
+    "major": "Industrial Design",
+    "category": "Engineering",
+    "tools": [
+      "Fusion 360",
+      "3D Printing",
+      "Keyshot"
+    ],
+    "description": "Stackable trays for starting seeds on a windowsill, designed to print in under four hours each and nest flat for storage.",
+    "thumbnail": "assets/thumbnails/project-058.jpg",
+    "projectUrl": "https://example.com",
+    "date": "2026-09-18",
+    "likes": 63,
+    "views": 518,
+    "recommended": false,
+    "images": [],
+    "comments": [],
+    "role": "Product designer",
+    "duration": "6 weeks",
+    "team": [
+      {
+        "name": "Ravi",
+        "role": "Product designer"
+      }
+    ],
+    "spotlight": false
+  },
+  {
+    "id": "proj-059",
+    "title": "Password Habits Awareness Kit",
+    "creator": "Zara",
+    "creatorEmail": "zara@example.com",
+    "major": "Cybersecurity",
+    "category": "Technology",
+    "tools": [
+      "Canva",
+      "Python",
+      "Google Forms"
+    ],
+    "description": "A poster set and short survey that teaches students to spot weak passwords, with a small checker script that runs offline.",
+    "thumbnail": "assets/thumbnails/project-059.jpg",
+    "projectUrl": "https://example.com",
+    "date": "2026-10-08",
+    "likes": 92,
+    "views": 871,
+    "recommended": false,
+    "images": [],
+    "comments": [
+      {
+        "id": "c-059-1",
+        "author": "Diego",
+        "text": "Handing this out at orientation would help a lot of people.",
+        "date": "2026-10-15"
+      }
+    ],
+    "role": "Developer and designer",
+    "duration": "5 weeks",
+    "team": [
+      {
+        "name": "Zara",
+        "role": "Developer and designer"
+      },
+      {
+        "name": "Ethan",
+        "role": "Survey design"
+      }
+    ],
+    "spotlight": false
+  },
+  {
+    "id": "proj-060",
+    "title": "Campus Open House Planner",
+    "creator": "Nia",
+    "creatorEmail": "nia@example.com",
+    "major": "Hospitality & Events",
+    "category": "Business",
+    "tools": [
+      "Excel",
+      "Canva",
+      "Trello"
+    ],
+    "description": "A checklist, budget sheet and day-of schedule for running a 150-guest campus open house.",
+    "thumbnail": "assets/thumbnails/project-060.jpg",
+    "projectUrl": "https://example.com",
+    "date": "2026-11-02",
+    "likes": 51,
+    "views": 394,
+    "recommended": false,
+    "images": [],
+    "comments": [],
+    "role": "Event planner",
+    "duration": "6 weeks",
+    "team": [
+      {
+        "name": "Nia",
+        "role": "Event planner"
+      }
+    ],
+    "spotlight": false
+  },
+  {
+    "id": "proj-061",
+    "title": "Safe Patient Transfer Quick Guide",
+    "creator": "Grace",
+    "creatorEmail": "grace@example.com",
+    "major": "Nursing",
+    "category": "Healthcare",
+    "tools": [
+      "Canva",
+      "Camera",
+      "Premiere Pro"
+    ],
+    "description": "A pocket guide and 90-second demo video on safe patient transfers, made for first-semester nursing students.",
+    "thumbnail": "assets/thumbnails/project-061.jpg",
+    "projectUrl": "https://example.com",
+    "date": "2026-10-27",
+    "likes": 79,
+    "views": 688,
+    "recommended": false,
+    "images": [],
+    "comments": [],
+    "role": "Producer and writer",
+    "duration": "5 weeks",
+    "team": [
+      {
+        "name": "Grace",
+        "role": "Producer and writer"
+      }
+    ],
+    "spotlight": false
+  },
+  {
+    "id": "proj-062",
+    "title": "Sorting Algorithm Race",
+    "creator": "Bryan",
+    "creatorEmail": "bryan@example.com",
+    "major": "Computer Science",
+    "category": "Education",
+    "tools": [
+      "Python",
+      "Pygame"
+    ],
+    "description": "Side-by-side animations of bubble, merge and quick sort racing on the same data, with live step counts.",
+    "thumbnail": "assets/thumbnails/project-062.jpg",
+    "projectUrl": "https://example.com",
+    "date": "2026-08-14",
+    "likes": 88,
+    "views": 940,
+    "recommended": false,
+    "images": [],
+    "comments": [],
+    "role": "Developer",
+    "duration": "4 weeks",
+    "team": [
+      {
+        "name": "Bryan",
+        "role": "Developer"
+      }
+    ],
+    "spotlight": false
+  },
+  {
+    "id": "proj-063",
+    "title": "Flashcard Maker with Spaced Review",
+    "creator": "Bryan",
+    "creatorEmail": "bryan@example.com",
+    "major": "Computer Science",
+    "category": "Technology",
+    "tools": [
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "description": "A web app that turns pasted notes into flashcards and schedules each card for review based on how well you knew it.",
+    "thumbnail": "assets/thumbnails/project-063.jpg",
+    "projectUrl": "https://example.com",
+    "date": "2026-11-10",
+    "likes": 96,
+    "views": 812,
+    "recommended": false,
+    "images": [],
+    "comments": [
+      {
+        "id": "c-063-1",
+        "author": "Lena",
+        "text": "Clean and easy to follow.",
+        "date": "2026-11-18"
+      }
+    ],
+    "role": "Front-end developer",
+    "duration": "6 weeks",
+    "team": [
+      {
+        "name": "Bryan",
+        "role": "Front-end developer"
       }
     ],
     "spotlight": false
