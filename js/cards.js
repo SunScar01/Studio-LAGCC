@@ -5,6 +5,46 @@ function formatCount(number) {
   return number >= 1000 ? (number / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(number);
 }
 
+// Copies text to the clipboard. Falls back to a hidden text box when the clipboard API is blocked. Returns true if it worked.
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch (error) {
+    try {
+      const box = document.createElement("textarea");
+      box.value = text;
+      box.setAttribute("readonly", "");
+      box.style.position = "fixed";
+      box.style.opacity = "0";
+      document.body.appendChild(box);
+      box.select();
+      const ok = document.execCommand("copy");
+      box.remove();
+      return ok;
+    } catch (fallbackError) {
+      return false;
+    }
+  }
+}
+
+// A small message at the bottom of the screen that fades away
+let toastTimer = 0;
+function showToast(message) {
+  let toast = document.getElementById("toast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "toast";
+    toast.className = "toast";
+    toast.setAttribute("role", "status");
+    document.body.appendChild(toast);
+  }
+  toast.textContent = message;
+  toast.classList.add("is-visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { toast.classList.remove("is-visible"); }, 2200);
+}
+
 function renderProjects(projects, grid, append) {
   const template = document.getElementById("project-card-template");
 
@@ -22,6 +62,12 @@ function renderProjects(projects, grid, append) {
     saveButton.setAttribute("aria-pressed", String(isBookmarked(project.id)));
     saveButton.addEventListener("click", function () {
       saveButton.setAttribute("aria-pressed", String(toggleBookmark(project.id)));
+    });
+
+    const shareButton = card.querySelectorAll(".project-card__tools .icon-button")[1];
+    shareButton.addEventListener("click", async function () {
+      const link = new URL(url, window.location.href).href;     // full address, not just project.html?id=...
+      showToast((await copyText(link)) ? "Link copied" : "Could not copy the link");
     });
 
     // the picture link repeats the title link, so keyboard and screen reader users skip it

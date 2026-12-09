@@ -169,6 +169,9 @@
     const main = $("project-image");
     const all = [project.thumbnail].concat(project.images || []);
     main.onerror = function () { main.onerror = null; main.src = "assets/images/no-image.svg"; };
+    main.addEventListener("load", function () {          // square or tall pictures are shown whole instead of cropped
+      main.classList.toggle("is-tall", main.naturalWidth / main.naturalHeight < 1.5);
+    });
     main.src = all[0];
     main.alt = project.title + " (image 1 of " + all.length + ")";
     if (all.length < 2) return;
@@ -216,14 +219,14 @@
 
     $("share-button").addEventListener("click", async function () {
       const url = window.location.href;
-      try {
-        await navigator.clipboard.writeText(url);
+      if (await copyText(url)) {
         say("Link copied");
+        showToast("Link copied");
         const button = $("share-button");
         button.textContent = "Link copied";
         setTimeout(function () { button.textContent = "Share"; }, 2000);
-      } catch (error) {
-        window.prompt("Copy this link", url);       // clipboard blocked (for example on plain http)
+      } else {
+        window.prompt("Copy this link", url);       // clipboard blocked: let the person copy it by hand
       }
     });
   }
