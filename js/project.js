@@ -4,6 +4,7 @@
   const MAX_COMMENT = 500;
   const $ = function (id) { return document.getElementById(id); };
   let project = null;
+  let allProjects = [];
   let comments = [];
 
   function formatMonth(iso) {
@@ -14,6 +15,33 @@
   function formatShort(iso) {
     const date = new Date(iso + "T00:00:00");
     return isNaN(date) ? "" : date.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+  }
+
+  function ago(iso) {
+    const date = new Date(iso + "T00:00:00");
+    if (isNaN(date)) return "";
+    const days = Math.floor((Date.now() - date.getTime()) / 86400000);
+    if (days <= 0) return "today";
+    if (days === 1) return "yesterday";
+    if (days < 60) return days + " days ago";
+    if (days < 730) return Math.floor(days / 30) + " months ago";
+    return Math.floor(days / 365) + " years ago";
+  }
+
+  const FOLLOW_KEY = "lagccStudioFollowing";
+  function getFollowing() {
+    try {
+      const list = JSON.parse(localStorage.getItem(FOLLOW_KEY) || "[]");
+      return Array.isArray(list) ? list : [];
+    } catch (error) {
+      return [];
+    }
+  }
+  function toggleFollow(name) {
+    const list = getFollowing();
+    const next = list.includes(name) ? list.filter(function (n) { return n !== name; }) : list.concat(name);
+    try { localStorage.setItem(FOLLOW_KEY, JSON.stringify(next)); } catch (error) { console.error(error); return list.includes(name); }
+    return next.includes(name);
   }
 
   function say(message) {
@@ -62,21 +90,59 @@
     $("fact-duration").textContent = project.duration || "Not listed";
     $("fact-tools").textContent = project.tools && project.tools.length ? project.tools.join(", ") : "Not listed";
     $("fact-date").textContent = formatMonth(project.date);
-    $("project-about").textContent = project.description || "";
+    $("project-lede").textContent = project.description || "";
+    $("project-lede").hidden = !project.description;
+    if (project.about) {                                  // optional longer text: the section only shows when a project has one
+      $("project-about").textContent = project.about;
+      $("about-section").hidden = false;
+    }
 
     $("team-count").textContent = team.length + (team.length === 1 ? " person made this project" : " people made this project");
     const list = $("team-list");
     team.forEach(function (member) {
       const item = document.createElement("li");
+      item.className = "member-card";
+      const top = document.createElement("div");
+      top.className = "member-card__top";
       const text = document.createElement("div");
       const name = document.createElement("strong");
       const role = document.createElement("span");
+      const school = document.createElement("span");
       name.textContent = member.name;
       role.textContent = member.role;
+      school.textContent = "LaGuardia Community College";
       text.appendChild(name);
       text.appendChild(role);
-      item.appendChild(dot(member.name));
-      item.appendChild(text);
+      text.appendChild(school);
+      top.appendChild(dot(member.name));
+      top.appendChild(text);
+
+      const actions = document.createElement("div");
+      actions.className = "member-card__actions";
+      const follow = document.createElement("button");
+      follow.type = "button";
+      follow.className = "button member-card__follow";
+      function paintFollow() {
+        const on = getFollowing().includes(member.name);
+        follow.setAttribute("aria-pressed", String(on));
+        follow.textContent = on ? "Following" : "Follow";
+      }
+      paintFollow();
+      follow.addEventListener("click", function () {
+        if (!requireLogin("follow students")) return;
+        toggleFollow(member.name);
+        paintFollow();
+        say(getFollowing().includes(member.name) ? "Following " + member.name : "Unfollowed " + member.name);
+      });
+      const view = document.createElement("a");
+      view.className = "member-card__profile";
+      view.href = "profile.html?name=" + encodeURIComponent(member.name);
+      view.textContent = "View profile";
+      actions.appendChild(follow);
+      actions.appendChild(view);
+
+      item.appendChild(top);
+      item.appendChild(actions);
       list.appendChild(item);
     });
   }
@@ -157,13 +223,39 @@
       const when = document.createElement("span");
       const text = document.createElement("p");
       name.textContent = comment.author;
-      when.textContent = formatShort(comment.date);
+      when.textContent = ago(comment.date);
+      when.title = formatShort(comment.date);
       text.textContent = comment.text;               // never innerHTML: comments are user text
       head.className = "comment-list__head";
       head.appendChild(name);
       head.appendChild(when);
+
+      const actions = document.createElement("p");
+      actions.className = "comment-list__actions";
+      const like = document.createElement("button");
+      like.type = "button";
+      like.setAttribute("aria-pressed", "false");
+      like.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Like';
+      like.addEventListener("click", function () {   // only for this visit: comments have no like count yet
+        if (!requireLogin("like comments")) return;
+        like.setAttribute("aria-pressed", String(like.getAttribute("aria-pressed") !== "true"));
+      });
+      const reply = document.createElement("button");
+      reply.type = "button";
+      reply.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 6 6v3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Reply';
+      reply.addEventListener("click", function () {
+        if (!requireLogin("reply to comments")) return;
+        const field = $("comment-text");
+        field.value = "@" + comment.author + " ";
+        field.dispatchEvent(new Event("input"));
+        field.focus();
+      });
+      actions.appendChild(like);
+      actions.appendChild(reply);
+
       body.appendChild(head);
       body.appendChild(text);
+      body.appendChild(actions);
       item.appendChild(dot(comment.author));
       item.appendChild(body);
       list.appendChild(item);
@@ -180,6 +272,7 @@
     $("comment-me").textContent = name.charAt(0).toUpperCase();
     const field = $("comment-text");
     const post = $("comment-post");
+    field.placeholder = "Share feedback or ask " + project.creator + " a question\u2026";
     field.addEventListener("input", function () {
       $("comment-count").textContent = field.value.length + "/" + MAX_COMMENT;
       post.disabled = field.value.trim() === "";
@@ -199,10 +292,25 @@
     });
   }
 
+  function renderRelated(all) {
+    const others = all.filter(function (p) { return p.id !== project.id; });
+    const byLikes = function (a, b) { return b.likes - a.likes; };
+    const same = others.filter(function (p) { return p.category === project.category; }).sort(byLikes);
+    const rest = others.filter(function (p) { return p.category !== project.category; }).sort(byLikes);
+    const picks = same.concat(rest).slice(0, 4);       // same category first, then the most liked
+    if (!picks.length) return;
+    renderProjects(picks, $("related-grid"));
+    const link = $("related-all");
+    link.textContent = "View all " + project.category + " \u2192";
+    link.href = "index.html?category=" + encodeURIComponent(project.category);
+    $("related-section").hidden = false;
+  }
+
   async function init() {
     const id = new URLSearchParams(window.location.search).get("id");
     try {
       const projects = await loadProjects();
+      allProjects = projects;
       project = projects.find(function (p) { return p.id === id; });
     } catch (error) {
       console.error(error);
@@ -218,6 +326,7 @@
     setupActions();
     renderComments();
     setupCommentForm();
+    renderRelated(allProjects);
     $("project-page").hidden = false;
     if (window.location.hash === "#comments") $("comments").scrollIntoView();
   }
