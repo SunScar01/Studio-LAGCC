@@ -47,7 +47,8 @@
         "role": "Designer and developer"
       }
     ],
-    "spotlight": true
+    "spotlight": true,
+    "about": "## The idea\nI wanted to make a puzzle game that feels calm but still makes you think. The core idea is a set of rooms that rotate, so the way out is never in the direction you first expect. Every level teaches one new rule and then asks you to combine it with the ones you already know.\n\n## How I built it\nI modelled the rooms and props in Blender, then brought them into Unity and wrote the player controls, the rotation logic and the level loader in VS Code. Early levels were built on paper first, so the difficulty curve was planned before any code existed. I played every level many times and changed any room where testers got stuck for more than a few minutes.\n\n## Sound and feel\nThe music and sound effects were chosen to stay in the background, with a soft tone each time a room locks into place. Playtesters said the sound made the game feel finished, so a lot of the final polish went there.\n\n## What I learned\nFinishing a whole game alone in eight weeks meant cutting ideas early. Hint buttons and extra worlds are the first things planned for a future version."
   },
   {
     "id": "proj-002",
@@ -84,7 +85,8 @@
         "role": "Character artist"
       }
     ],
-    "spotlight": true
+    "spotlight": true,
+    "about": "## The idea\nThis is a 3D male character made for an online PVP game. The brief was a fighter who looks believable up close but still reads clearly from far away, because players mostly see characters at a distance in a match.\n\n## Process\nI started with reference boards and quick silhouette sketches, then picked one design and drew a front, side and back turnaround sheet. The model was built and sculpted in Blender, with a clean topology so it can bend properly when animated. Textures were painted by hand, and Canva was used to lay out the final presentation boards.\n\n## Animation\nA short idle loop and a walk cycle were rigged and animated in Blender. The goal was smooth motion with small details, like cloth that moves a little after the body stops.\n\n## Result\nThe final package includes the turnaround sheet, close-up renders and the animated clips. Next steps would be a second outfit and attack animations."
   },
   {
     "id": "proj-003",
@@ -126,7 +128,8 @@
         "role": "Interface design"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "## The problem\nMany antivirus tools slow a computer down or only react after damage is done. This project is a Windows antivirus that runs quietly in the background, detects malware automatically, removes it, and deep-scans every app that gets downloaded.\n\n## How it works\nDetection uses a mix of signature rules written in YARA and checks on how a program behaves, such as which system files it tries to touch. Ghidra was used to take apart real sample behavior so the rules match what malware actually does. The scanner and background service were written with the Windows SDK in Visual Studio. A separate part watches key system files and blocks changes that could cause a crash or corruption.\n\n## Testing safely\nAll testing happened inside VirtualBox machines that were isolated from the network. ProcMon logs showed exactly what each sample did, and Sam ran extra security tests against the finished build.\n\n## Team\nTylor built the scanner and service, Sam handled security testing and Noor designed the interface so the results are easy to understand."
   },
   {
     "id": "proj-004",
@@ -178,7 +181,8 @@
         "role": "Finance lead"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "This project tests whether an AI model can read a share-price graph and tell a user when a trend turns up or down. Dyson built the data pipeline in Python and ran a local language model through LM Studio, with LangChain connecting the model to the chart data. Elena and Raj, from the business side, chose which indicators to use and checked the explanations for plain language.\n\nThe model got the trend wrong about four times out of ten on the test data, so it is meant for learning and not for real trading. The team documented the misses to see what to fix next."
   },
   {
     "id": "proj-005",
@@ -217,7 +221,8 @@
         "role": "Prototyping"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "## The idea\nStudents are always looking for an outlet on campus. This portable charger has a built-in solar panel, so it can top up a phone from sunlight when there is no wall nearby, and its case is designed to survive a backpack.\n\n## Design and build\nThe case was modelled in Fusion 360 and printed on a 3D printer, going through several versions until the panel, battery and ports fit with no loose parts. An Arduino reads the battery level and controls charging, so it stops before overcharging. Ibrahim wired and tested the electronics, and Chloe built and adjusted the prototypes.\n\n## Testing\nWe charged a phone outdoors at different times of day and recorded how fast the battery level rose. Cloudy weather charges slowly, so the charger can also be filled from a wall adapter.\n\n## Next steps\nA larger panel and a weather-sealed case would make it more useful outdoors."
   },
   {
     "id": "proj-006",
@@ -252,7 +257,8 @@
         "role": "Marketing"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A full business plan for a student-run coffee cart, written to find out whether a small stand on campus could make money. Omar built the cost estimates and pricing in Excel, covering supplies, equipment, permits and the number of cups needed to break even each week.\n\nAna worked on the marketing side and the pitch deck, made in Canva and PowerPoint. The plan includes a simple menu, a launch week offer and a schedule that matches class times, when most students are looking for coffee."
   },
   {
     "id": "proj-007",
@@ -282,7 +288,8 @@
         "role": "Designer"
       }
     ],
-    "spotlight": true
+    "spotlight": true,
+    "about": "A set of five posters made for a campus health fair, covering flu shots, hand-washing and healthy sleep. Priya wrote short, direct messages and used large type and bold colors so each poster can be read from across a room.\n\nThe illustrations were drawn in Illustrator and finished in Photoshop. Each poster uses the same layout and icon style, so together they look like one campaign. They were printed and displayed at the fair and shared with the nursing department."
   },
   {
     "id": "proj-008",
@@ -331,7 +338,8 @@
         "role": "User research"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A web app that helps students find and join study groups by course and time. Students post a group with a course name, a day and a place, and others can filter the list and join with one click.\n\nChris designed and built it with HTML, CSS and JavaScript, using Firebase to store the groups. Kofi interviewed classmates about how they currently find study partners, and the results shaped the layout. Feedback from testers included filtering by building, which is planned for the next version."
   },
   {
     "id": "proj-009",
@@ -362,7 +370,8 @@
         "role": "Builder and programmer"
       }
     ],
-    "spotlight": true
+    "spotlight": true,
+    "about": "## The idea\nHouseplants usually die because of too much or too little water. This system measures the soil moisture and waters the plant only when it needs it, and it sends a phone alert when the water tank is running low. It was built for a plant biology class to test how steady watering affects growth.\n\n## How it works\nMoisture sensors in the soil are read by an Arduino, which switches a small pump on for a few seconds when the soil is dry. A Raspberry Pi collects the readings and runs a Python script that stores them and sends the low-tank alert to a phone.\n\n## Testing\nI grew two groups of plants side by side, one with the system and one watered by hand, and recorded moisture readings for several weeks. The automatic plants stayed in a steadier moisture range.\n\n## What I learned\nCalibrating the sensors took longer than building the pump. Each sensor reads a little differently, so every one needs its own dry and wet reference."
   },
   {
     "id": "proj-010",
@@ -408,7 +417,8 @@
         "role": "Level art"
       }
     ],
-    "spotlight": true
+    "spotlight": true,
+    "about": "## The idea\nSubway Run is a 2D pixel-art platformer about dodging obstacles on a subway platform before the train leaves. It is meant to be quick to pick up, with short levels that people can finish in a few minutes.\n\n## Making it\nMarcus designed the game and programmed it in Godot. Eli drew the level art and the character animations in Aseprite, keeping to a small color palette so everything stays readable at a small size. Tasha recorded and edited the original music and sound effects in Audacity, including a station announcement that plays at the start of each level.\n\n## Level design\nEach level adds one new danger, such as a sliding cart, a closing door or a crowd. The first levels were tested with classmates, and levels that were too hard or too easy were changed before the final version.\n\n## Next\nMore levels are coming soon, along with a score board that saves the best times."
   },
   {
     "id": "proj-011",
@@ -447,7 +457,8 @@
         "role": "Sound"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "## The story\nLast Train Home is an eight-minute short film about a late-night commuter on the 7 train who is trying to get home before the last run. It is a quiet film with very little dialogue, built from small moments between stations.\n\n## Production\nThe film was shot over three weekends in Queens on a Sony A7. Valeria directed and edited, Hamid handled the cinematography and Joy recorded and mixed the sound. Shooting on the train meant working in short windows, so every shot was planned on a storyboard and shot list beforehand.\n\n## Post-production\nEditing was done in Premiere Pro and the color grade in DaVinci Resolve. The grade uses cooler greens and yellows to feel like fluorescent light on a night train. Sound was layered from recorded station noise, doors and announcements so the city is always present.\n\n## What was learned\nNatural light and real locations look better than anything staged, but they cost time. A detailed plan made the three weekends enough."
   },
   {
     "id": "proj-012",
@@ -485,7 +496,8 @@
         "role": "Producer and editor"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A documentary built from interviews with shop owners along Roosevelt Avenue. Andre asked each owner the same few questions about how the street has changed, then cut the answers together so the owners seem to be talking to each other.\n\nAudio was recorded on a Zoom H5 and cleaned in Audacity, and the film was edited in Premiere Pro. Because the interviews were done in busy shops, most of the work was in the sound, removing noise while keeping the feeling of the street."
   },
   {
     "id": "proj-013",
@@ -529,7 +541,8 @@
         "role": "Painter"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "Six oil portraits of family members, painted from photographs over twelve weeks. Each portrait starts with a quick value study to plan the light and dark areas, then builds up from thin layers to the final details in the face and hands.\n\nAfter the paintings were finished they were photographed and edited in Photoshop to make a digital catalogue, with a short note about each person. The goal was to show how a family's faces and stories can be kept in one collection."
   },
   {
     "id": "proj-014",
@@ -579,7 +592,8 @@
         "role": "Illustrator"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A set of ink and watercolor landscapes of neighborhood parks in Queens. Wen sketched each scene outdoors, then added watercolor washes in the studio, keeping the ink lines loose so the paper still shows through.\n\nThe finished pieces were scanned and cleaned up in Procreate, where colors were matched to the originals. The series is meant to show that ordinary places near home are worth looking at slowly."
   },
   {
     "id": "proj-015",
@@ -610,7 +624,8 @@
         "role": "Designer"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "Four posters that explore how the style of the type changes the mood of one short poem. The same words appear in a calm serif, a heavy sans-serif, a handwritten style and a stacked layout. Darnell designed them in Illustrator and InDesign and tested layouts in Figma."
   },
   {
     "id": "proj-016",
@@ -652,7 +667,8 @@
         "role": "Copywriting"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A complete brand identity for a neighborhood bakery: a logo, packaging and a menu. Sofia began by talking with the owner about the shop's style and customers, then sketched logo ideas and refined the one that felt the most welcoming.\n\nThe packaging uses a simple stamp mark and a warm color palette, so it looks good on boxes, bags and stickers. Leo wrote the menu copy and product names. The owner's feedback changed the logo twice before it was approved."
   },
   {
     "id": "proj-017",
@@ -696,7 +712,8 @@
         "role": "Product designer"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A desk lamp with swappable arms, so one base can have a short arm for reading or a long arm for drawing. Ravi designed the parts in Fusion 360 and tested the fit on a 3D printer, adjusting the joint until the arms clicked in firmly without wobbling.\n\nThe final renders were made in Keyshot to show the lamp in different finishes. The design is meant to be repaired or changed by replacing one part instead of throwing the whole lamp away."
   },
   {
     "id": "proj-018",
@@ -750,7 +767,8 @@
         "role": "Materials testing"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "## The problem\nBike helmets are bulky and many riders leave them at home because they do not fit in a bag. This design folds flat so it can slide into a backpack or tote and still gives full head protection when it is open.\n\n## Three rounds of prototypes\nThe first round was a quick model to test how the panels could fold. The second used a hinge system modelled in Rhino and printed in 3D, which showed that the hinges were the weak point. The third round changed the hinge shape and locking tab, and the helmet then held its shape when opened and locked.\n\n## Testing materials\nMateo ran the materials testing, comparing several printed plastics for strength and weight. Sketches and final renders were finished in Illustrator.\n\n## Result\nThe final prototype folds to about a third of its open depth. It is a concept and not safety certified, so real helmets would need official impact testing before anyone rides in one."
   },
   {
     "id": "proj-019",
@@ -781,7 +799,8 @@
         "role": "Photographer"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "Twenty black-and-white portraits of people who work in Long Island City, including cooks, drivers, shop owners and builders. Noah asked each person for permission and a few minutes, then photographed them where they work.\n\nAll photos were taken with a Canon R6 and edited in Lightroom and Photoshop, using the same contrast and tone for the whole series so the faces stand out. A short caption beside each portrait gives the person's job and how long they have worked in the neighborhood."
   },
   {
     "id": "proj-020",
@@ -819,7 +838,8 @@
         "role": "Photographer"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A photo essay on how the city looks between midnight and dawn, from empty stations to the first delivery trucks. Imani shot it on a Sony A7 using only street light and storefront signs, and edited the set in Lightroom and Capture One for a consistent, quiet mood."
   },
   {
     "id": "proj-021",
@@ -871,7 +891,8 @@
         "role": "Hardware"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A projected wall that reacts to movement, built for a student showcase. When people walk past, shapes in the projection follow them and ripple outward, so the wall feels like it is paying attention.\n\nKai wrote the visuals in p5.js and connected the sensors using an Arduino. Omari built the hardware and mounting, and Luz made sounds that change with the amount of movement. During the showcase visitors stayed longer than expected, mainly to see how their group moved the image together."
   },
   {
     "id": "proj-022",
@@ -913,7 +934,8 @@
         "role": "3D modelling"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "## The idea\nNew students often walk past campus buildings without knowing what is inside them. This phone app shows facts about a building when you point your camera at it, such as what departments are inside, when it opened and where the entrances are.\n\n## How it works\nThe app was built in Unity with Vuforia, which recognizes a building from a stored photo and places information on the screen over the live camera view. Beth made the 3D models and icons in Blender, so the labels look like part of the scene.\n\n## Challenges\nRecognition worked best in even light and was less reliable in strong sun or at night. The solution was to take reference photos at different times of day and to add a manual building list as a backup.\n\n## Testing\nClassmates tried the tour on a short walk around the campus. Most asked for directions between buildings, which is the next feature planned."
   },
   {
     "id": "proj-023",
@@ -945,7 +967,8 @@
         "role": "Front-end developer"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A weather dashboard that shows a 7-day forecast and saves favourite cities in the browser. Tomas built it with HTML, CSS and JavaScript and used the free Open-Meteo API, so there is no key to manage. The layout switches to one column on a phone."
   },
   {
     "id": "proj-024",
@@ -987,7 +1010,8 @@
         "role": "Testing"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A web app where students report free seats in the library, with live counts for each floor. Anyone can tap a floor to say how busy it is, and the numbers update for everyone.\n\nPriyanka built the back end with Flask and SQLite and the front end with simple pages that work well on a phone. Dev tested it with classmates and found that old reports were misleading, so each report now expires after about 30 minutes."
   },
   {
     "id": "proj-025",
@@ -1030,7 +1054,8 @@
         "role": "Developer"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A visualizer that shows how breadth-first search, depth-first search and A* solve the same random maze. The animation highlights each square the search visits, so you can see why A* usually finishes faster than the other two.\n\nBryan wrote it in Python with Pygame and added controls to generate a new maze and change the speed. It is meant as a teaching tool for students who are just learning how these algorithms work."
   },
   {
     "id": "proj-026",
@@ -1080,7 +1105,8 @@
         "role": "Developer"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A small monitor that checks the speed of the lab network every hour and shows the results on a chart. Hassan set up a Raspberry Pi to run a Python script that records download and upload speed, then sent the data to Grafana.\n\nAfter a few weeks the chart showed that the network slowed down at the same time each afternoon, which helped the lab staff plan when to run big downloads."
   },
   {
     "id": "proj-027",
@@ -1111,7 +1137,8 @@
         "role": "Writer and designer"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A step-by-step visual guide for new students building a budget computer. It covers choosing parts, checking that they fit together and the order to assemble them. Mia planned the parts list in PCPartPicker and designed the guide in Canva, with photos edited in Photoshop."
   },
   {
     "id": "proj-028",
@@ -1153,7 +1180,8 @@
         "role": "Data labelling"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A classifier that flags suspicious emails and also explains why, such as a mismatched link or an urgent request for a password. Zara trained it in Python with scikit-learn on a public dataset of phishing and normal emails.\n\nEthan labelled extra examples and checked the explanations for mistakes. The results were tested against messages the model had never seen, and the project notes which kinds of emails it still misses so users know not to rely on it alone."
   },
   {
     "id": "proj-029",
@@ -1197,7 +1225,8 @@
         "role": "Security tester"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A checklist and report from auditing three home networks, done with the written consent of each owner. Malik scanned each network with Nmap and Wireshark from a Kali Linux machine, looking for open ports, old router settings and weak passwords.\n\nEach owner received a plain-language report with the problems ranked by risk and simple steps to fix them. Common findings were default router passwords and devices that had never been updated."
   },
   {
     "id": "proj-030",
@@ -1255,7 +1284,8 @@
         "role": "Drawings"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "## The challenge\nThe goal was to build a scale model of a pedestrian bridge from balsa wood that could hold at least 20 times its own weight, using as little material as possible.\n\n## Design\nGabriela drew the structural design and worked out where the loads would travel using hand calculations and an Excel sheet. A truss pattern was chosen because it spreads force through triangles, so each piece is mostly pulled or pushed along its length. Amara produced the AutoCAD drawings used to cut and assemble the parts.\n\n## Building and testing\nThe pieces were cut and glued with careful joints, since most failures start at a joint. Pete ran the load test by adding weight slowly until the bridge reached its limit. The final model held 20 times its own weight, which matched the calculations.\n\n## What was learned\nThe first model failed at one corner joint, and reinforcing only that joint was lighter than making every piece thicker."
   },
   {
     "id": "proj-031",
@@ -1290,7 +1320,8 @@
         "role": "Research"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A plan for collecting rainwater from a campus roof to water the garden. Idris measured the roof area and used local rainfall numbers to estimate how much water could be collected in a month, then sized the tanks and pipes in AutoCAD and Excel.\n\nFen researched the rules and costs, and the final layout was modelled in SketchUp. The estimate shows the system would cover most of the garden's summer water needs."
   },
   {
     "id": "proj-032",
@@ -1328,7 +1359,8 @@
         "role": "Developer"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A simple habit tracker with streaks and a weekly summary. Olivia built it with React and Firebase so the habits stay saved between visits. The main screen has only a checklist and a streak counter, to keep daily use quick. It works on phones and computers and loads quickly."
   },
   {
     "id": "proj-033",
@@ -1371,7 +1403,8 @@
         "role": "Developer"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A desktop tool that scales recipes to any number of servings and converts units between cups, grams and ounces. Jamal built it in Python with Tkinter, so it runs without a browser, and tested it with recipes from family and friends."
   },
   {
     "id": "proj-034",
@@ -1408,7 +1441,8 @@
         "role": "Analyst"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A monthly budget workbook with charts, built for students renting for the first time. Elena set up categories for rent, food, transport and savings, and the charts update automatically as numbers are typed in. It was built in Excel and also works in Google Sheets."
   },
   {
     "id": "proj-035",
@@ -1443,7 +1477,8 @@
         "role": "Interviews"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A short guide and template set for food-truck owners who keep their own books. Tariq covers tracking daily sales, separating personal and business spending and getting ready for tax time. Rosa interviewed two owners so the examples match real trucks. The templates are in Excel and QuickBooks."
   },
   {
     "id": "proj-036",
@@ -1485,7 +1520,8 @@
         "role": "Finance"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A pitch deck and financial plan for a healthy snack box made for students. Hana researched what students currently buy between classes, then designed three box sizes and a monthly subscription.\n\nDylan built the financial plan in Excel, with costs, prices and a break-even point. The final pitch was presented in PowerPoint and Canva and the main feedback was to start with one box size first."
   },
   {
     "id": "proj-037",
@@ -1529,7 +1565,8 @@
         "role": "Marketer"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A three-month content plan and results report for a neighborhood gym. Marcus planned weekly posts in Canva and scheduled them with Buffer, then tracked reach and sign-up questions in Excel. Posts showing real members and short workouts did best. The report ends with ideas for what the gym should repeat next quarter."
   },
   {
     "id": "proj-038",
@@ -1583,7 +1620,8 @@
         "role": "Logistics"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A full plan for a 200-person career fair, including the budget, the schedule and the vendor list. Nia split the work into tasks in Trello and built the budget in Excel, with prices from several venues and caterers.\n\nJon handled logistics, such as table layouts, loading times and signs. The finished plan includes a run-of-day schedule, a checklist for the week before and a Canva map of the room."
   },
   {
     "id": "proj-039",
@@ -1614,7 +1652,8 @@
         "role": "Concept designer"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A concept and budget for a 20-room boutique hotel in Long Island City. Lucas picked the target guests, mainly travelers visiting Manhattan who want a quieter place nearby, and designed the rooms, lobby and a small cafe around them.\n\nThe layout was modelled in SketchUp, and the costs and expected income were calculated in Excel. The concept was pitched in a PowerPoint deck with room renderings and a first-year budget."
   },
   {
     "id": "proj-040",
@@ -1652,7 +1691,8 @@
         "role": "Researcher"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "Plain-language fact sheets on tenant rights, covering repairs, deposits and what to do if a landlord does not respond. Sade researched each topic and wrote it at an easy reading level, and a faculty member reviewed the sheets before they were shared. They were laid out in Word and Canva."
   },
   {
     "id": "proj-041",
@@ -1700,7 +1740,8 @@
         "role": "Presenting"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A case brief and slides prepared for the college mock trial team. Victor summarized the facts, the legal issues and the key arguments for each side using Westlaw, and Ines used the slides to practice the opening statement. The brief and the slides were made in Word and PowerPoint."
   },
   {
     "id": "proj-042",
@@ -1750,7 +1791,8 @@
         "role": "Producer"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A three-minute training video on hand hygiene for new nursing students. It shows each step of proper hand-washing and the common spots people miss. Grace filmed it in a lab, edited it in Premiere Pro and added on-screen text in Canva. A short quiz at the end checks that the steps were remembered."
   },
   {
     "id": "proj-043",
@@ -1781,7 +1823,8 @@
         "role": "Designer"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A fillable care plan template that was tested by classmates during lab practice. Daniel organized it into assessment, goals, actions and follow-up, and it was made in Word and Canva with a Google Form for collecting feedback. Testers asked for larger boxes, which were added."
   },
   {
     "id": "proj-044",
@@ -1823,7 +1866,8 @@
         "role": "Photography"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A cookbook of 15 meals that cost under five dollars per serving, with nutrition facts for each recipe. Rosa tested every recipe in a home kitchen and tracked the exact cost of each ingredient.\n\nAmir photographed the dishes, and the book was laid out in Canva. Each page lists the cost, the cooking time and a swap for common allergies or missing ingredients."
   },
   {
     "id": "proj-045",
@@ -1867,7 +1911,8 @@
         "role": "Developer"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A web tool that totals the cost and calories for a week of meals. Tess built it with HTML, CSS and JavaScript, and it updates the totals as you add or remove a meal. It is meant to help students plan cheap, balanced meals."
   },
   {
     "id": "proj-046",
@@ -1908,7 +1953,8 @@
         "role": "Research"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A set of illustrated exercise cards for hand recovery, with large text so they are easy to read. Ping drew each exercise in Illustrator and laid out the cards in Canva, and Cora researched the movements and checked the instructions. The cards were printed in large type so they are easy to read for people with weak eyesight or pain."
   },
   {
     "id": "proj-047",
@@ -1938,7 +1984,8 @@
         "role": "Designer"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A 3D-printed grip that makes spoons and forks easier to hold for people with weak or limited grip. Hugo designed it in Fusion 360 and printed several sizes to find a shape that fits a range of hand sizes.\n\nThe prototype was tested with three people, who said what felt comfortable and what slipped. Their feedback led to a softer shape and a deeper groove for the thumb."
   },
   {
     "id": "proj-048",
@@ -1976,7 +2023,8 @@
         "role": "Designer"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "An infographic that answers the ten most common questions about vaccines in plain words. Layla gathered the questions from classmates and used trusted health sources for each answer. It was designed in Illustrator and Canva, with the numbers organized in Excel."
   },
   {
     "id": "proj-049",
@@ -2024,7 +2072,8 @@
         "role": "Data entry"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A survey of 120 people about how easy it is to reach clinics in their neighborhood. Responses were collected with Google Forms, cleaned in Excel and shown in an interactive map made in Tableau.\n\nThe map lets visitors filter by travel time and by the type of care people said they needed. The survey shows which areas have the longest trips to care, which could help community groups decide where to share information."
   },
   {
     "id": "proj-050",
@@ -2073,7 +2122,8 @@
         "role": "Writer and designer"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A pocket guide for dog and cat first aid, reviewed by a vet technician before it was finished. Bianca covers common emergencies like cuts, heat stress and choking, with steps that are short enough to follow in a stressful moment. It was designed in Canva and Illustrator."
   },
   {
     "id": "proj-051",
@@ -2104,7 +2154,8 @@
         "role": "Analyst"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A dashboard of adoption rates at a local shelter by month and animal type. Eddie cleaned the shelter's records in Excel, used Python to check the numbers and built the charts in Tableau. It shows that adoptions peak in the summer."
   },
   {
     "id": "proj-052",
@@ -2141,7 +2192,8 @@
         "role": "Creator"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "Flashcards for cell biology, with diagrams drawn by hand and scanned. Amara made the cards in Anki and Canva so they can be studied in order or shuffled. Each card has a simple diagram on one side and the answer on the other."
   },
   {
     "id": "proj-053",
@@ -2189,7 +2241,8 @@
         "role": "Data"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A month-long experiment tracking compost temperature with a sensor. Felix built an Arduino logger that records the temperature in the center of the bin every hour, and the readings were charted in Excel.\n\nThe data shows the pile heating up in the first week, staying warm while the material broke down and then cooling. A second team member helped turn and water the compost on a regular schedule so each change was recorded."
   },
   {
     "id": "proj-054",
@@ -2239,7 +2292,8 @@
         "role": "Developer"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A quiz app for practising Spanish vocabulary with spaced repetition. Ayesha built it with HTML, CSS and JavaScript, and words you miss come back sooner. The app also keeps a daily streak to encourage short, regular practice. It starts with common everyday words and moves up to harder ones as the player improves."
   },
   {
     "id": "proj-055",
@@ -2274,7 +2328,8 @@
         "role": "Music"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "## The idea\nBodega Cat is a pixel-art platformer about a cat who runs a corner store. During the day the cat stocks shelves and helps customers, and at night the store turns into a platforming level full of mice, spilled boxes and a very suspicious mop.\n\n## How it was made\nThe game was built in Godot over twelve weeks. The art and animation were drawn in Aseprite, including the cat's walk, jump and sleepy idle animations. Music and sound effects were made in Audacity, with sounds recorded from real objects like a cash drawer and a door bell.\n\n## Design choices\nThe day levels are slow and relaxing and the night levels are fast, so players get a break between harder sections. Controls were kept simple, with move, jump and one action button, so the game works well on a keyboard or controller.\n\n## Next steps\nMore shop items, a score board and a second neighborhood are planned."
   },
   {
     "id": "proj-056",
@@ -2305,7 +2360,8 @@
         "role": "Illustrator"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A 24-page zine of ink sketches from walks around Queens, with a short caption about each spot. Wen drew the sketches on location, edited them in Procreate and laid out the pages in InDesign for printing. The zine was printed in a small run and shared with classmates and neighbors."
   },
   {
     "id": "proj-057",
@@ -2347,7 +2403,8 @@
         "role": "Interviews"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A portrait series of commuters photographed at stations along the 7 line, each with a short quote about their daily ride. Imani asked permission before every photo and shot with a Sony A7 in the natural light of the platforms.\n\nKofi did the interviews and wrote down the quotes. The images were edited in Lightroom and Photoshop with a consistent look, so the series feels like one ride from the first station to the last."
   },
   {
     "id": "proj-058",
@@ -2378,7 +2435,8 @@
         "role": "Product designer"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "Stackable trays for starting seeds on a windowsill. Ravi designed them in Fusion 360 so each tray prints in under four hours and nests flat for storage. Renders were made in Keyshot. The trays were tested with real seeds on a sunny window, and the shape lets water drain without spilling onto the sill."
   },
   {
     "id": "proj-059",
@@ -2420,7 +2478,8 @@
         "role": "Survey design"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A poster set and short survey that teaches students how to spot weak passwords. Zara wrote a small checker in Python that works offline and rates a password without storing it, and designed the posters in Canva to explain why length and variety matter.\n\nEthan designed the survey in Google Forms. It showed that many students reuse the same password, which became the main message of the posters."
   },
   {
     "id": "proj-060",
@@ -2451,7 +2510,8 @@
         "role": "Event planner"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A checklist, budget sheet and day-of schedule for running a 150-guest campus open house. Nia organized the tasks in Trello, built the budget in Excel and made the printable schedule in Canva. The plan also lists who is responsible for each task, so nothing is forgotten the week before the event."
   },
   {
     "id": "proj-061",
@@ -2482,7 +2542,8 @@
         "role": "Producer and writer"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A pocket guide and a 90-second demo video on safe patient transfers, made for first-semester nursing students. Grace wrote the steps, designed the guide in Canva and edited the video in Premiere Pro. It was reviewed by classmates in lab practice, who asked for clearer photos of hand placement."
   },
   {
     "id": "proj-062",
@@ -2512,7 +2573,8 @@
         "role": "Developer"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "Side-by-side animations of bubble, merge and quick sort racing on the same data, with a live count of steps. Bryan built it in Python with Pygame to show why some sorting methods are much faster than others. Viewers can change the amount of data and the speed to see how the race changes."
   },
   {
     "id": "proj-063",
@@ -2550,6 +2612,7 @@
         "role": "Front-end developer"
       }
     ],
-    "spotlight": false
+    "spotlight": false,
+    "about": "A web app that turns pasted notes into flashcards and schedules each card for review based on how well you knew it. Cards you miss come back sooner, and cards you know well come back less often.\n\nBryan built it with HTML, CSS and JavaScript, keeping the interface simple so it works well on a phone. It is meant for students who want to study a little each day without making cards by hand."
   }
 ]
