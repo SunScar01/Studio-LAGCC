@@ -117,3 +117,24 @@ function renderProjects(projects, grid, append) {
     grid.appendChild(card);                             // put it on the page
   }
 }
+
+
+// Profile banner color follows the student's major (hue on a color wheel, 0-360)
+function majorHue(major) {
+  const m = (major || "").toLowerCase();
+  const groups = [
+    [/computer|software|programming|cyber|new media/, 215],   // tech: blue
+    [/photo|film|digital media/, 330],                        // media: pink
+    [/\barts?\b|design|fine/, 275],                           // art and design: purple
+    [/nurs|bio|health|therapy|vet|nutrition|culinary/, 150],  // health and food: green
+    [/engineering/, 185],                                     // engineering: teal
+    [/business|account|financ|hospitality|legal/, 35],        // business: amber
+    [/education/, 15]                                         // education: orange
+  ];
+  for (const group of groups) if (group[0].test(m)) return group[1];
+  return 350;                                                 // anything else: LAGCC red
+}
+
+function applyMajorColor(card, major) {
+  if (card) card.style.setProperty("--hue", majorHue(major));
+}

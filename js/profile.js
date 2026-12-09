@@ -15,6 +15,14 @@ function hideProfileMessage() {
   document.getElementById("profile").hidden = false;
 }
 
+// Projects / views / likes totals for the stats row
+function fillStats(prefix, projects) {
+  const sum = function (key) { return projects.reduce(function (total, project) { return total + (project[key] || 0); }, 0); };
+  document.getElementById(prefix + "-stat-projects").textContent = projects.length;
+  document.getElementById(prefix + "-stat-views").textContent = formatCount(sum("views"));
+  document.getElementById(prefix + "-stat-likes").textContent = formatCount(sum("likes"));
+}
+
 async function initProfile() {
   hideProfileMessage();
 
@@ -56,6 +64,13 @@ async function initProfile() {
     } else {
       contact.hidden = true;                              // no email on file (teammates have none)
     }
+
+    applyMajorColor(document.querySelector(".profile-card"), major);
+    fillStats("profile", projects);
+    document.getElementById("profile-share").addEventListener("click", function () {
+      copyText(window.location.href);
+      showToast("Profile link copied");
+    });
 
     renderProjects(projects, document.getElementById("project-grid"));
   } catch (error) {

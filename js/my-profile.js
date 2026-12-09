@@ -22,6 +22,7 @@ function renderMe(user) {
   if (user.avatar) image.src = user.avatar;
   document.querySelector("#my-avatar .avatar-icon").hidden = Boolean(user.avatar);
 
+  applyMajorColor(document.querySelector(".profile-card"), user.major);
   renderHeaderProfile(user);
 }
 
@@ -132,6 +133,10 @@ function renderMyProjects(user) {
   });
   renderProjects(mine, grid);
   document.getElementById("my-count").textContent = mine.length;
+  const sum = function (key) { return mine.reduce(function (total, project) { return total + (project[key] || 0); }, 0); };
+  document.getElementById("my-stat-projects").textContent = mine.length;
+  document.getElementById("my-stat-views").textContent = formatCount(sum("views"));
+  document.getElementById("my-stat-likes").textContent = formatCount(sum("likes"));
 
   const tile = document.createElement("a");
   tile.className = "new-project-tile";
@@ -188,6 +193,11 @@ async function initMe() {
   setupTextEdit("major", "my-major", "major-input", "edit-major", false);
   setupAvatarEdit();
   setupTabs();
+  document.getElementById("my-share").addEventListener("click", function () {
+    const link = new URL("profile.html?name=" + encodeURIComponent(getUser().name), window.location.href).href;
+    copyText(link);
+    showToast("Profile link copied");
+  });
   await loadAll();
   renderMyProjects(user);
   renderSaved();                                   // fills the Saved count
