@@ -804,3 +804,7 @@ button.pill--like[aria-pressed="true"]:hover { background: var(--color-brand-red
 .team-list .member-card > .member-card__actions { display: flex; }
 .comment-form .button { flex: none; white-space: nowrap; }
 .comment-form__foot { flex-wrap: wrap; }
+.project-about h3 { margin: var(--space-6) 0 var(--space-2); font-size: var(--text-lg); }
+.project-about h3:first-child { margin-top: 0; }
+.project-about p { margin: 0 0 var(--space-4); }
+.project-about { max-width: 75ch; }
