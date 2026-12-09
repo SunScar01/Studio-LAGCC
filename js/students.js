@@ -1,16 +1,25 @@
 // Students page: one card per student, built from the projects (grouped by creator name).
 // Needs data.js. The header search box also filters this page.
 (function () {
-  const PAGE_SIZE = 8;
+  const ROWS = 2;                       // rows of cards to show at first, and to add on each "Load more"
   let students = [];
   let query = "";
   let major = "";
   let sort = "likes";
-  let visible = PAGE_SIZE;
+  let rows = ROWS;
 
   const $ = function (id) { return document.getElementById(id); };
   const grid = $("student-grid");
   const searchBoxes = [$("student-search"), $("site-search")].filter(Boolean);
+
+  // how many cards fit in one row right now (the grid is auto-fill, so it changes with the window width)
+  function columns() {
+    const wasHidden = grid.hidden;
+    grid.hidden = false;
+    const tracks = getComputedStyle(grid).gridTemplateColumns.split(" ").filter(function (t) { return /px$/.test(t); }).length;
+    grid.hidden = wasHidden;
+    return Math.max(1, tracks);
+  }
 
   function formatCount(number) {
     return number >= 1000 ? (number / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(number);
@@ -104,7 +113,7 @@
 
   function render() {
     const results = sorted(students.filter(matches));
-    const shown = results.slice(0, visible);
+    const shown = results.slice(0, rows * columns());          // always whole rows, so the last row is full
     grid.textContent = "";
     shown.forEach(function (student) { grid.appendChild(card(student)); });
     grid.hidden = results.length === 0;
@@ -136,7 +145,7 @@
 
   function setQuery(text, source) {
     query = text.trim();
-    visible = PAGE_SIZE;
+    rows = ROWS;
     searchBoxes.forEach(function (box) { if (box !== source) box.value = text; });   // keep both search boxes the same
     render();
   }
@@ -174,11 +183,11 @@
   $("sort-select").value = sort;
 
   searchBoxes.forEach(function (box) { box.addEventListener("input", function () { setQuery(box.value, box); }); });
-  $("sort-select").addEventListener("change", function (event) { sort = event.target.value; visible = PAGE_SIZE; render(); });
-  $("major-select").addEventListener("change", function (event) { major = event.target.value; visible = PAGE_SIZE; render(); });
-  $("load-more").addEventListener("click", function () { visible += PAGE_SIZE; render(); });
-  $("filter-reset").addEventListener("click", function () { major = ""; visible = PAGE_SIZE; render(); });
-  $("clear-filters").addEventListener("click", function () { query = ""; major = ""; searchBoxes.forEach(function (b) { b.value = ""; }); visible = PAGE_SIZE; render(); });
+  $("sort-select").addEventListener("change", function (event) { sort = event.target.value; rows = ROWS; render(); });
+  $("major-select").addEventListener("change", function (event) { major = event.target.value; rows = ROWS; render(); });
+  $("load-more").addEventListener("click", function () { rows += ROWS; render(); });
+  $("filter-reset").addEventListener("click", function () { major = ""; rows = ROWS; render(); });
+  $("clear-filters").addEventListener("click", function () { query = ""; major = ""; searchBoxes.forEach(function (b) { b.value = ""; }); rows = ROWS; render(); });
   $("students-retry").addEventListener("click", init);
   const toggle = $("filter-toggle");
   const panel = $("filter-panel");
@@ -187,6 +196,12 @@
     toggle.setAttribute("aria-expanded", String(!panel.hidden));
   });
   if (major) { panel.hidden = false; toggle.setAttribute("aria-expanded", "true"); }
+
+  let resizeTimer = 0;
+  window.addEventListener("resize", function () {              // a different number of columns means a different number of cards
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () { if (students.length) render(); }, 150);
+  });
 
   init();
 })();
