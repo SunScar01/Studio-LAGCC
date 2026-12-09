@@ -18,7 +18,10 @@
     "likes": 120,
     "views": 876,
     "recommended": true,
-    "images": [],
+    "images": [
+      "assets/projects/proj-001-1.jpg",
+      "assets/projects/proj-001-2.jpg"
+    ],
     "comments": [
       {
         "id": "c-001",
@@ -121,11 +124,15 @@
       },
       {
         "name": "Sam",
-        "role": "Security testing"
+        "role": "Security testing",
+        "email": "sam@example.com",
+        "major": "Cybersecurity"
       },
       {
         "name": "Noor",
-        "role": "Interface design"
+        "role": "Interface design",
+        "email": "noor@example.com",
+        "major": "Fine Arts, Design Studies"
       }
     ],
     "spotlight": false,
@@ -178,7 +185,9 @@
       },
       {
         "name": "Raj",
-        "role": "Finance lead"
+        "role": "Finance lead",
+        "email": "raj@example.com",
+        "major": "Finance"
       }
     ],
     "spotlight": false,
@@ -214,11 +223,15 @@
       },
       {
         "name": "Ibrahim",
-        "role": "Electronics"
+        "role": "Electronics",
+        "email": "ibrahim@example.com",
+        "major": "Computer Technology"
       },
       {
         "name": "Chloe",
-        "role": "Prototyping"
+        "role": "Prototyping",
+        "email": "chloe@example.com",
+        "major": "Mechanical Engineering"
       }
     ],
     "spotlight": false,
@@ -254,7 +267,9 @@
       },
       {
         "name": "Ana",
-        "role": "Marketing"
+        "role": "Marketing",
+        "email": "ana@example.com",
+        "major": "Business Administration"
       }
     ],
     "spotlight": false,
@@ -335,7 +350,9 @@
       },
       {
         "name": "Kofi",
-        "role": "User research"
+        "role": "User research",
+        "email": "kofi@example.com",
+        "major": "Education"
       }
     ],
     "spotlight": false,
@@ -410,11 +427,15 @@
       },
       {
         "name": "Tasha",
-        "role": "Sound design"
+        "role": "Sound design",
+        "email": "tasha@example.com",
+        "major": "Digital Media"
       },
       {
         "name": "Eli",
-        "role": "Level art"
+        "role": "Level art",
+        "email": "eli@example.com",
+        "major": "Digital Media"
       }
     ],
     "spotlight": true,
@@ -450,11 +471,15 @@
       },
       {
         "name": "Hamid",
-        "role": "Cinematography"
+        "role": "Cinematography",
+        "email": "hamid@example.com",
+        "major": "Film & Television"
       },
       {
         "name": "Joy",
-        "role": "Sound"
+        "role": "Sound",
+        "email": "joy@example.com",
+        "major": "Film & Television"
       }
     ],
     "spotlight": false,
@@ -664,7 +689,9 @@
       },
       {
         "name": "Leo",
-        "role": "Copywriting"
+        "role": "Copywriting",
+        "email": "leo@example.com",
+        "major": "Business Administration"
       }
     ],
     "spotlight": false,
@@ -764,7 +791,9 @@
       },
       {
         "name": "Mateo",
-        "role": "Materials testing"
+        "role": "Materials testing",
+        "email": "mateo@example.com",
+        "major": "Mechanical Engineering"
       }
     ],
     "spotlight": false,
@@ -884,11 +913,15 @@
       },
       {
         "name": "Luz",
-        "role": "Sound"
+        "role": "Sound",
+        "email": "luz@example.com",
+        "major": "Digital Media"
       },
       {
         "name": "Omari",
-        "role": "Hardware"
+        "role": "Hardware",
+        "email": "omari@example.com",
+        "major": "Computer Technology"
       }
     ],
     "spotlight": false,
@@ -931,7 +964,9 @@
       },
       {
         "name": "Beth",
-        "role": "3D modelling"
+        "role": "3D modelling",
+        "email": "beth@example.com",
+        "major": "New Media Technology"
       }
     ],
     "spotlight": false,
@@ -1007,7 +1042,9 @@
       },
       {
         "name": "Dev",
-        "role": "Testing"
+        "role": "Testing",
+        "email": "dev@example.com",
+        "major": "Computer Science"
       }
     ],
     "spotlight": false,
@@ -1177,7 +1214,9 @@
       },
       {
         "name": "Ethan",
-        "role": "Data labelling"
+        "role": "Data labelling",
+        "email": "ethan@example.com",
+        "major": "Cybersecurity"
       }
     ],
     "spotlight": false,
@@ -1277,7 +1316,9 @@
       },
       {
         "name": "Pete",
-        "role": "Testing"
+        "role": "Testing",
+        "email": "pete@example.com",
+        "major": "Engineering Civil"
       },
       {
         "name": "Amara",
@@ -1317,7 +1358,9 @@
       },
       {
         "name": "Fen",
-        "role": "Research"
+        "role": "Research",
+        "email": "fen@example.com",
+        "major": "Engineering Civil"
       }
     ],
     "spotlight": false,
@@ -1517,7 +1560,9 @@
       },
       {
         "name": "Dylan",
-        "role": "Finance"
+        "role": "Finance",
+        "email": "dylan@example.com",
+        "major": "Accounting"
       }
     ],
     "spotlight": false,
@@ -1617,7 +1662,9 @@
       },
       {
         "name": "Jon",
-        "role": "Logistics"
+        "role": "Logistics",
+        "email": "jon@example.com",
+        "major": "Hospitality & Events"
       }
     ],
     "spotlight": false,
@@ -1737,7 +1784,9 @@
       },
       {
         "name": "Ines",
-        "role": "Presenting"
+        "role": "Presenting",
+        "email": "ines@example.com",
+        "major": "Paralegal Studies"
       }
     ],
     "spotlight": false,
@@ -1863,7 +1912,9 @@
       },
       {
         "name": "Amir",
-        "role": "Photography"
+        "role": "Photography",
+        "email": "amir@example.com",
+        "major": "Photography"
       }
     ],
     "spotlight": false,
@@ -1950,7 +2001,9 @@
       },
       {
         "name": "Cora",
-        "role": "Research"
+        "role": "Research",
+        "email": "cora@example.com",
+        "major": "Occupational Therapy asst."
       }
     ],
     "spotlight": false,
@@ -2069,7 +2122,9 @@
       },
       {
         "name": "Jess",
-        "role": "Data entry"
+        "role": "Data entry",
+        "email": "jess@example.com",
+        "major": "Public and Community Health"
       }
     ],
     "spotlight": false,
@@ -2238,7 +2293,9 @@
       },
       {
         "name": "Mina",
-        "role": "Data"
+        "role": "Data",
+        "email": "mina@example.com",
+        "major": "Biology"
       }
     ],
     "spotlight": false,
@@ -2325,7 +2382,9 @@
       },
       {
         "name": "Kim",
-        "role": "Music"
+        "role": "Music",
+        "email": "kim@example.com",
+        "major": "Digital Media"
       }
     ],
     "spotlight": false,
@@ -2400,7 +2459,9 @@
       },
       {
         "name": "Kofi",
-        "role": "Interviews"
+        "role": "Interviews",
+        "email": "kofi@example.com",
+        "major": "Education"
       }
     ],
     "spotlight": false,
@@ -2475,7 +2536,9 @@
       },
       {
         "name": "Ethan",
-        "role": "Survey design"
+        "role": "Survey design",
+        "email": "ethan@example.com",
+        "major": "Cybersecurity"
       }
     ],
     "spotlight": false,
