@@ -93,7 +93,25 @@
     $("project-lede").textContent = project.description || "";
     $("project-lede").hidden = !project.description;
     if (project.about) {                                  // optional longer text: the section only shows when a project has one
-      $("project-about").textContent = project.about;
+      const box = $("project-about");                    // blank line = new paragraph, "## " at the start = small heading
+      project.about.split(/\n\s*\n/).forEach(function (block) {
+        const heading = block.startsWith("## ");
+        const parts = heading ? block.split("\n") : [block];
+        if (heading) {
+          const h3 = document.createElement("h3");
+          h3.textContent = parts[0].slice(3);
+          box.appendChild(h3);
+          if (parts.length > 1) {
+            const p = document.createElement("p");
+            p.textContent = parts.slice(1).join(" ").trim();
+            box.appendChild(p);
+          }
+        } else {
+          const p = document.createElement("p");
+          p.textContent = block.trim();                  // textContent: never innerHTML
+          box.appendChild(p);
+        }
+      });
       $("about-section").hidden = false;
     }
 
