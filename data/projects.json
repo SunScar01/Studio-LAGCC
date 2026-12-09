@@ -490,8 +490,8 @@
   {
     "id": "proj-013",
     "title": "Oil Portrait Series",
-    "creator": "Camila",
-    "creatorEmail": "camila@example.com",
+    "creator": "Wen",
+    "creatorEmail": "wen@example.com",
     "major": "Fine Arts",
     "category": "Art & Design",
     "tools": [
@@ -525,7 +525,7 @@
     "duration": "12 weeks",
     "team": [
       {
-        "name": "Camila",
+        "name": "Wen",
         "role": "Painter"
       }
     ],
@@ -701,8 +701,8 @@
   {
     "id": "proj-018",
     "title": "Folding Bike Helmet",
-    "creator": "Aisha",
-    "creatorEmail": "aisha@example.com",
+    "creator": "Ravi",
+    "creatorEmail": "ravi@example.com",
     "major": "Industrial Design",
     "category": "Engineering",
     "tools": [
@@ -742,7 +742,7 @@
     "duration": "11 weeks",
     "team": [
       {
-        "name": "Aisha",
+        "name": "Ravi",
         "role": "Product designer"
       },
       {
@@ -755,8 +755,8 @@
   {
     "id": "proj-019",
     "title": "Street Portraits of Long Island City",
-    "creator": "Noah",
-    "creatorEmail": "noah@example.com",
+    "creator": "Imani",
+    "creatorEmail": "imani@example.com",
     "major": "Photography",
     "category": "Art & Design",
     "tools": [
@@ -777,7 +777,7 @@
     "duration": "8 weeks",
     "team": [
       {
-        "name": "Noah",
+        "name": "Imani",
         "role": "Photographer"
       }
     ],
@@ -918,8 +918,8 @@
   {
     "id": "proj-023",
     "title": "Weather Dashboard",
-    "creator": "Tomas",
-    "creatorEmail": "tomas@example.com",
+    "creator": "Bryan",
+    "creatorEmail": "bryan@example.com",
     "major": "Computer Science",
     "category": "Technology",
     "tools": [
@@ -941,7 +941,7 @@
     "duration": "4 weeks",
     "team": [
       {
-        "name": "Tomas",
+        "name": "Bryan",
         "role": "Front-end developer"
       }
     ],
@@ -950,8 +950,8 @@
   {
     "id": "proj-024",
     "title": "Library Seat Finder",
-    "creator": "Priyanka",
-    "creatorEmail": "priyanka@example.com",
+    "creator": "Bryan",
+    "creatorEmail": "bryan@example.com",
     "major": "Computer Science",
     "category": "Technology",
     "tools": [
@@ -979,7 +979,7 @@
     "duration": "9 weeks",
     "team": [
       {
-        "name": "Priyanka",
+        "name": "Bryan",
         "role": "Full-stack developer"
       },
       {
@@ -1158,8 +1158,8 @@
   {
     "id": "proj-029",
     "title": "Home Network Security Audit",
-    "creator": "Malik",
-    "creatorEmail": "malik@example.com",
+    "creator": "Zara",
+    "creatorEmail": "zara@example.com",
     "major": "Cybersecurity",
     "category": "Technology",
     "tools": [
@@ -1193,7 +1193,7 @@
     "duration": "7 weeks",
     "team": [
       {
-        "name": "Malik",
+        "name": "Zara",
         "role": "Security tester"
       }
     ],
@@ -1588,8 +1588,8 @@
   {
     "id": "proj-039",
     "title": "Boutique Hotel Concept",
-    "creator": "Lucas",
-    "creatorEmail": "lucas@example.com",
+    "creator": "Nia",
+    "creatorEmail": "nia@example.com",
     "major": "Hospitality & Events",
     "category": "Business",
     "tools": [
@@ -1610,7 +1610,7 @@
     "duration": "10 weeks",
     "team": [
       {
-        "name": "Lucas",
+        "name": "Nia",
         "role": "Concept designer"
       }
     ],
@@ -1755,8 +1755,8 @@
   {
     "id": "proj-043",
     "title": "Patient Care Plan Template",
-    "creator": "Daniel",
-    "creatorEmail": "daniel@example.com",
+    "creator": "Grace",
+    "creatorEmail": "grace@example.com",
     "major": "Nursing",
     "category": "Healthcare",
     "tools": [
@@ -1777,7 +1777,7 @@
     "duration": "4 weeks",
     "team": [
       {
-        "name": "Daniel",
+        "name": "Grace",
         "role": "Designer"
       }
     ],
