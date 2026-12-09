@@ -808,3 +808,9 @@ button.pill--like[aria-pressed="true"]:hover { background: var(--color-brand-red
 .project-about h3:first-child { margin-top: 0; }
 .project-about p { margin: 0 0 var(--space-4); }
 .project-about { max-width: 75ch; }
+.project-hero img.is-tall { object-fit: contain; }
+
+/* small message at the bottom of the screen (for example "Link copied") */
+.toast { position: fixed; left: 50%; bottom: var(--space-8); z-index: 100; max-width: calc(100vw - 32px); padding: var(--space-3) var(--space-6); border-radius: 999px; background: #000; color: #fff; font-weight: 600; opacity: 0; transform: translate(-50%, 12px); pointer-events: none; transition: opacity var(--transition), transform var(--transition); }
+.toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+[data-theme="dark"] .toast { background: #fff; color: #000; }
