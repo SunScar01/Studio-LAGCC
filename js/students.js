@@ -25,15 +25,24 @@
     return number >= 1000 ? (number / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(number);
   }
 
-  // one student per creator name, with totals and their three best projects
+  // one student per person: everyone who made a project, plus teammates (their major comes from the team list)
   function groupByStudent(projects) {
     const map = new Map();
+    function person(name) {
+      if (!map.has(name)) map.set(name, { name: name, majors: [], teamMajor: "", projects: [] });
+      return map.get(name);
+    }
     for (const project of projects) {
       if (!project.creator) continue;
-      if (!map.has(project.creator)) map.set(project.creator, { name: project.creator, majors: [], projects: [] });
-      const student = map.get(project.creator);
-      student.projects.push(project);
-      student.majors.push(project.major);
+      const owner = person(project.creator);
+      owner.projects.push(project);
+      owner.majors.push(project.major);
+      for (const member of project.team || []) {
+        if (!member.name || member.name === project.creator) continue;
+        const mate = person(member.name);
+        mate.projects.push(project);
+        if (member.major) mate.teamMajor = member.major;
+      }
     }
     return [...map.values()].map(function (student) {
       const counts = {};
@@ -41,13 +50,13 @@
       const best = student.projects.slice().sort(function (a, b) { return b.likes - a.likes; });
       return {
         name: student.name,
-        major: Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0] || "",
+        major: Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0] || student.teamMajor,
         count: student.projects.length,
         likes: student.projects.reduce(function (sum, p) { return sum + p.likes; }, 0),
         views: student.projects.reduce(function (sum, p) { return sum + (p.views || 0); }, 0),
         thumbnails: best.slice(0, 3).map(function (p) { return p.thumbnail; })
       };
-    });
+    }).filter(function (student) { return student.major; });
   }
 
   function matches(student) {

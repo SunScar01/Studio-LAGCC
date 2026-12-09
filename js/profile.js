@@ -26,27 +26,35 @@ async function initProfile() {
 
   try {
     const allProjects = await loadProjects();
-    const projects = allProjects.filter(function (project) {
-      return project.creator === name;
+    // projects this student made, then projects they were a teammate on
+    const owned = allProjects.filter(function (project) { return project.creator === name; });
+    const joined = allProjects.filter(function (project) {
+      return project.creator !== name && (project.team || []).some(function (member) { return member.name === name; });
     });
+    const projects = owned.concat(joined);
 
     if (projects.length === 0) {
       showProfileMessage("Student not found.", "We couldn't find a student with that name.", false);
       return;
     }
 
+    const isCreator = owned.length > 0;
+    const me = isCreator ? null : joined[0].team.find(function (member) { return member.name === name; });
+    const major = isCreator ? owned[0].major : (me && me.major) || "";
+    const email = isCreator ? owned[0].creatorEmail : me && me.email;
+
     document.title = name + " | LAGCC STUDIO";
     document.getElementById("crumb-name").textContent = name;
     document.getElementById("profile-avatar").textContent = name.charAt(0).toUpperCase();
     document.getElementById("profile-name").textContent = name;
-    document.getElementById("profile-major").textContent = projects[0].major;
+    document.getElementById("profile-major").textContent = major;
     document.getElementById("profile-count").textContent = projects.length;
 
     const contact = document.getElementById("profile-contact");
-    if (projects[0].creatorEmail) {
-      contact.href = "mailto:" + projects[0].creatorEmail;
+    if (email) {
+      contact.href = "mailto:" + email;
     } else {
-      contact.hidden = true;                              // no email on file
+      contact.hidden = true;                              // no email on file (teammates have none)
     }
 
     renderProjects(projects, document.getElementById("project-grid"));
