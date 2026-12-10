@@ -39,37 +39,52 @@
   </header>
 
   <main>
-    <section class="about-hero">
-      <div class="container about-hero__inner">
-        <p class="about-eyebrow">About LAGCC STUDIO</p>
-        <h1>Where student work gets seen.</h1>
-        <p class="about-hero__text">A showcase built by LaGuardia students, for LaGuardia students. Every major, every project, one place.</p>
-      </div>
-    </section>
-
-    <section class="about-band" aria-label="Our idea">
-      <div class="container"><p>Great work shouldn&#8217;t stay hidden in a classroom folder.</p></div>
-    </section>
-
-    <section class="about-section" aria-labelledby="about-for">
+    <section class="about-intro">
       <div class="container">
-        <h2 class="about-eyebrow about-eyebrow--muted" id="about-for">What STUDIO is for</h2>
-        <ol class="about-rows">
-        <li class="about-row"><span class="about-row__num" aria-hidden="true">01</span><h3>Show</h3><p>Give your project its own page: images, tools, your team, and the story behind the work.</p></li>
-        <li class="about-row"><span class="about-row__num" aria-hidden="true">02</span><h3>Discover</h3><p>Browse by major or category and find what other students across campus are making.</p></li>
-        <li class="about-row"><span class="about-row__num" aria-hidden="true">03</span><h3>Connect</h3><p>Save favorites, leave kind and specific feedback, and share one link with employers and transfer schools.</p></li>
-        </ol>
+        <p class="about-pill">About LAGCC STUDIO</p>
+        <h1>Where student<br>work gets seen.</h1>
+        <div class="about-intro__row">
+          <p class="about-intro__text">STUDIO is a gallery of real projects from LaGuardia students. Nursing posters, film shorts, apps, bridges, zines. If you made it in class, it can live here.</p>
+          <div class="about-intro__actions">
+            <a class="about-button" href="index.html#projects">Browse projects</a>
+            <a class="about-button about-button--ghost" href="submit.html">Submit yours</a>
+          </div>
+        </div>
+        <ul class="about-sky" aria-label="Browse by major">
+          <li><a class="about-tile" style="--hue: 215; --h: 270px" href="index.html?major=Computer%20Science"><span class="about-tile__dot" aria-hidden="true"></span>Computer Science</a></li>
+          <li><a class="about-tile" style="--hue: 330; --h: 350px" href="index.html?major=Photography"><span class="about-tile__dot" aria-hidden="true"></span>Photography</a></li>
+          <li><a class="about-tile" style="--hue: 275; --h: 230px" href="index.html?major=Fine%20Arts"><span class="about-tile__dot" aria-hidden="true"></span>Fine Arts</a></li>
+          <li><a class="about-tile" style="--hue: 150; --h: 390px" href="index.html?major=Nursing"><span class="about-tile__dot" aria-hidden="true"></span>Nursing</a></li>
+          <li><a class="about-tile" style="--hue: 185; --h: 310px" href="index.html?category=Engineering"><span class="about-tile__dot" aria-hidden="true"></span>Engineering</a></li>
+          <li><a class="about-tile" style="--hue: 35; --h: 250px" href="index.html?major=Business%20Administration"><span class="about-tile__dot" aria-hidden="true"></span>Business</a></li>
+          <li><a class="about-tile" style="--hue: 15; --h: 340px" href="index.html?category=Education"><span class="about-tile__dot" aria-hidden="true"></span>Education</a></li>
+        </ul>
       </div>
     </section>
 
-    <section class="about-team" aria-labelledby="about-team-title">
+    <section class="about-ticker" aria-label="Majors on STUDIO">
+      <ul class="about-ticker__track"><li>Nursing</li><li>Film &amp; Television</li><li>Computer Science</li><li>Fine Arts</li><li>Photography</li><li>Engineering</li><li>Accounting</li><li>Paralegal Studies</li><li>Industrial Design</li><li>Cybersecurity</li><li>Hospitality &amp; Events</li><li>Nursing</li><li>Film &amp; Television</li><li>Computer Science</li><li>Fine Arts</li><li>Photography</li><li>Engineering</li><li>Accounting</li><li>Paralegal Studies</li><li>Industrial Design</li><li>Cybersecurity</li><li>Hospitality &amp; Events</li></ul>
+    </section>
+
+    <section class="about-how" aria-labelledby="about-how-title">
+      <div class="container">
+        <h2 id="about-how-title">Post it. Find it. Talk about it.</h2>
+        <ul class="about-how__cards">
+          <li class="how-card" style="--hue: 330"><span class="how-card__num" aria-hidden="true">01</span><h3>Post it</h3><p>Give your project its own page: images, tools, your team and the story behind it.</p></li>
+          <li class="how-card" style="--hue: 215"><span class="how-card__num" aria-hidden="true">02</span><h3>Find it</h3><p>Browse by major or category and see what students across campus are making.</p></li>
+          <li class="how-card" style="--hue: 35"><span class="how-card__num" aria-hidden="true">03</span><h3>Talk about it</h3><p>Save favorites, leave specific comments, and share one link with employers or transfer schools.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="about-crew" aria-labelledby="about-crew-title">
       <div class="container">
         <p class="about-eyebrow about-eyebrow--muted">The team</p>
-        <h2 id="about-team-title">Designed, built and reviewed by students.</h2>
-        <ul class="team-grid">
-        <li class="team-card"><span class="team-card__block team-card__block--a" aria-hidden="true">SK</span><h3>Shakira Kashif</h3><p class="team-card__role">UI/UX designer</p><p class="team-card__note">Designed every screen in Figma</p></li>
-        <li class="team-card"><span class="team-card__block team-card__block--b" aria-hidden="true">SD</span><h3>Sanskar Dangal</h3><p class="team-card__role">Front-end, data and GitHub</p><p class="team-card__note">Turned the designs into the working site</p></li>
-        <li class="team-card"><span class="team-card__block team-card__block--c" aria-hidden="true">AD</span><h3>Aman Deula</h3><p class="team-card__role">Code reviewer</p><p class="team-card__note">Reviews every change before it goes live</p></li>
+        <h2 id="about-crew-title">Built by students, for students.</h2>
+        <ul class="crew-grid">
+          <li class="crew-card" style="--hue: 350"><span class="crew-card__avatar" aria-hidden="true">SK</span><h3>Shakira Kashif</h3><p class="crew-card__role">UI/UX designer</p><p class="crew-card__note">Designed every screen in Figma</p></li>
+          <li class="crew-card" style="--hue: 215"><span class="crew-card__avatar" aria-hidden="true">SD</span><h3>Sanskar Dangal</h3><p class="crew-card__role">Front-end, data and GitHub</p><p class="crew-card__note">Turned the designs into the working site</p></li>
+          <li class="crew-card" style="--hue: 150"><span class="crew-card__avatar" aria-hidden="true">AD</span><h3>Aman Deula</h3><p class="crew-card__role">Code reviewer</p><p class="crew-card__note">Reviews every change before it goes live</p></li>
         </ul>
       </div>
     </section>
@@ -82,32 +97,34 @@
           <a class="about-button" href="index.html#projects">Explore all majors</a>
         </div>
         <ul class="major-pills">
-          <li><a href="index.html?major=Film%20%26%20Television">Film &amp; Television</a></li>
-          <li><a href="index.html?major=Fine%20Arts">Fine Arts</a></li>
-          <li><a href="index.html?major=Industrial%20Design">Industrial Design</a></li>
-          <li><a href="index.html?major=Photography">Photography</a></li>
-          <li><a href="index.html?major=New%20Media%20Technology">New Media Technology</a></li>
-          <li><a href="index.html?major=Computer%20Science">Computer Science</a></li>
-          <li><a href="index.html?major=Cybersecurity">Cybersecurity</a></li>
-          <li><a href="index.html?major=Engineering%20Civil">Engineering Civil</a></li>
-          <li><a href="index.html?major=Programming%20and%20Software">Programming and Software</a></li>
-          <li><a href="index.html?major=Accounting">Accounting</a></li>
-          <li><a href="index.html?major=Business%20Administration">Business Administration</a></li>
-          <li><a href="index.html?major=Hospitality%20%26%20Events">Hospitality &amp; Events</a></li>
-          <li><a href="index.html?major=Paralegal%20Studies">Paralegal Studies</a></li>
-          <li><a href="index.html?major=Nursing">Nursing</a></li>
-          <li><a href="index.html?major=Nutrition%20%26%20Culinary">Nutrition &amp; Culinary</a></li>
-          <li><a href="index.html?major=Occupational%20Therapy%20asst.">Occupational Therapy asst.</a></li>
-          <li><a href="index.html?major=Public%20and%20Community%20Health">Public and Community Health</a></li>
-          <li><a href="index.html?major=Veterinary%20Technology">Veterinary Technology</a></li>
+          <li><a style="--hue: 330" href="index.html?major=Film%20%26%20Television">Film &amp; Television</a></li>
+          <li><a style="--hue: 275" href="index.html?major=Fine%20Arts">Fine Arts</a></li>
+          <li><a style="--hue: 275" href="index.html?major=Industrial%20Design">Industrial Design</a></li>
+          <li><a style="--hue: 330" href="index.html?major=Photography">Photography</a></li>
+          <li><a style="--hue: 215" href="index.html?major=New%20Media%20Technology">New Media Technology</a></li>
+          <li><a style="--hue: 215" href="index.html?major=Computer%20Science">Computer Science</a></li>
+          <li><a style="--hue: 215" href="index.html?major=Cybersecurity">Cybersecurity</a></li>
+          <li><a style="--hue: 185" href="index.html?major=Engineering%20Civil">Engineering Civil</a></li>
+          <li><a style="--hue: 215" href="index.html?major=Programming%20and%20Software">Programming and Software</a></li>
+          <li><a style="--hue: 35" href="index.html?major=Accounting">Accounting</a></li>
+          <li><a style="--hue: 35" href="index.html?major=Business%20Administration">Business Administration</a></li>
+          <li><a style="--hue: 35" href="index.html?major=Hospitality%20%26%20Events">Hospitality &amp; Events</a></li>
+          <li><a style="--hue: 35" href="index.html?major=Paralegal%20Studies">Paralegal Studies</a></li>
+          <li><a style="--hue: 150" href="index.html?major=Nursing">Nursing</a></li>
+          <li><a style="--hue: 150" href="index.html?major=Nutrition%20%26%20Culinary">Nutrition &amp; Culinary</a></li>
+          <li><a style="--hue: 150" href="index.html?major=Occupational%20Therapy%20asst.">Occupational Therapy asst.</a></li>
+          <li><a style="--hue: 150" href="index.html?major=Public%20and%20Community%20Health">Public and Community Health</a></li>
+          <li><a style="--hue: 150" href="index.html?major=Veterinary%20Technology">Veterinary Technology</a></li>
         </ul>
       </div>
     </section>
 
-    <section class="cta-band" aria-labelledby="about-cta">
+    <section class="about-cta" aria-labelledby="about-cta">
       <div class="container">
-        <h2 id="about-cta">Your project belongs here.</h2>
-        <a class="cta-band__button" href="submit.html">Submit Your Project</a>
+        <div class="about-cta__card">
+          <h2 id="about-cta">Got something you made?<br>Put it on STUDIO.</h2>
+          <a class="about-cta__button" href="submit.html">Submit Your Project</a>
+        </div>
       </div>
     </section>
   </main>
