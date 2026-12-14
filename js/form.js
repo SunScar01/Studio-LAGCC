@@ -17,6 +17,16 @@
   }
   if (user.name) $("f-name").value = user.name;
 
+  // submit.html?edit=ID opens one of your own projects for editing
+  const editId = new URLSearchParams(window.location.search).get("edit");
+  const existing = editId ? getSubmissions().find(function (item) { return item.id === editId; }) : null;
+  if (editId && !isOwnProject(existing, user)) {
+    $("submit-flow").hidden = true;
+    $("edit-missing").hidden = false;
+    return;
+  }
+  const editing = Boolean(existing);
+
   function setError(id, message) {
     const input = $("f-" + id);
     $("e-" + id).textContent = message;
@@ -43,7 +53,7 @@
     if (n === 2) {
       const file = $("f-thumb").files[0];
       let message = "";
-      if (!file) message = "Choose a thumbnail image.";
+      if (!file) message = editing ? "" : "Choose a thumbnail image.";      // editing: no new image means keep the old one
       else if (IMAGE_TYPES.indexOf(file.type) === -1) message = "Use a PNG, JPG or WebP image.";
       else if (file.size > MAX_IMAGE) message = "That image is over 5 MB. Choose a smaller one.";
       check("thumb", message);
@@ -119,8 +129,26 @@
     error.textContent = "";
     button.disabled = true;
     try {
-      const thumbnail = await shrinkImage($("f-thumb").files[0]);
+      const file = $("f-thumb").files[0];
+      const thumbnail = file ? await shrinkImage(file) : existing.thumbnail;
       const name = $("f-name").value.trim();
+      if (editing) {
+        const team = (existing.team || []).map(function (member, index) { return index === 0 ? Object.assign({}, member, { name: name }) : member; });
+        const saved = updateSubmission(existing.id, {
+          title: $("f-title").value.trim(),
+          creator: name,
+          major: $("f-major").value.trim(),
+          category: $("f-category").value,
+          description: $("f-desc").value.trim(),
+          thumbnail: thumbnail,
+          projectUrl: $("f-link").value.trim(),
+          team: team
+        });
+        if (!saved) throw new Error("storage full");
+        $("done-view").href = "project.html?id=" + encodeURIComponent(existing.id);
+        show(4);
+        return;
+      }
       const project = {
         id: "local-" + Date.now(),
         title: $("f-title").value.trim(),
@@ -167,7 +195,7 @@
     });
     $("btn-back").hidden = n === 1 || n === 4;
     $("form-actions").hidden = n === 4;
-    $("btn-next").textContent = n === 3 ? "Submit Project" : "Next";
+    $("btn-next").textContent = n === 3 ? (editing ? "Save Changes" : "Submit Project") : "Next";
     $("btn-next").classList.toggle("submit-button--final", n === 3);
     if (n === 3) buildPreview();
     if (n === 4) {
@@ -201,15 +229,19 @@
   $("f-thumb").addEventListener("change", function () {
     const file = $("f-thumb").files[0];
     const preview = $("thumb-preview");
-    if (thumbUrl) { URL.revokeObjectURL(thumbUrl); thumbUrl = ""; }
+    if (thumbUrl && thumbUrl.indexOf("blob:") === 0) URL.revokeObjectURL(thumbUrl);
+    thumbUrl = "";
     preview.hidden = true;
-    if (!file) return;
+    if (!file) {
+      if (editing && existing.thumbnail) { thumbUrl = existing.thumbnail; preview.src = thumbUrl; preview.hidden = false; }   // back to the current image
+      return;
+    }
     if (IMAGE_TYPES.indexOf(file.type) === -1 || file.size > MAX_IMAGE) { validateStep(2); return; }
     thumbUrl = URL.createObjectURL(file);
     // a file can have the right extension but not be a real image
     preview.onerror = function () {
       URL.revokeObjectURL(thumbUrl);
-      thumbUrl = "";
+      thumbUrl = editing && existing.thumbnail ? existing.thumbnail : "";
       preview.hidden = true;
       $("f-thumb").value = "";
       setError("thumb", "That file is not a readable image. Choose a PNG, JPG or WebP.");
@@ -233,6 +265,25 @@
     $("thumb-preview").hidden = true;
     show(1);
   });
+
+  if (editing) {
+    $("page-title").textContent = "Edit your project";
+    document.title = "Edit project | LAGCC STUDIO";
+    $("f-title").value = existing.title || "";
+    $("f-name").value = existing.creator || user.name || "";
+    $("f-major").value = existing.major || "";
+    $("f-category").value = existing.category || "";
+    $("f-desc").value = existing.description || "";
+    $("desc-count").textContent = $("f-desc").value.length;
+    $("f-link").value = existing.projectUrl || "";
+    $("f-thumb").required = false;
+    $("d-thumb").textContent = "Leave this empty to keep your current image. PNG, JPG or WebP, up to 5 MB.";
+    thumbUrl = existing.thumbnail || "";
+    if (thumbUrl) { $("thumb-preview").src = thumbUrl; $("thumb-preview").hidden = false; }
+    $("legend-4").firstChild.textContent = "Saved, ";
+    $("done-text").lastChild.textContent = "\u201d is updated.";
+    $("submit-another").hidden = true;
+  }
 
   show(1);
   $("step-status").textContent = "";

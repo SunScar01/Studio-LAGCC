@@ -138,3 +138,41 @@ function majorHue(major) {
 function applyMajorColor(card, major) {
   if (card) card.style.setProperty("--hue", majorHue(major));
 }
+
+
+// A "Are you sure?" box. Resolves true when the person confirms, false for cancel or Esc.
+function confirmDialog(title, text, confirmLabel) {
+  return new Promise(function (resolve) {
+    const dialog = document.createElement("dialog");
+    dialog.className = "confirm-dialog";
+    const heading = document.createElement("h2");
+    heading.textContent = title;
+    const body = document.createElement("p");
+    body.textContent = text;
+    const actions = document.createElement("div");
+    actions.className = "confirm-dialog__actions";
+    const cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.className = "button button--secondary";
+    cancel.textContent = "Cancel";
+    const confirm = document.createElement("button");
+    confirm.type = "button";
+    confirm.className = "button confirm-dialog__danger";
+    confirm.textContent = confirmLabel || "Delete";
+    cancel.addEventListener("click", function () { dialog.close("cancel"); });
+    confirm.addEventListener("click", function () { dialog.close("ok"); });
+    dialog.addEventListener("close", function () {
+      const confirmed = dialog.returnValue === "ok";
+      dialog.remove();
+      resolve(confirmed);
+    });
+    actions.appendChild(cancel);
+    actions.appendChild(confirm);
+    dialog.appendChild(heading);
+    dialog.appendChild(body);
+    dialog.appendChild(actions);
+    document.body.appendChild(dialog);
+    dialog.showModal();
+    cancel.focus();                                  // the safe choice is the one under the cursor of a quick Enter
+  });
+}

@@ -327,6 +327,19 @@
     $("related-section").hidden = false;
   }
 
+  // Your own submitted project: Edit and Delete
+  function setupOwner() {
+    if (!isOwnProject(project, getUser())) return;
+    $("project-owner").hidden = false;
+    $("edit-project").href = "submit.html?edit=" + encodeURIComponent(project.id);
+    $("delete-project").addEventListener("click", async function () {
+      const sure = await confirmDialog("Delete this project?", "\u201c" + project.title + "\u201d will be removed from STUDIO. This can't be undone.", "Delete project");
+      if (!sure) return;
+      if (removeSubmission(project.id)) window.location.href = "my-profile.html";
+      else say("Couldn't delete the project. Reload the page and try again.");
+    });
+  }
+
   async function init() {
     const id = new URLSearchParams(window.location.search).get("id");
     try {
@@ -343,6 +356,7 @@
     }
     comments = getSavedComments(project.id).slice().reverse().concat(project.comments || []);   // newest first
     renderHeader();
+    setupOwner();
     renderImages();
     setupActions();
     renderComments();

@@ -23,6 +23,45 @@ function addSubmission(project) {
   }
 }
 
+function saveSubmissions(list) {
+  try {
+    localStorage.setItem(SUBMISSIONS_KEY, JSON.stringify(list));
+    return true;
+  } catch (error) {
+    console.error(error);
+    return false;
+  }
+}
+
+// Changes some fields of one submitted project. Returns false if it isn't there or the browser refused.
+function updateSubmission(id, changes) {
+  const list = getSubmissions();
+  const index = list.findIndex(function (project) { return project.id === id; });
+  if (index === -1) return false;
+  list[index] = Object.assign({}, list[index], changes);
+  return saveSubmissions(list);
+}
+
+// Deletes one submitted project (and your save of it). Only submitted ones can go: the sample projects are part of the site.
+function removeSubmission(id) {
+  const list = getSubmissions();
+  const next = list.filter(function (project) { return project.id !== id; });
+  if (next.length === list.length) return false;
+  try {
+    const saved = JSON.parse(localStorage.getItem("lagccStudioBookmarks") || "[]");
+    if (Array.isArray(saved)) localStorage.setItem("lagccStudioBookmarks", JSON.stringify(saved.filter(function (item) { return item !== id; })));
+  } catch (error) {
+    console.error(error);                        // the project is still deleted, only the old save is left behind
+  }
+  return saveSubmissions(next);
+}
+
+// You can edit or delete only projects you submitted with your own account
+function isOwnProject(project, user) {
+  if (!project || !project.submitted || !user || !project.creatorEmail || !user.email) return false;
+  return project.creatorEmail.toLowerCase() === user.email.toLowerCase();
+}
+
 // Likes. Only the ids you liked are stored, in this browser. Your own like adds 1 to the count.
 const LIKES_KEY = "lagccStudioLikes";
 

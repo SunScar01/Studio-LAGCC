@@ -126,12 +126,42 @@ async function loadAll() {
   }
 }
 
+// Edit and Delete under each project you submitted (the cards come out in the same order as the list)
+function addOwnerControls(projects, grid, user) {
+  const cards = grid.querySelectorAll(".project-card");
+  projects.forEach(function (project, index) {
+    const card = cards[index];
+    if (!card || !isOwnProject(project, user)) return;
+    const row = document.createElement("div");
+    row.className = "card-owner";
+    const edit = document.createElement("a");
+    edit.href = "submit.html?edit=" + encodeURIComponent(project.id);
+    edit.textContent = "Edit";
+    edit.setAttribute("aria-label", "Edit " + project.title);
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.textContent = "Delete";
+    remove.setAttribute("aria-label", "Delete " + project.title);
+    remove.addEventListener("click", async function () {
+      const sure = await confirmDialog("Delete this project?", "\u201c" + project.title + "\u201d will be removed from STUDIO. This can't be undone.", "Delete project");
+      if (!sure) return;
+      if (!removeSubmission(project.id)) { showProfileError("Couldn't delete the project. Reload the page and try again."); return; }
+      await loadAll();
+      renderMyProjects(user);
+    });
+    row.appendChild(edit);
+    row.appendChild(remove);
+    card.appendChild(row);
+  });
+}
+
 function renderMyProjects(user) {
   const grid = document.getElementById("project-grid");
   const mine = allProjects.filter(function (project) {
     return project.creator.toLowerCase() === user.name.toLowerCase();
   });
   renderProjects(mine, grid);
+  addOwnerControls(mine, grid, user);
   document.getElementById("my-count").textContent = mine.length;
   const sum = function (key) { return mine.reduce(function (total, project) { return total + (project[key] || 0); }, 0); };
   document.getElementById("my-stat-projects").textContent = mine.length;
