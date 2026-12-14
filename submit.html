@@ -39,7 +39,7 @@
   </header>
 
   <main class="container submit-page">
-    <h1 class="visually-hidden">Submit a project</h1>
+    <h1 class="visually-hidden" id="page-title">Submit a project</h1>
 
     <section class="submit-gate" id="submit-gate" aria-labelledby="gate-title" hidden>
       <h2 id="gate-title">Log in to submit your project</h2>
@@ -47,6 +47,14 @@
       <div class="submit-gate__actions">
         <a class="about-button" href="login.html?next=submit.html">Log in</a>
         <a class="button button--secondary" href="signup.html?next=submit.html">Create an account</a>
+      </div>
+    </section>
+
+    <section class="submit-gate" id="edit-missing" aria-labelledby="edit-missing-title" hidden>
+      <h2 id="edit-missing-title">We can&#8217;t find that project</h2>
+      <p>You can only edit projects you submitted yourself, from the browser you used to submit them.</p>
+      <div class="submit-gate__actions">
+        <a class="about-button" href="my-profile.html">Back to my profile</a>
       </div>
     </section>
 
@@ -154,7 +162,7 @@
 
       <section class="step-panel step-done" id="panel-4" aria-labelledby="legend-4" hidden>
         <h2 id="legend-4" tabindex="-1">Thanks, <span id="done-name"></span>!</h2>
-        <p>Your project &#8220;<strong id="done-title"></strong>&#8221; is ready.</p>
+        <p id="done-text">Your project &#8220;<strong id="done-title"></strong>&#8221; is ready.</p>
         <p class="step-done__demo">Demo: your project is saved in this browser only, so other people can&#8217;t see it yet.</p>
         <div class="step-done__actions">
           <a class="about-button" id="done-view" href="index.html">View your project</a>
