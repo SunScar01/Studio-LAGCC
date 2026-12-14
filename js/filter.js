@@ -38,7 +38,7 @@ function sortProjects(projects, mode) {
   if (mode === "recent") {
     copy.sort(function (a, b) { return b.date.localeCompare(a.date); });          // dates are YYYY-MM-DD
   } else if (mode === "comments") {
-    copy.sort(function (a, b) { return (b.comments || []).length - (a.comments || []).length; });
+    copy.sort(function (a, b) { return commentCount(b) - commentCount(a); });
   } else if (mode === "views") {
     copy.sort(function (a, b) { return (b.views || 0) - (a.views || 0); });
   } else {

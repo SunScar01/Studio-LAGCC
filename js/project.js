@@ -6,6 +6,7 @@
   let project = null;
   let allProjects = [];
   let comments = [];
+  let commentLikes = { likeCounts: {}, mine: new Set() };
 
   function formatMonth(iso) {
     const date = new Date(iso + "T00:00:00");
@@ -66,13 +67,21 @@
     $("views-count").textContent = (project.views || 0).toLocaleString("en-US");
     $("like-count").textContent = project.likes;
     const likeButton = $("like-pill");
-    likeButton.setAttribute("aria-pressed", String(isLiked(project.id)));
-    likeButton.addEventListener("click", function () {
+    likeButton.setAttribute("aria-pressed", String(Boolean(project.liked)));
+    likeButton.addEventListener("click", async function () {
       if (!requireLogin("like projects")) return;
-      const liked = toggleLike(project.id);
-      if (liked !== (likeButton.getAttribute("aria-pressed") === "true")) project.likes += liked ? 1 : -1;
-      likeButton.setAttribute("aria-pressed", String(liked));
-      $("like-count").textContent = project.likes;
+      const on = !project.liked;
+      function paint(state, delta) {
+        project.liked = state;
+        project.likes += delta;
+        likeButton.setAttribute("aria-pressed", String(state));
+        $("like-count").textContent = project.likes;
+      }
+      paint(on, on ? 1 : -1);                    // show it right away, undo it if saving fails
+      if (!(await setLike(project, on))) {
+        paint(!on, on ? -1 : 1);
+        say("Couldn't save your like. Try again.");
+      }
     });
 
     const team = project.team && project.team.length ? project.team : [{ name: project.creator, role: project.role || "" }];
@@ -253,13 +262,29 @@
 
       const actions = document.createElement("p");
       actions.className = "comment-list__actions";
+      const key = commentKey(project.id, comment);
       const like = document.createElement("button");
       like.type = "button";
-      like.setAttribute("aria-pressed", "false");
-      like.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Like';
-      like.addEventListener("click", function () {   // only for this visit: comments have no like count yet
+      const heart = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+      function paintLike() {
+        const count = commentLikes.likeCounts[key] || 0;
+        like.setAttribute("aria-pressed", String(commentLikes.mine.has(key)));
+        like.innerHTML = heart + "Like" + (count > 0 ? " \u00b7 " + count : "");
+      }
+      paintLike();
+      like.addEventListener("click", async function () {
         if (!requireLogin("like comments")) return;
-        like.setAttribute("aria-pressed", String(like.getAttribute("aria-pressed") !== "true"));
+        const on = !commentLikes.mine.has(key);
+        function change(state, delta) {
+          if (state) commentLikes.mine.add(key); else commentLikes.mine.delete(key);
+          commentLikes.likeCounts[key] = Math.max(0, (commentLikes.likeCounts[key] || 0) + delta);
+          paintLike();
+        }
+        change(on, on ? 1 : -1);                 // show it right away, undo it if saving fails
+        if (!(await setCommentLike(project.id, key, on))) {
+          change(!on, on ? -1 : 1);
+          say("Couldn't save your like. Try again.");
+        }
       });
       const reply = document.createElement("button");
       reply.type = "button";
@@ -273,6 +298,22 @@
       });
       actions.appendChild(like);
       actions.appendChild(reply);
+      if (comment.shared && comment.uid && comment.uid === cloudUid()) {       // your own shared comment
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "Delete";
+        remove.addEventListener("click", async function () {
+          if (!(await confirmDialog("Delete this comment?", "It will be removed for everyone.", "Delete comment"))) return;
+          if (await deleteComment(comment.id)) {
+            comments = comments.filter(function (item) { return item !== comment; });
+            renderComments();
+            say("Comment deleted");
+          } else {
+            say("Couldn't delete the comment. Try again.");
+          }
+        });
+        actions.appendChild(remove);
+      }
 
       body.appendChild(head);
       body.appendChild(text);
@@ -298,12 +339,13 @@
       $("comment-count").textContent = field.value.length + "/" + MAX_COMMENT;
       post.disabled = field.value.trim() === "";
     });
-    $("comment-form").addEventListener("submit", function (event) {
+    $("comment-form").addEventListener("submit", async function (event) {
       event.preventDefault();
       const text = field.value.trim();
       if (!text) return;
-      const saved = addComment(project.id, name, text);
-      if (!saved) { say("Could not save your comment in this browser"); return; }
+      post.disabled = true;
+      const saved = await addComment(project.id, name, text);
+      if (!saved) { post.disabled = false; say("Could not save your comment"); return; }
       comments = [saved].concat(comments);
       field.value = "";
       $("comment-count").textContent = "0/" + MAX_COMMENT;
@@ -354,7 +396,9 @@
       $("project-missing").hidden = false;
       return;
     }
-    comments = getSavedComments(project.id).slice().reverse().concat(project.comments || []);   // newest first
+    const shared = await loadSharedComments(project.id);
+    commentLikes = shared;
+    comments = shared.comments.concat(getSavedComments(project.id).slice().reverse(), project.comments || []);   // newest first
     renderHeader();
     setupOwner();
     renderImages();

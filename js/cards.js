@@ -98,15 +98,22 @@ function renderProjects(projects, grid, append) {
     const likes = card.querySelector(".js-likes");
     likes.textContent = project.likes;
     const likeButton = card.querySelector(".stat--like");
-    likeButton.setAttribute("aria-pressed", String(isLiked(project.id)));
-    likeButton.addEventListener("click", function () {
+    likeButton.setAttribute("aria-pressed", String(Boolean(project.liked)));
+    likeButton.addEventListener("click", async function () {
       if (!requireLogin("like projects")) return;
-      const liked = toggleLike(project.id);
-      if (liked !== (likeButton.getAttribute("aria-pressed") === "true")) project.likes += liked ? 1 : -1;
-      likeButton.setAttribute("aria-pressed", String(liked));
+      const on = !project.liked;
+      project.liked = on;                               // show the change right away, undo it if saving fails
+      project.likes += on ? 1 : -1;
+      likeButton.setAttribute("aria-pressed", String(on));
       likes.textContent = project.likes;
+      if (await setLike(project, on)) return;
+      project.liked = !on;
+      project.likes += on ? -1 : 1;
+      likeButton.setAttribute("aria-pressed", String(!on));
+      likes.textContent = project.likes;
+      if (typeof showToast === "function") showToast("Couldn't save your like. Try again.");
     });
-    card.querySelector(".js-comments").textContent = (project.comments || []).length;
+    card.querySelector(".js-comments").textContent = commentCount(project);
 
     if (append) {                                       // new cards fade in one after another
       const root = card.firstElementChild;

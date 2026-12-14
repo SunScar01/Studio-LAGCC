@@ -182,34 +182,130 @@ function isOwnProject(project, user) {
   return project.creatorEmail.toLowerCase() === user.email.toLowerCase();
 }
 
-// Likes. Only the ids you liked are stored, in this browser. Your own like adds 1 to the count.
+// ---- Shared likes and comments (Firestore). Reading is public, so plain requests are enough.
+function cloudUid() {
+  const user = getUser();
+  return user && user.cloud && user.uid ? user.uid : "";
+}
+
+async function fsFetch(path, options) {
+  const config = await remoteConfig();
+  if (!config) return null;
+  const controller = new AbortController();
+  const timer = setTimeout(function () { controller.abort(); }, 4000);
+  try {
+    const url = "https://firestore.googleapis.com/v1/projects/" + config.projectId + "/databases/(default)/documents" + path +
+      (path.indexOf("?") >= 0 ? "&" : "?") + "key=" + encodeURIComponent(config.apiKey);
+    const response = await fetch(url, Object.assign({ signal: controller.signal }, options || {}));
+    return response.ok ? await response.json() : null;      // 403: rules not set yet. 404: no database yet.
+  } catch (error) {
+    console.error(error);
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function fsDoc(doc) {
+  return Object.assign(fsFields(doc.fields || {}), { id: doc.name.split("/").pop() });
+}
+
+// Every document of a collection (only the fields named in mask)
+async function fsList(collection, mask) {
+  const found = [];
+  let token = "";
+  for (let page = 0; page < 5; page++) {
+    const path = "/" + collection + "?pageSize=300" + mask.map(function (name) { return "&mask.fieldPaths=" + name; }).join("") +
+      (token ? "&pageToken=" + encodeURIComponent(token) : "");
+    const data = await fsFetch(path);
+    if (!data) break;
+    (data.documents || []).forEach(function (doc) { found.push(fsDoc(doc)); });
+    token = data.nextPageToken || "";
+    if (!token) break;
+  }
+  return found;
+}
+
+// The documents of a collection where one field equals a value
+async function fsWhere(collection, field, value, mask) {
+  const query = { from: [{ collectionId: collection }], where: { fieldFilter: { field: { fieldPath: field }, op: "EQUAL", value: { stringValue: value } } }, limit: 500 };
+  if (mask) query.select = { fields: mask.map(function (name) { return { fieldPath: name }; }) };
+  const data = await fsFetch(":runQuery", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ structuredQuery: query }) });
+  return (Array.isArray(data) ? data : []).filter(function (row) { return row.document; }).map(function (row) { return fsDoc(row.document); });
+}
+
+// Like and comment totals for every project, plus which projects you liked (cloud accounts)
+let socialPromise = null;
+function loadSocial() {
+  if (!socialPromise) {
+    socialPromise = (async function () {
+      const social = { likes: {}, comments: {}, mine: new Set() };
+      const uid = cloudUid();
+      const results = await Promise.all([
+        fsList("likes", ["projectId"]),
+        fsList("comments", ["projectId"]),
+        uid ? fsWhere("likes", "uid", uid, ["projectId"]) : Promise.resolve([])
+      ]);
+      results[0].forEach(function (doc) { social.likes[doc.projectId] = (social.likes[doc.projectId] || 0) + 1; });
+      results[1].forEach(function (doc) { social.comments[doc.projectId] = (social.comments[doc.projectId] || 0) + 1; });
+      results[2].forEach(function (doc) { social.mine.add(doc.projectId); });
+      return social;
+    })();
+  }
+  return socialPromise;
+}
+
+function commentCount(project) {
+  return (project.comments || []).length + (project.remoteComments || 0);
+}
+
+// Likes in this browser (demo accounts, or when the database is not set up): only the ids you liked are stored.
 const LIKES_KEY = "lagccStudioLikes";
 
-function getLikes() {
+function readKeyList(key) {
   try {
-    const list = JSON.parse(localStorage.getItem(LIKES_KEY) || "[]");
+    const list = JSON.parse(localStorage.getItem(key) || "[]");
     return Array.isArray(list) ? list : [];
   } catch (error) {
     return [];                                   // storage blocked or the saved text is broken
   }
 }
 
-function isLiked(id) {
-  return getLikes().includes(id);
+function getLikes() {
+  return readKeyList(LIKES_KEY);
 }
 
-// Likes or unlikes, and returns the new state (true = liked)
-function toggleLike(id) {
-  const list = getLikes();
-  const wasLiked = list.includes(id);
-  const next = wasLiked ? list.filter(function (item) { return item !== id; }) : list.concat(id);
+function setLocalFlag(key, id, on) {
+  const list = readKeyList(key).filter(function (item) { return item !== id; });
   try {
-    localStorage.setItem(LIKES_KEY, JSON.stringify(next));
+    localStorage.setItem(key, JSON.stringify(on ? list.concat(id) : list));
+    return true;
   } catch (error) {
     console.error(error);
-    return wasLiked;                             // could not save, so nothing changed
+    return false;                                // could not save, so nothing changed
   }
-  return !wasLiked;
+}
+
+// Writes one like document (cloud accounts). The id is "<thing>_<uid>", so nobody can like twice.
+async function setRemoteLike(collection, fields, key, on) {
+  try {
+    const link = await getRemoteDb();
+    if (!link) return false;
+    const ref = link.db.collection(collection).doc(key + "_" + link.uid);
+    if (on) await ref.set(Object.assign({ uid: link.uid, date: new Date().toISOString() }, fields));
+    else await ref.delete();
+    socialPromise = null;
+    return true;
+  } catch (error) {
+    console.error(error);                        // for example the Firestore rules are not set up yet
+    return false;
+  }
+}
+
+// Likes or unlikes a project. Returns true if it was saved.
+async function setLike(project, on) {
+  if (!cloudUid()) return setLocalFlag(LIKES_KEY, project.id, on);
+  return setRemoteLike("likes", { projectId: project.id }, project.id, on);
 }
 
 async function loadProjects() {
@@ -220,13 +316,20 @@ async function loadProjects() {
   }
 
   const projects = await response.json();
-  const remote = (await loadRemoteProjects()).map(function (project) { return Object.assign({ likes: 0, views: 0, comments: [], images: [] }, project, { submitted: true }); });
+  const loaded = await Promise.all([loadRemoteProjects(), loadSocial()]);
+  const social = loaded[1];
+  const remote = loaded[0].map(function (project) { return Object.assign({ likes: 0, views: 0, comments: [], images: [] }, project, { submitted: true }); });
   remote.sort(function (a, b) { return String(b.date).localeCompare(String(a.date)) || String(b.id).localeCompare(String(a.id)); });
   const remoteIds = new Set(remote.map(function (project) { return project.id; }));
   const local = getSubmissions().filter(function (project) { return !remoteIds.has(project.id); });
-  const liked = getLikes();
-  for (const project of projects.concat(remote)) {
-    if (liked.includes(project.id)) project.likes += 1;      // your own like
+  const cloud = Boolean(cloudUid());
+  const savedLikes = getLikes();
+  const everything = local.concat(remote, projects);   // newest submissions first
+  for (const project of everything) {
+    project.likes = (project.likes || 0) + (social.likes[project.id] || 0);
+    project.remoteComments = social.comments[project.id] || 0;
+    project.liked = cloud ? social.mine.has(project.id) : savedLikes.includes(project.id);
+    if (!cloud && project.liked) project.likes += 1;   // your own like in this browser
   }
-  return local.concat(remote, projects);         // newest submissions first
+  return everything;
 }
