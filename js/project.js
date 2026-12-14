@@ -237,9 +237,21 @@
   function renderComments() {
     const list = $("comment-list");
     list.textContent = "";
-    $("comments-total").textContent = comments.length;
-    $("comment-pill").textContent = comments.length + (comments.length === 1 ? " comment" : " comments");
-    comments.forEach(function (comment) {
+    const me = getUser();
+    const visible = me ? comments.filter(function (comment) { return !isBlockedName(comment.author); }) : comments;
+    const hidden = comments.length - visible.length;
+    $("comments-total").textContent = visible.length;
+    $("comment-pill").textContent = visible.length + (visible.length === 1 ? " comment" : " comments");
+    let note = $("comments-hidden");
+    if (!note) {
+      note = document.createElement("p");
+      note.id = "comments-hidden";
+      note.className = "comments-hidden";
+      list.parentNode.insertBefore(note, list);
+    }
+    note.hidden = hidden === 0;
+    note.textContent = hidden + (hidden === 1 ? " comment is" : " comments are") + " hidden because you blocked the people who wrote them. You can change this in Settings.";
+    visible.forEach(function (comment) {
       const item = document.createElement("li");
       const body = document.createElement("div");
       const head = document.createElement("p");
@@ -292,6 +304,21 @@
       });
       actions.appendChild(like);
       actions.appendChild(reply);
+      if (me && !isMe(comment.author) && !(comment.shared && comment.uid && comment.uid === cloudUid())) {   // someone else's comment
+        const block = document.createElement("button");
+        block.type = "button";
+        block.textContent = "Block";
+        block.addEventListener("click", async function () {
+          if (!(await confirmDialog("Block " + comment.author + "?", "You won't see their comments anymore. You can unblock them in Settings.", "Block"))) return;
+          if (setBlockedName(comment.author, true)) {
+            renderComments();
+            say(comment.author + " is blocked");
+          } else {
+            say("Couldn't save that. Try again.");
+          }
+        });
+        actions.appendChild(block);
+      }
       if (comment.shared && comment.uid && comment.uid === cloudUid()) {       // your own shared comment
         const remove = document.createElement("button");
         remove.type = "button";

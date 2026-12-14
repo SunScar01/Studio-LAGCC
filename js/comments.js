@@ -93,3 +93,37 @@ async function deleteComment(id) {
     return false;
   }
 }
+
+// ---- Blocked people. Their comments are hidden from you (the list lives in your settings, in this browser).
+function settingsKey() {
+  const user = getUser();
+  return "lagccStudioSettings:" + ((user && user.email) || "").toLowerCase();
+}
+
+function getBlockedNames() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(settingsKey()) || "{}");
+    return Array.isArray(saved.blocked) ? saved.blocked : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function isBlockedName(name) {
+  const key = followKey(name);
+  return Boolean(key) && getBlockedNames().some(function (other) { return followKey(other) === key; });
+}
+
+// Adds or removes a name on your block list. Returns true if it was saved.
+function setBlockedName(name, on) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(settingsKey()) || "{}");
+    const rest = (Array.isArray(saved.blocked) ? saved.blocked : []).filter(function (other) { return followKey(other) !== followKey(name); });
+    saved.blocked = on ? rest.concat(name) : rest;
+    localStorage.setItem(settingsKey(), JSON.stringify(saved));
+    return true;
+  } catch (error) {
+    console.error(error);
+    return false;
+  }
+}
