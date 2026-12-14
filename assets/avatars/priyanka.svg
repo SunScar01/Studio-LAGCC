@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Alien avatar for Priyanka">
+<defs><clipPath id="c"><circle cx="100" cy="100" r="100"/></clipPath></defs><g clip-path="url(#c)">
+<rect width="200" height="200" fill="#DDE8FA"/><circle cx="150" cy="40" r="46" fill="#B3CBF2" opacity=".55"/>
+<path d="M88 48 Q82 26 70 22 M112 48 Q118 26 130 22" stroke="#6fa855" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="70" cy="22" r="6" fill="#98e875"/><circle cx="130" cy="22" r="6" fill="#98e875"/>
+<path d="M100 44 C146 44 158 92 136 130 C124 150 112 158 100 158 C88 158 76 150 64 130 C42 92 54 44 100 44 Z" fill="#8BD36B"/>
+<ellipse cx="78" cy="98" rx="14" ry="20" fill="#1B1B2B" transform="rotate(24 78 98)"/><ellipse cx="122" cy="98" rx="14" ry="20" fill="#1B1B2B" transform="rotate(-24 122 98)"/><circle cx="74" cy="92" r="4" fill="#fff"/><circle cx="118" cy="92" r="4" fill="#fff"/>
+<path d="M92 134 Q100 140 108 134" fill="none" stroke="#537e40" stroke-width="3" stroke-linecap="round"/>
+</g></svg>

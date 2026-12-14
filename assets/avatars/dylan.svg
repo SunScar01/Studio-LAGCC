@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Illustrated avatar for Dylan">
+<defs><clipPath id="c"><circle cx="100" cy="100" r="100"/></clipPath></defs><g clip-path="url(#c)">
+<rect width="200" height="200" fill="#DDE8FA"/><circle cx="150" cy="40" r="46" fill="#B3CBF2" opacity=".55"/>
+<path d="M24 200 C24 156 62 142 100 142 C138 142 176 156 176 200 Z" fill="#E26D5C"/>
+<path d="M84 142 Q100 160 116 142 L116 124 L84 124 Z" fill="#ddbfa5"/>
+<rect x="88" y="112" width="24" height="34" rx="10" fill="#e2c3a9"/>
+<path d="M84 142 Q100 158 116 142" fill="none" stroke="#9e4c40" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+<circle cx="66" cy="96" r="7" fill="#F6D5B8"/><circle cx="134" cy="96" r="7" fill="#F6D5B8"/>
+<ellipse cx="100" cy="92" rx="34" ry="38" fill="#F6D5B8"/>
+<path d="M64 92 C56 54 88 44 104 46 C124 48 142 60 136 92 C132 78 124 70 108 66 C92 76 76 74 64 92 Z" fill="#8A5A2E"/>
+<circle cx="87" cy="96" r="3.4" fill="#2A2320"/><circle cx="113" cy="96" r="3.4" fill="#2A2320"/>
+<path d="M80 86 Q87 82 94 86 M106 86 Q113 82 120 86" fill="none" stroke="#7c5129" stroke-width="3" stroke-linecap="round"/>
+<path d="M89 111 Q100 121 111 111" fill="none" stroke="#2A2320" stroke-width="3" stroke-linecap="round"/>
+</g></svg>

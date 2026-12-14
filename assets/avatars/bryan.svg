@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Bunny avatar for Bryan">
+<defs><clipPath id="c"><circle cx="100" cy="100" r="100"/></clipPath></defs><g clip-path="url(#c)">
+<rect width="200" height="200" fill="#D8F1F1"/><circle cx="150" cy="40" r="46" fill="#A5DCDC" opacity=".55"/>
+<ellipse cx="76" cy="46" rx="15" ry="44" fill="#B9B5BE" transform="rotate(-8 76 46)"/><ellipse cx="124" cy="46" rx="15" ry="44" fill="#B9B5BE" transform="rotate(8 124 46)"/>
+<ellipse cx="76" cy="48" rx="7" ry="32" fill="#F7B6C2" transform="rotate(-8 76 48)"/><ellipse cx="124" cy="48" rx="7" ry="32" fill="#F7B6C2" transform="rotate(8 124 48)"/>
+<ellipse cx="100" cy="122" rx="50" ry="46" fill="#B9B5BE"/>
+<circle cx="80" cy="116" r="6" fill="#2A2320"/><circle cx="81" cy="114" r="2.3" fill="#fff"/>
+<circle cx="120" cy="116" r="6" fill="#2A2320"/><circle cx="121" cy="114" r="2.3" fill="#fff"/>
+<path d="M94 128 h12 l-6 6 Z" fill="#F08AA0"/><path d="M100 134 Q94 142 88 138 M100 134 Q106 142 112 138" fill="none" stroke="#2A2320" stroke-width="2.8" stroke-linecap="round"/><rect x="95" y="141" width="10" height="9" rx="2" fill="#fff" stroke="#CFC4C4" stroke-width="1.5"/>
+<ellipse cx="68" cy="132" rx="7" ry="4" fill="#FF8FA3" opacity=".4"/><ellipse cx="132" cy="132" rx="7" ry="4" fill="#FF8FA3" opacity=".4"/>
+</g></svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Frog avatar for Omar">
+<defs><clipPath id="c"><circle cx="100" cy="100" r="100"/></clipPath></defs><g clip-path="url(#c)">
+<rect width="200" height="200" fill="#E4F3E3"/><circle cx="150" cy="40" r="46" fill="#B9E0B7" opacity=".55"/>
+<circle cx="66" cy="70" r="24" fill="#4FB477"/><circle cx="134" cy="70" r="24" fill="#4FB477"/>
+<ellipse cx="100" cy="116" rx="62" ry="46" fill="#4FB477"/>
+<circle cx="66" cy="70" r="15" fill="#fff"/><circle cx="66" cy="72" r="8" fill="#2A2320"/><circle cx="68" cy="69" r="2.8" fill="#fff"/>
+<circle cx="134" cy="70" r="15" fill="#fff"/><circle cx="134" cy="72" r="8" fill="#2A2320"/><circle cx="136" cy="69" r="2.8" fill="#fff"/>
+<path d="M60 128 Q100 160 140 128" fill="none" stroke="#2A2320" stroke-width="4" stroke-linecap="round"/><circle cx="92" cy="108" r="2.4" fill="#2A2320" opacity=".6"/><circle cx="108" cy="108" r="2.4" fill="#2A2320" opacity=".6"/>
+<ellipse cx="62" cy="130" rx="8" ry="5" fill="#FF8FA3" opacity=".45"/><ellipse cx="138" cy="130" rx="8" ry="5" fill="#FF8FA3" opacity=".45"/>
+</g></svg>

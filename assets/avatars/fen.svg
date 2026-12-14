@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Owl avatar for Fen">
+<defs><clipPath id="c"><circle cx="100" cy="100" r="100"/></clipPath></defs><g clip-path="url(#c)">
+<rect width="200" height="200" fill="#FFF0D2"/><circle cx="150" cy="40" r="46" fill="#F9D68E" opacity=".55"/>
+<path d="M54 96 L50 46 L88 70 Z M146 96 L150 46 L112 70 Z" fill="#80664c"/><ellipse cx="100" cy="116" rx="56" ry="58" fill="#A08060"/>
+<ellipse cx="100" cy="146" rx="32" ry="30" fill="#c8a078"/>
+
+<circle cx="76" cy="104" r="22" fill="#fff"/><circle cx="76" cy="105" r="13" fill="#F2B233"/><circle cx="76" cy="105" r="7" fill="#2A2320"/><circle cx="79" cy="101" r="3" fill="#fff"/>
+<circle cx="124" cy="104" r="22" fill="#fff"/><circle cx="124" cy="105" r="13" fill="#F2B233"/><circle cx="124" cy="105" r="7" fill="#2A2320"/><circle cx="127" cy="101" r="3" fill="#fff"/>
+<path d="M92 122 h16 l-8 14 Z" fill="#F08A2C"/>
+</g></svg>

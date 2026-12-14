@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Illustrated avatar for Ravi">
+<defs><clipPath id="c"><circle cx="100" cy="100" r="100"/></clipPath></defs><g clip-path="url(#c)">
+<rect width="200" height="200" fill="#D8F1F1"/><circle cx="150" cy="40" r="46" fill="#A5DCDC" opacity=".55"/>
+<path d="M60 92 C52 130 56 160 64 172 L136 172 C144 160 148 130 140 92 Z" fill="#3B2A22"/>
+<path d="M24 200 C24 156 62 142 100 142 C138 142 176 156 176 200 Z" fill="#3AA6A6"/>
+<path d="M84 142 Q100 160 116 142 L116 124 L84 124 Z" fill="#603a24"/>
+<rect x="88" y="112" width="24" height="34" rx="10" fill="#623b24"/>
+<path d="M84 142 Q100 158 116 142" fill="none" stroke="#287474" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+<circle cx="66" cy="96" r="7" fill="#6B4128"/><circle cx="134" cy="96" r="7" fill="#6B4128"/>
+<ellipse cx="100" cy="92" rx="34" ry="38" fill="#6B4128"/>
+<path d="M64 92 C58 54 86 46 100 46 C120 46 142 58 136 92 C130 74 118 66 102 64 C88 74 74 76 64 92 Z" fill="#3B2A22"/>
+<circle cx="87" cy="96" r="3.4" fill="#2A2320"/><circle cx="113" cy="96" r="3.4" fill="#2A2320"/>
+<path d="M80 86 Q87 82 94 86 M106 86 Q113 82 120 86" fill="none" stroke="#35251e" stroke-width="3" stroke-linecap="round"/>
+<circle cx="78" cy="108" r="6" fill="#F27C8B" opacity=".35"/><circle cx="122" cy="108" r="6" fill="#F27C8B" opacity=".35"/>
+<path d="M88 110 Q100 124 112 110 Z" fill="#fff" stroke="#2A2320" stroke-width="2.5" stroke-linejoin="round"/>
+</g></svg>

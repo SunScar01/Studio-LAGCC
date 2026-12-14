@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Panda avatar for Chris">
+<defs><clipPath id="c"><circle cx="100" cy="100" r="100"/></clipPath></defs><g clip-path="url(#c)">
+<rect width="200" height="200" fill="#D8F1F1"/><circle cx="150" cy="40" r="46" fill="#A5DCDC" opacity=".55"/>
+<circle cx="58" cy="62" r="20" fill="#2A2320"/><circle cx="142" cy="62" r="20" fill="#2A2320"/><circle cx="100" cy="106" r="52" fill="#fff"/>
+<ellipse cx="78" cy="102" rx="13" ry="17" fill="#2A2320" transform="rotate(20 78 102)"/><ellipse cx="122" cy="102" rx="13" ry="17" fill="#2A2320" transform="rotate(-20 122 102)"/>
+<circle cx="79" cy="101" r="4.6" fill="#fff"/><circle cx="121" cy="101" r="4.6" fill="#fff"/><circle cx="80" cy="102" r="2.4" fill="#2A2320"/><circle cx="120" cy="102" r="2.4" fill="#2A2320"/>
+<ellipse cx="100" cy="122" rx="8" ry="5.5" fill="#2A2320"/><path d="M100 127 Q92 136 86 130 M100 127 Q108 136 114 130" fill="none" stroke="#2A2320" stroke-width="3" stroke-linecap="round"/>
+</g></svg>

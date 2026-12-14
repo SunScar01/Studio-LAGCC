@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Bear avatar for Omar K.">
+<defs><clipPath id="c"><circle cx="100" cy="100" r="100"/></clipPath></defs><g clip-path="url(#c)">
+<rect width="200" height="200" fill="#FBE3E7"/><circle cx="150" cy="40" r="46" fill="#F7B7C2" opacity=".55"/>
+<circle cx="56" cy="64" r="20" fill="#E9DCC8"/><circle cx="144" cy="64" r="20" fill="#E9DCC8"/><circle cx="56" cy="64" r="10" fill="#ffffff"/><circle cx="144" cy="64" r="10" fill="#ffffff"/>
+<circle cx="100" cy="108" r="54" fill="#E9DCC8"/><ellipse cx="100" cy="124" rx="25" ry="20" fill="#F0DFC6"/>
+<circle cx="80" cy="100" r="6" fill="#2A2320"/><circle cx="81" cy="98" r="2.1" fill="#fff"/>
+<circle cx="120" cy="100" r="6" fill="#2A2320"/><circle cx="121" cy="98" r="2.1" fill="#fff"/>
+<ellipse cx="100" cy="116" rx="9" ry="6.5" fill="#2A2320"/><path d="M100 122 v6 M100 128 Q92 136 86 130 M100 128 Q108 136 114 130" fill="none" stroke="#2A2320" stroke-width="3" stroke-linecap="round"/>
+</g></svg>

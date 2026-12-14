@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Fox avatar for Hana">
+<defs><clipPath id="c"><circle cx="100" cy="100" r="100"/></clipPath></defs><g clip-path="url(#c)">
+<rect width="200" height="200" fill="#E4F3E3"/><circle cx="150" cy="40" r="46" fill="#B9E0B7" opacity=".55"/>
+<path d="M50 96 L50 40 L92 70 Z M150 96 L150 40 L108 70 Z" fill="#E8742C"/><path d="M58 84 L58 54 L80 70 Z M142 84 L142 54 L120 70 Z" fill="#2A2320"/>
+<path d="M46 96 C46 70 70 62 100 62 C130 62 154 70 154 96 C154 130 124 158 100 164 C76 158 46 130 46 96 Z" fill="#E8742C"/>
+<path d="M46 104 C66 104 86 128 100 164 C70 158 48 134 46 104 Z M154 104 C134 104 114 128 100 164 C130 158 152 134 154 104 Z" fill="#fff"/>
+<circle cx="80" cy="104" r="6" fill="#2A2320"/><circle cx="81" cy="102" r="2.1" fill="#fff"/>
+<circle cx="120" cy="104" r="6" fill="#2A2320"/><circle cx="121" cy="102" r="2.1" fill="#fff"/>
+<ellipse cx="100" cy="142" rx="8" ry="6" fill="#2A2320"/>
+</g></svg>

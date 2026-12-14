@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Robot avatar for Daniel">
+<defs><clipPath id="c"><circle cx="100" cy="100" r="100"/></clipPath></defs><g clip-path="url(#c)">
+<rect width="200" height="200" fill="#EADFF7"/><circle cx="150" cy="40" r="46" fill="#CDB5EB" opacity=".55"/>
+<rect x="97" y="26" width="6" height="26" fill="#6B7280"/><circle cx="100" cy="24" r="9" fill="#F472B6"/>
+<rect x="28" y="86" width="16" height="36" rx="6" fill="#6B7280"/><rect x="156" y="86" width="16" height="36" rx="6" fill="#6B7280"/>
+<rect x="42" y="50" width="116" height="106" rx="26" fill="#C9CED6"/><rect x="54" y="66" width="92" height="52" rx="16" fill="#1F2937"/>
+<rect x="68" y="80" width="20" height="24" rx="8" fill="#F472B6"/><rect x="112" y="80" width="20" height="24" rx="8" fill="#F472B6"/>
+<rect x="72" y="84" width="6" height="6" rx="2" fill="#fff" opacity=".8"/><rect x="116" y="84" width="6" height="6" rx="2" fill="#fff" opacity=".8"/>
+<path d="M76 134 h48" stroke="#4B5563" stroke-width="4" stroke-linecap="round"/><path d="M84 134 v8 M92 134 v8 M100 134 v8 M108 134 v8 M116 134 v8" stroke="#4B5563" stroke-width="3" stroke-linecap="round"/>
+</g></svg>

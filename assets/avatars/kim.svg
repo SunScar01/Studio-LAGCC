@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Illustrated avatar for Kim">
+<defs><clipPath id="c"><circle cx="100" cy="100" r="100"/></clipPath></defs><g clip-path="url(#c)">
+<rect width="200" height="200" fill="#D8F1F1"/><circle cx="150" cy="40" r="46" fill="#A5DCDC" opacity=".55"/>
+<circle cx="68" cy="70" r="20" fill="#1C1C24"/>
+<circle cx="86" cy="52" r="22" fill="#1C1C24"/>
+<circle cx="114" cy="52" r="22" fill="#1C1C24"/>
+<circle cx="132" cy="70" r="20" fill="#1C1C24"/>
+<circle cx="62" cy="96" r="16" fill="#1C1C24"/>
+<circle cx="138" cy="96" r="16" fill="#1C1C24"/>
+<circle cx="100" cy="46" r="22" fill="#1C1C24"/>
+<path d="M24 200 C24 156 62 142 100 142 C138 142 176 156 176 200 Z" fill="#2B5FA8"/>
+<path d="M84 142 Q100 160 116 142 L116 124 L84 124 Z" fill="#c38a61"/>
+<rect x="88" y="112" width="24" height="34" rx="10" fill="#c78d63"/>
+<path d="M84 142 Q100 158 116 142" fill="none" stroke="#1e4275" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+<circle cx="66" cy="96" r="7" fill="#D99A6C"/><circle cx="134" cy="96" r="7" fill="#D99A6C"/>
+<ellipse cx="100" cy="92" rx="34" ry="38" fill="#D99A6C"/>
+<path d="M65 90 C60 56 84 46 100 46 C118 46 140 56 135 90 C128 76 120 68 100 68 C82 68 72 76 65 90 Z" fill="#1C1C24"/>
+<circle cx="87" cy="96" r="3.4" fill="#2A2320"/><circle cx="113" cy="96" r="3.4" fill="#2A2320"/>
+<path d="M80 86 Q87 82 94 86 M106 86 Q113 82 120 86" fill="none" stroke="#191920" stroke-width="3" stroke-linecap="round"/>
+<path d="M89 111 Q100 121 111 111" fill="none" stroke="#2A2320" stroke-width="3" stroke-linecap="round"/>
+<g fill="none" stroke="#2A2320" stroke-width="2.6"><circle cx="87" cy="96" r="11"/><circle cx="113" cy="96" r="11"/><path d="M98 96 H102"/></g>
+</g></svg>

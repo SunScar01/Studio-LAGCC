@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Cat avatar for Olivia">
+<defs><clipPath id="c"><circle cx="100" cy="100" r="100"/></clipPath></defs><g clip-path="url(#c)">
+<rect width="200" height="200" fill="#FBE3E7"/><circle cx="150" cy="40" r="46" fill="#F7B7C2" opacity=".55"/>
+<path d="M54 92 L56 40 L94 66 Z M146 92 L144 40 L106 66 Z" fill="#F4EEE6"/><path d="M62 82 L63 54 L84 68 Z M138 82 L137 54 L116 68 Z" fill="#F7B6C2"/>
+<ellipse cx="100" cy="112" rx="56" ry="48" fill="#F4EEE6"/>
+<ellipse cx="100" cy="128" rx="24" ry="17" fill="#E7DDD0"/>
+<circle cx="78" cy="106" r="7" fill="#2A2320"/><circle cx="80" cy="103" r="2.4" fill="#fff"/>
+<circle cx="122" cy="106" r="7" fill="#2A2320"/><circle cx="124" cy="103" r="2.4" fill="#fff"/>
+<path d="M94 120 h12 l-6 7 Z" fill="#F08AA0"/><path d="M100 127 Q92 138 84 131 M100 127 Q108 138 116 131" fill="none" stroke="#2A2320" stroke-width="3" stroke-linecap="round"/>
+<path d="M60 122 L36 118 M60 130 L38 136 M140 122 L164 118 M140 130 L162 136" stroke="#6B5B55" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+</g></svg>
