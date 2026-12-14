@@ -1027,3 +1027,4 @@ button.pill--like[aria-pressed="true"]:hover { background: var(--color-brand-red
 
 .comments-hidden { margin: 0 0 var(--space-4); padding: var(--space-3) var(--space-4); border-radius: var(--radius); background: var(--color-surface); color: var(--color-text-muted); font-size: var(--text-sm); }
 .comments-hidden[hidden] { display: none; }
+.profile-empty { margin: 0; color: var(--color-text-muted); }
