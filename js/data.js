@@ -354,6 +354,22 @@ function isMe(name) {
   return Boolean(user && user.name && followKey(user.name) === followKey(name));
 }
 
+// The picture for a demo student (assets/avatars/<name>.svg). Gives back an <img> that removes itself when there is no picture,
+// so the letter underneath shows instead.
+// A few demo students have a real animal photo (assets/avatars/<name>.jpg) instead of a drawing.
+const PHOTO_AVATARS = ["beth", "joy", "omar-k", "grace", "leo", "dev", "layla", "hassan", "priya", "tariq"];
+
+function avatarImage(name) {
+  const image = document.createElement("img");
+  image.className = "avatar-photo";
+  image.alt = "";
+  image.loading = "lazy";
+  image.onerror = function () { image.remove(); };
+  const key = followKey(name);
+  image.src = "assets/avatars/" + key + (PHOTO_AVATARS.indexOf(key) >= 0 ? ".jpg" : ".svg");
+  return image;
+}
+
 // Everyone who has an account, so students without a project can be found too
 let directoryPromise = null;
 function loadDirectory() {

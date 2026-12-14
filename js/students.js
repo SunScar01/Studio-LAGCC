@@ -98,7 +98,9 @@
       }
       work.appendChild(tile);
     }
-    node.querySelector(".student-card__avatar").textContent = initials(student.name);   // textContent keeps names safe
+    const avatar = node.querySelector(".student-card__avatar");
+    avatar.textContent = initials(student.name);                // textContent keeps names safe
+    avatar.appendChild(avatarImage(student.name));
     const name = node.querySelector(".js-name");
     name.textContent = student.name;
     name.href = url;

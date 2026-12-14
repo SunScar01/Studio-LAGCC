@@ -40,6 +40,7 @@
     const span = document.createElement("span");
     span.className = "avatar-dot";
     span.textContent = name.charAt(0).toUpperCase();
+    span.appendChild(avatarImage(name));
     span.setAttribute("aria-hidden", "true");
     return span;
   }

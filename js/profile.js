@@ -88,7 +88,9 @@ async function initProfile() {
 
     document.title = name + " | LAGCC STUDIO";
     document.getElementById("crumb-name").textContent = name;
-    document.getElementById("profile-avatar").textContent = name.charAt(0).toUpperCase();
+    const avatar = document.getElementById("profile-avatar");
+    avatar.textContent = name.charAt(0).toUpperCase();
+    avatar.appendChild(avatarImage(name));
     document.getElementById("profile-name").textContent = name;
     document.getElementById("profile-major").textContent = major;
     document.getElementById("profile-count").textContent = projects.length;
