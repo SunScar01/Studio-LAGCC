@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manage your LAGCC STUDIO account, notifications, privacy and password.">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <title>Account Settings | LAGCC STUDIO</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-logo" href="index.html"><img class="logo--light" src="assets/images/logo-horizontal.svg" alt="LAGCC STUDIO, home" width="178" height="42"><img class="logo--dark" src="assets/images/logo-horizontal-dark.svg" alt="LAGCC STUDIO, home" width="178" height="42"></a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li class="nav-item"><a href="index.html#projects">Explore</a></li>
+          <li><a href="collections.html">Collections</a></li>
+          <li><a href="people.html">Students</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+      <input class="site-search" id="site-search" type="search" placeholder="Search works, students" aria-label="Search projects">
+      <div class="site-actions">
+        <button class="icon-button icon-button--plain" type="button" id="theme-toggle" aria-label="Switch to dark theme">
+          <svg class="icon-moon" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.3542 15.3542C19.3176 15.7708 18.1856 16.0001 17 16.0001C12.0294 16.0001 8 11.9706 8 7.00006C8 5.81449 8.22924 4.68246 8.64581 3.64587C5.33648 4.9758 3 8.21507 3 12.0001C3 16.9706 7.02944 21.0001 12 21.0001C15.785 21.0001 19.0243 18.6636 20.3542 15.3542Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" hidden><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <a class="header-avatar" id="profile-link" href="my-profile.html" aria-label="Your profile" hidden><svg class="avatar-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg><img id="header-avatar-img" src="" alt="" hidden></a>
+        <a href="login.html" id="auth-link">Log in</a>
+        <a class="button" href="signup.html" id="header-cta">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="settings">
+    <div class="container">
+      <h1 class="settings__title">Account Settings</h1>
+      <div class="settings__card">
+        <nav class="settings__nav" aria-label="Settings">
+          <ul role="tablist" aria-orientation="vertical">
+            <li><button type="button" role="tab" id="tab-profile" aria-controls="panel-profile" data-tab="profile">Profile</button></li>
+            <li><button type="button" role="tab" id="tab-account" aria-controls="panel-account" data-tab="account">Account</button></li>
+            <li><button type="button" role="tab" id="tab-notifications" aria-controls="panel-notifications" data-tab="notifications">Notifications</button></li>
+            <li><button type="button" role="tab" id="tab-privacy" aria-controls="panel-privacy" data-tab="privacy">Privacy</button></li>
+            <li><button type="button" role="tab" id="tab-password" aria-controls="panel-password" data-tab="password">Password</button></li>
+          </ul>
+        </nav>
+
+        <div class="settings__panels">
+          <section class="settings__panel" role="tabpanel" id="panel-profile" aria-labelledby="tab-profile" hidden>
+            <h2>Profile</h2>
+            <p class="settings__sub">What other students see on your profile page.</p>
+            <form class="settings__form" id="form-profile" novalidate>
+              <div class="field"><label for="profile-major">Major</label><input type="text" id="profile-major" maxlength="60" placeholder="e.g. Computer Science" autocomplete="off"></div>
+              <p class="settings__hint">Change your photo or name from your <a href="my-profile.html">profile page</a>.</p>
+              <div class="settings__actions"><button class="button settings__save" type="submit">Save Changes</button></div>
+            </form>
+          </section>
+
+          <section class="settings__panel" role="tabpanel" id="panel-account" aria-labelledby="tab-account" hidden>
+            <h2>Account Details</h2>
+            <p class="settings__sub">Manage your registered student account information.</p>
+            <form class="settings__form" id="form-account" novalidate>
+              <div class="field"><label for="acct-name">Full Name</label><input type="text" id="acct-name" maxlength="60" autocomplete="name"><p class="auth-error" id="acct-name-error" role="alert"></p></div>
+              <div class="field"><label for="acct-email">CUNY Student Email</label><input type="text" id="acct-email" readonly aria-describedby="acct-email-hint"><p class="settings__hint" id="acct-email-hint">This is your login, so it can&#8217;t be changed here.</p></div>
+              <div class="field"><label for="acct-id">Student ID (EMPLID) <span class="settings__optional">optional</span></label><input type="text" id="acct-id" inputmode="numeric" maxlength="12" autocomplete="off" aria-describedby="acct-id-hint"><p class="settings__hint" id="acct-id-hint">Only saved in this browser.</p></div>
+              <div class="field"><label for="acct-school">Institution</label><input type="text" id="acct-school" maxlength="80"></div>
+              <div class="settings__actions"><button class="button settings__save" type="submit">Save Changes</button></div>
+            </form>
+          </section>
+
+          <section class="settings__panel" role="tabpanel" id="panel-notifications" aria-labelledby="tab-notifications" hidden>
+            <h2>Notification Preferences</h2>
+            <p class="settings__sub">Choose how and when you receive updates.</p>
+            <form class="settings__form" id="form-notifications">
+              <h3>Portfolio Activity</h3>
+              <ul class="settings__rows">
+            <li class="settings__row"><label for="n-comments">Comments on my work</label><input class="switch" type="checkbox" role="switch" id="n-comments" data-key="comments" checked></li>
+            <li class="settings__row"><label for="n-likes">Likes and Saves</label><input class="switch" type="checkbox" role="switch" id="n-likes" data-key="likes" checked></li>
+            <li class="settings__row"><label for="n-mentions">New mentions &amp; tags</label><input class="switch" type="checkbox" role="switch" id="n-mentions" data-key="mentions" checked></li>
+              </ul>
+              <h3>Community Updates</h3>
+              <ul class="settings__rows">
+            <li class="settings__row"><label for="n-events">Event &amp; showcase announcements</label><input class="switch" type="checkbox" role="switch" id="n-events" data-key="events" checked></li>
+            <li class="settings__row"><label for="n-digest">Weekly activity digest</label><input class="switch" type="checkbox" role="switch" id="n-digest" data-key="digest"></li>
+              </ul>
+              <h3>Email Notifications</h3>
+              <ul class="settings__rows">
+            <li class="settings__row"><label for="n-email">Send email notifications</label><input class="switch" type="checkbox" role="switch" id="n-email" data-key="email" checked></li>
+              </ul>
+              <div class="settings__actions"><button class="button settings__save" type="submit">Save Preferences</button></div>
+            </form>
+          </section>
+
+          <section class="settings__panel" role="tabpanel" id="panel-privacy" aria-labelledby="tab-privacy" hidden>
+            <h2>Privacy &amp; Visibility</h2>
+            <p class="settings__sub">Control who can view your work and profile.</p>
+            <form class="settings__form" id="form-privacy" novalidate>
+              <fieldset class="settings__radios">
+                <legend>Portfolio Visibility</legend>
+                <label><input type="radio" name="visibility" value="public"> Public (Visible to everyone &amp; recruiters)</label>
+                <label><input type="radio" name="visibility" value="cuny"> CUNY Only (LaGuardia students &amp; faculty only)</label>
+                <label><input type="radio" name="visibility" value="private"> Private (Only accessible via shared link)</label>
+              </fieldset>
+              <h3>Blocked Users</h3>
+              <p class="settings__hint">Prevent specific users from commenting or viewing your work.</p>
+              <div class="settings__block">
+                <input type="search" id="block-name" placeholder="Search users to block..." aria-label="Name of the user to block" maxlength="60" autocomplete="off">
+                <button class="button settings__save" type="button" id="block-add">+ Block</button>
+              </div>
+              <ul class="settings__blocked" id="blocked-list"></ul>
+              <div class="settings__actions"><button class="button settings__save" type="submit">Save Privacy Settings</button></div>
+            </form>
+          </section>
+
+          <section class="settings__panel" role="tabpanel" id="panel-password" aria-labelledby="tab-password" hidden>
+            <h2>Change Password</h2>
+            <p class="settings__sub">Update your account password.</p>
+            <p class="settings__note" id="password-demo" hidden>This is a demo account, so there is no password to change. Sign up for a cloud account to use this.</p>
+            <form class="settings__form" id="form-password" novalidate>
+              <div class="field"><label for="pw-current">Current Password</label><div class="settings__pw"><input type="password" id="pw-current" autocomplete="current-password"><button class="settings__eye" type="button" aria-label="Show password" aria-pressed="false"></button></div><p class="auth-error" id="pw-current-error" role="alert"></p></div>
+              <div class="field"><label for="pw-new">New Password</label><div class="settings__pw"><input type="password" id="pw-new" autocomplete="new-password"><button class="settings__eye" type="button" aria-label="Show password" aria-pressed="false"></button></div><p class="auth-error" id="pw-new-error" role="alert"></p></div>
+              <div class="field"><label for="pw-confirm">Confirm New Password</label><div class="settings__pw"><input type="password" id="pw-confirm" autocomplete="new-password"><button class="settings__eye" type="button" aria-label="Show password" aria-pressed="false"></button></div><p class="auth-error" id="pw-confirm-error" role="alert"></p></div>
+              <div class="settings__meter" aria-hidden="true"><span id="pw-bar"></span></div>
+              <p class="settings__strength" id="pw-strength" aria-live="polite"></p>
+              <div class="settings__actions settings__actions--split"><button class="settings__link" type="button" id="pw-forgot">Forgot password?</button><button class="button settings__save" type="submit" id="pw-save">Update Password</button></div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="site-logo" href="index.html"><img class="logo--light" src="assets/images/logo-horizontal.svg" alt="LAGCC STUDIO, home" width="178" height="42"><img class="logo--dark" src="assets/images/logo-horizontal-dark.svg" alt="LAGCC STUDIO, home" width="178" height="42"></a>
+          <p class="footer-brand__text">Student work from every major at LaGuardia Community College.</p>
+          <form class="footer-news" id="news-form" novalidate>
+            <label class="footer-news__label" for="news-email">Subscribe to monthly highlights</label>
+            <div class="footer-news__row">
+              <input id="news-email" type="email" placeholder="Enter your email" autocomplete="email" required>
+              <button class="button button--dark" type="submit">Join</button>
+            </div>
+            <p class="footer-news__status" id="news-status" role="status"></p>
+          </form>
+        </div>
+        <nav class="footer-col" aria-labelledby="footer-disciplines">
+          <h2 id="footer-disciplines">Disciplines</h2>
+          <ul>
+            <li><a href="index.html?q=graphic">Graphic Design</a></li>
+            <li><a href="index.html?category=Engineering">Engineering</a></li>
+            <li><a href="index.html?q=music">Music</a></li>
+            <li><a href="index.html?category=Art%20%26%20Design">Art</a></li>
+          </ul>
+        </nav>
+        <section class="footer-col" aria-labelledby="footer-campus">
+          <h2 id="footer-campus">Campus Location</h2>
+          <address>
+            <strong>LaGuardia Community College</strong>
+            31-10 Thomson Avenue<br>Long Island City, NY 11101
+          </address>
+          <a class="footer-link--accent" href="https://www.google.com/maps/search/?api=1&amp;query=31-10+Thomson+Avenue+Long+Island+City+NY+11101" target="_blank" rel="noopener noreferrer">Campus Maps &amp; Directions<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </section>
+        <nav class="footer-col footer-connect" aria-labelledby="footer-connect">
+          <h2 id="footer-connect">Connect</h2>
+          <ul>
+            <li><a href="https://www.linkedin.com/school/laguardia-community-college/" target="_blank" rel="noopener noreferrer"><img src="assets/icons/linkedin.svg" alt="" width="20" height="20">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.instagram.com/LaGuardiaCC/" target="_blank" rel="noopener noreferrer"><img src="assets/icons/instagram.svg" alt="" width="20" height="20">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li><a href="https://x.com/LaGuardiaCC" target="_blank" rel="noopener noreferrer"><img src="assets/icons/x.svg" alt="" width="20" height="20">X<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.youtube.com/user/LaGuardiaCCollege" target="_blank" rel="noopener noreferrer"><img src="assets/icons/youtube.svg" alt="" width="20" height="20">YouTube<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li><a href="https://www.facebook.com/LaGuardiaCC" target="_blank" rel="noopener noreferrer"><img src="assets/icons/facebook.svg" alt="" width="20" height="20">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-legal">
+        <p>&copy;2026 LaGuardia Community College, City University of New York. All rights reserved.</p>
+        <p><a href="privacy.html">Privacy</a> <a href="privacy.html">Policy</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/explore.js"></script>
+  <script src="js/footer.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>
