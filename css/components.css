@@ -1024,3 +1024,6 @@ button.pill--like[aria-pressed="true"]:hover { background: var(--color-brand-red
 .confirm-dialog p { margin: 0 0 var(--space-6); color: var(--color-text-muted); line-height: 1.5; }
 .confirm-dialog__actions { display: flex; justify-content: flex-end; gap: var(--space-3); }
 .confirm-dialog__danger { border: 0; background: var(--color-brand-red); color: #fff; }
+
+.comments-hidden { margin: 0 0 var(--space-4); padding: var(--space-3) var(--space-4); border-radius: var(--radius); background: var(--color-surface); color: var(--color-text-muted); font-size: var(--text-sm); }
+.comments-hidden[hidden] { display: none; }
