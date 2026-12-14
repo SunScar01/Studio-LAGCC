@@ -354,6 +354,13 @@ function isMe(name) {
   return Boolean(user && user.name && followKey(user.name) === followKey(name));
 }
 
+// Everyone who has an account, so students without a project can be found too
+let directoryPromise = null;
+function loadDirectory() {
+  if (!directoryPromise) directoryPromise = fsList("students", ["name", "major"]);
+  return directoryPromise;
+}
+
 async function loadProjects() {
   const response = await fetch("data/projects.json");
 

@@ -71,15 +71,20 @@ async function initProfile() {
     });
     const projects = owned.concat(joined);
 
+    let listed = null;                                    // a signed-up student with no project yet
     if (projects.length === 0) {
-      showProfileMessage("Student not found.", "We couldn't find a student with that name.", false);
-      return;
+      const directory = await loadDirectory();
+      listed = directory.find(function (entry) { return entry.name && entry.name.toLowerCase() === name.toLowerCase(); }) || null;
+      if (!listed) {
+        showProfileMessage("Student not found.", "We couldn't find a student with that name.", false);
+        return;
+      }
     }
 
     const isCreator = owned.length > 0;
-    const me = isCreator ? null : joined[0].team.find(function (member) { return member.name === name; });
-    const major = isCreator ? owned[0].major : (me && me.major) || "";
-    const email = isCreator ? owned[0].creatorEmail : me && me.email;
+    const me = isCreator || listed ? null : joined[0].team.find(function (member) { return member.name === name; });
+    const major = listed ? (listed.major || "Undeclared") : isCreator ? owned[0].major : (me && me.major) || "";
+    const email = listed ? "" : isCreator ? owned[0].creatorEmail : me && me.email;
 
     document.title = name + " | LAGCC STUDIO";
     document.getElementById("crumb-name").textContent = name;
@@ -103,7 +108,14 @@ async function initProfile() {
       showToast("Profile link copied");
     });
 
-    renderProjects(projects, document.getElementById("project-grid"));
+    if (projects.length) {
+      renderProjects(projects, document.getElementById("project-grid"));
+    } else {
+      const empty = document.createElement("p");
+      empty.className = "profile-empty";
+      empty.textContent = "No projects yet.";
+      document.getElementById("project-grid").appendChild(empty);
+    }
   } catch (error) {
     console.error(error);
     showProfileMessage("Something went wrong.", "We couldn't load this profile right now.", true);

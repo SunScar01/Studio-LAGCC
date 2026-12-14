@@ -170,8 +170,14 @@
   async function init() {
     $("students-message").hidden = true;
     try {
-      const projects = await loadProjects();
-      students = groupByStudent(projects);
+      const loaded = await Promise.all([loadProjects(), loadDirectory()]);
+      students = groupByStudent(loaded[0]);
+      const known = new Set(students.map(function (student) { return student.name.toLowerCase(); }));
+      loaded[1].forEach(function (entry) {                       // signed-up students with no project yet
+        if (!entry.name || known.has(entry.name.toLowerCase())) return;
+        known.add(entry.name.toLowerCase());
+        students.push({ name: entry.name, major: entry.major || "Undeclared", count: 0, likes: 0, views: 0, thumbnails: [] });
+      });
       if (students.length === 0) { showMessage("No students yet.", "Please check back soon.", false); return; }
       const majors = new Set(students.map(function (s) { return s.major; }));
       $("students-sub").textContent = "Meet the people behind the work. " + students.length + " students from " + majors.size + " majors at LaGuardia.";

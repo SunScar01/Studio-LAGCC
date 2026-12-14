@@ -240,6 +240,23 @@ function setupSignup(form) {
   });
 }
 
+// Puts the person in the shared student list (name and major), so others can find them even before their first project
+async function listStudent(user, uid) {
+  const name = (user.name || (user.email || "").split("@")[0] || "").trim();
+  if (!name) return;
+  const major = (user.major || "").trim();
+  const stamp = name + "|" + major;
+  if (user.listed === stamp) return;                    // already up to date
+  try {
+    const db = await loadDb();
+    if (!db) return;
+    await db.collection("students").doc(uid).set({ uid: uid, name: name, major: major, date: new Date().toISOString() });
+    updateUser({ listed: stamp });
+  } catch (error) {
+    console.error(error);                               // for example the Firestore rules are not set up yet
+  }
+}
+
 // A signed-in person whose cloud session has ended (for example, signed out in another tab) gets logged out here too
 function verifyCloudSession() {
   const user = getUser();
@@ -251,6 +268,7 @@ function verifyCloudSession() {
       stop();
       if (!current) { clearUser(); window.location.reload(); return; }
       if (user.uid !== current.uid) updateUser({ uid: current.uid });     // accounts that logged in before uids were saved
+      listStudent(getUser() || user, current.uid);
     });
   }, 1500);
 }
