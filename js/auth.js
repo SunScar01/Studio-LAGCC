@@ -240,17 +240,35 @@ function setupSignup(form) {
   });
 }
 
-// Puts the person in the shared student list (name and major), so others can find them even before their first project
+// A small round-ready copy of a picture (a data address), so the shared list stays light
+function shrinkPicture(source, size) {
+  return new Promise(function (resolve) {
+    const image = new Image();
+    image.onload = function () {
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = size;
+      const side = Math.min(image.width, image.height);
+      canvas.getContext("2d").drawImage(image, (image.width - side) / 2, (image.height - side) / 2, side, side, 0, 0, size, size);
+      resolve(canvas.toDataURL("image/jpeg", 0.8));
+    };
+    image.onerror = function () { resolve(""); };
+    image.src = source;
+  });
+}
+
+// Puts the person in the shared student list (name, major and profile picture), so others can find them even before their first project
 async function listStudent(user, uid) {
   const name = (user.name || (user.email || "").split("@")[0] || "").trim();
   if (!name) return;
   const major = (user.major || "").trim();
-  const stamp = name + "|" + major;
+  const picture = user.avatar || "";
+  const stamp = name + "|" + major + "|" + (picture ? picture.length + picture.slice(-16) : "");
   if (user.listed === stamp) return;                    // already up to date
   try {
     const db = await loadDb();
     if (!db) return;
-    await db.collection("students").doc(uid).set({ uid: uid, name: name, major: major, date: new Date().toISOString() });
+    const small = picture ? await shrinkPicture(picture, 96) : "";
+    await db.collection("students").doc(uid).set({ uid: uid, name: name, major: major, avatar: small, date: new Date().toISOString() });
     updateUser({ listed: stamp });
   } catch (error) {
     console.error(error);                               // for example the Firestore rules are not set up yet

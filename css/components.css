@@ -1033,3 +1033,13 @@ button.pill--like[aria-pressed="true"]:hover { background: var(--color-brand-red
 .avatar-dot, .student-card__avatar { overflow: hidden; }
 .avatar-dot, .profile-avatar { position: relative; }
 .avatar-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+/* Students who match a search, shown above the projects */
+.people-strip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-bottom: var(--space-6); }
+.people-strip[hidden] { display: none; }
+.people-strip__title { margin: 0; font-size: var(--text-sm); font-weight: 700; color: var(--color-text-muted); }
+.people-chip { display: inline-flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-5, 20px) var(--space-2) var(--space-2); border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-bg); color: var(--color-text); text-decoration: none; }
+.people-chip:hover { background: var(--color-surface); }
+.people-chip span:last-child { display: flex; flex-direction: column; line-height: 1.25; }
+.people-chip small { color: var(--color-text-muted); font-size: var(--text-sm); }
+.people-chip__avatar { position: relative; display: grid; place-items: center; width: 40px; height: 40px; flex: none; overflow: hidden; border-radius: 50%; background: var(--color-border); font-weight: 700; }

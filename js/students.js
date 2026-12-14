@@ -100,7 +100,7 @@
     }
     const avatar = node.querySelector(".student-card__avatar");
     avatar.textContent = initials(student.name);                // textContent keeps names safe
-    avatar.appendChild(avatarImage(student.name));
+    avatar.appendChild(avatarImage(student.name, student.photo));
     const name = node.querySelector(".js-name");
     name.textContent = student.name;
     name.href = url;
@@ -175,11 +175,14 @@
       const loaded = await Promise.all([loadProjects(), loadDirectory()]);
       students = groupByStudent(loaded[0]);
       const known = new Set(students.map(function (student) { return student.name.toLowerCase(); }));
+      const photos = new Map();
+      loaded[1].forEach(function (entry) { if (entry.name && entry.avatar) photos.set(entry.name.toLowerCase(), entry.avatar); });
       loaded[1].forEach(function (entry) {                       // signed-up students with no project yet
         if (!entry.name || known.has(entry.name.toLowerCase())) return;
         known.add(entry.name.toLowerCase());
         students.push({ name: entry.name, major: entry.major || "Undeclared", count: 0, likes: 0, views: 0, thumbnails: [] });
       });
+      students.forEach(function (student) { student.photo = photos.get(student.name.toLowerCase()) || ""; });
       if (students.length === 0) { showMessage("No students yet.", "Please check back soon.", false); return; }
       const majors = new Set(students.map(function (s) { return s.major; }));
       $("students-sub").textContent = "Meet the people behind the work. " + students.length + " students from " + majors.size + " majors at LaGuardia.";

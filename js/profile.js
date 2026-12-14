@@ -71,10 +71,11 @@ async function initProfile() {
     });
     const projects = owned.concat(joined);
 
+    const directory = await loadDirectory();
+    const account = directory.find(function (entry) { return entry.name && entry.name.toLowerCase() === name.toLowerCase(); }) || null;
     let listed = null;                                    // a signed-up student with no project yet
     if (projects.length === 0) {
-      const directory = await loadDirectory();
-      listed = directory.find(function (entry) { return entry.name && entry.name.toLowerCase() === name.toLowerCase(); }) || null;
+      listed = account;
       if (!listed) {
         showProfileMessage("Student not found.", "We couldn't find a student with that name.", false);
         return;
@@ -90,7 +91,7 @@ async function initProfile() {
     document.getElementById("crumb-name").textContent = name;
     const avatar = document.getElementById("profile-avatar");
     avatar.textContent = name.charAt(0).toUpperCase();
-    avatar.appendChild(avatarImage(name));
+    avatar.appendChild(avatarImage(name, account && account.avatar));
     document.getElementById("profile-name").textContent = name;
     document.getElementById("profile-major").textContent = major;
     document.getElementById("profile-count").textContent = projects.length;

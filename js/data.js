@@ -359,12 +359,16 @@ function isMe(name) {
 // A few demo students have a real animal photo (assets/avatars/<name>.jpg) instead of a drawing.
 const PHOTO_AVATARS = ["beth", "joy", "omar-k", "grace", "leo", "dev", "layla", "hassan", "priya", "tariq"];
 
-function avatarImage(name) {
+function avatarImage(name, photo) {
   const image = document.createElement("img");
   image.className = "avatar-photo";
   image.alt = "";
   image.loading = "lazy";
   image.onerror = function () { image.remove(); };
+  if (typeof photo === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(photo)) {   // a photo the student chose
+    image.src = photo;
+    return image;
+  }
   const key = followKey(name);
   image.src = "assets/avatars/" + key + (PHOTO_AVATARS.indexOf(key) >= 0 ? ".jpg" : ".svg");
   return image;
@@ -373,7 +377,7 @@ function avatarImage(name) {
 // Everyone who has an account, so students without a project can be found too
 let directoryPromise = null;
 function loadDirectory() {
-  if (!directoryPromise) directoryPromise = fsList("students", ["name", "major"]);
+  if (!directoryPromise) directoryPromise = fsList("students", ["name", "major", "avatar"]);
   return directoryPromise;
 }
 

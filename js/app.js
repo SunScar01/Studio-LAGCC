@@ -85,6 +85,51 @@ function updateFilterButton() {
   count.hidden = active === 0;
 }
 
+// Students who match the search (people with an account, even before their first project) show above the projects
+let peopleList = [];
+function showPeople() {
+  const grid = document.getElementById("project-grid");
+  let strip = document.getElementById("people-strip");
+  if (!strip) {
+    strip = document.createElement("div");
+    strip.id = "people-strip";
+    strip.className = "people-strip";
+    grid.parentNode.insertBefore(strip, grid);
+  }
+  const words = currentQuery.toLowerCase().split(/\s+/).filter(Boolean);
+  const found = words.length === 0 ? [] : peopleList.filter(function (entry) {
+    const text = ((entry.name || "") + " " + (entry.major || "")).toLowerCase();
+    return words.every(function (word) { return text.includes(word); });
+  }).slice(0, 6);
+  strip.textContent = "";
+  strip.hidden = found.length === 0;
+  if (!found.length) return 0;
+  const title = document.createElement("p");
+  title.className = "people-strip__title";
+  title.textContent = "Students";
+  strip.appendChild(title);
+  found.forEach(function (entry) {
+    const link = document.createElement("a");
+    link.className = "people-chip";
+    link.href = "profile.html?name=" + encodeURIComponent(entry.name);
+    const dot = document.createElement("span");
+    dot.className = "people-chip__avatar";
+    dot.textContent = entry.name.charAt(0).toUpperCase();
+    dot.appendChild(avatarImage(entry.name, entry.avatar));
+    const text = document.createElement("span");
+    const name = document.createElement("strong");
+    name.textContent = entry.name;
+    const major = document.createElement("small");
+    major.textContent = entry.major || "Student";
+    text.appendChild(name);
+    text.appendChild(major);
+    link.appendChild(dot);
+    link.appendChild(text);
+    strip.appendChild(link);
+  });
+  return found.length;
+}
+
 function updateGallery(append) {
   const grid = document.getElementById("project-grid");
   const results = sortProjects(filterProjects(allProjects, currentCategory, currentQuery, currentMajor, currentTool), currentSort);
@@ -106,6 +151,8 @@ function updateGallery(append) {
     document.getElementById("no-results-text").textContent = "No projects match " + what + ".";
   }
 
+  const people = showPeople();
+  if (results.length === 0 && people > 0) document.getElementById("no-results-text").textContent = "No projects match \u201c" + currentQuery + "\u201d, but the students above do.";
   updateFilterButton();
   const majorBox = document.getElementById("major-select");
   if (majorBox) majorBox.value = currentMajor;
@@ -255,6 +302,7 @@ async function init() {
     }
 
     allProjects = projects;
+    loadDirectory().then(function (list) { peopleList = list; updateGallery(); });     // accounts with no project yet
     fillFilterMenus(projects);
     updateGallery();
 
