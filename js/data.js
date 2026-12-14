@@ -308,6 +308,52 @@ async function setLike(project, on) {
   return setRemoteLike("likes", { projectId: project.id }, project.id, on);
 }
 
+// ---- Follow. Students are followed by name, because most students in the gallery do not have accounts.
+const FOLLOW_KEY = "lagccStudioFollowing";
+
+function followKey(name) {
+  return String(name || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+// Follower totals for everyone, and who you follow
+let followPromise = null;
+function loadFollows() {
+  if (!followPromise) {
+    followPromise = (async function () {
+      const follows = { counts: {}, mine: new Set() };
+      const uid = cloudUid();
+      const results = await Promise.all([
+        fsList("follows", ["key"]),
+        uid ? fsWhere("follows", "uid", uid, ["key"]) : Promise.resolve([])
+      ]);
+      results[0].forEach(function (doc) { follows.counts[doc.key] = (follows.counts[doc.key] || 0) + 1; });
+      results[1].forEach(function (doc) { follows.mine.add(doc.key); });
+      if (!uid) {                                  // follows made in this browser
+        readKeyList(FOLLOW_KEY).forEach(function (name) {
+          const key = followKey(name);
+          follows.mine.add(key);
+          follows.counts[key] = (follows.counts[key] || 0) + 1;
+        });
+      }
+      return follows;
+    })();
+  }
+  return followPromise;
+}
+
+// Follows or unfollows a student. Returns true if it was saved.
+async function setFollow(name, on) {
+  followPromise = null;
+  if (!cloudUid()) return setLocalFlag(FOLLOW_KEY, name, on);
+  return setRemoteLike("follows", { key: followKey(name), name: name }, followKey(name), on);
+}
+
+// True when this student is the signed-in person (you can't follow yourself)
+function isMe(name) {
+  const user = getUser();
+  return Boolean(user && user.name && followKey(user.name) === followKey(name));
+}
+
 async function loadProjects() {
   const response = await fetch("data/projects.json");
 

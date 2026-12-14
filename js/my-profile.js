@@ -167,6 +167,9 @@ function renderMyProjects(user) {
   document.getElementById("my-stat-projects").textContent = mine.length;
   document.getElementById("my-stat-views").textContent = formatCount(sum("views"));
   document.getElementById("my-stat-likes").textContent = formatCount(sum("likes"));
+  loadFollows().then(function (follows) {
+    document.getElementById("my-stat-followers").textContent = formatCount(follows.counts[followKey(user.name)] || 0);
+  });
 
   const tile = document.createElement("a");
   tile.className = "new-project-tile";

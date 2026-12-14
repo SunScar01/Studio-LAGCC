@@ -6,6 +6,7 @@
   let project = null;
   let allProjects = [];
   let comments = [];
+  let follows = { counts: {}, mine: new Set() };
   let commentLikes = { likeCounts: {}, mine: new Set() };
 
   function formatMonth(iso) {
@@ -27,22 +28,6 @@
     if (days < 60) return days + " days ago";
     if (days < 730) return Math.floor(days / 30) + " months ago";
     return Math.floor(days / 365) + " years ago";
-  }
-
-  const FOLLOW_KEY = "lagccStudioFollowing";
-  function getFollowing() {
-    try {
-      const list = JSON.parse(localStorage.getItem(FOLLOW_KEY) || "[]");
-      return Array.isArray(list) ? list : [];
-    } catch (error) {
-      return [];
-    }
-  }
-  function toggleFollow(name) {
-    const list = getFollowing();
-    const next = list.includes(name) ? list.filter(function (n) { return n !== name; }) : list.concat(name);
-    try { localStorage.setItem(FOLLOW_KEY, JSON.stringify(next)); } catch (error) { console.error(error); return list.includes(name); }
-    return next.includes(name);
   }
 
   function say(message) {
@@ -150,16 +135,25 @@
       follow.type = "button";
       follow.className = "button member-card__follow";
       function paintFollow() {
-        const on = getFollowing().includes(member.name);
+        const on = follows.mine.has(followKey(member.name));
         follow.setAttribute("aria-pressed", String(on));
         follow.textContent = on ? "Following" : "Follow";
       }
       paintFollow();
-      follow.addEventListener("click", function () {
+      follow.hidden = isMe(member.name);
+      follow.addEventListener("click", async function () {
         if (!requireLogin("follow students")) return;
-        toggleFollow(member.name);
-        paintFollow();
-        say(getFollowing().includes(member.name) ? "Following " + member.name : "Unfollowed " + member.name);
+        const key = followKey(member.name);
+        const on = !follows.mine.has(key);
+        if (on) follows.mine.add(key); else follows.mine.delete(key);
+        paintFollow();                                 // show it right away, undo it if saving fails
+        if (await setFollow(member.name, on)) {
+          say(on ? "Following " + member.name : "Unfollowed " + member.name);
+        } else {
+          if (on) follows.mine.delete(key); else follows.mine.add(key);
+          paintFollow();
+          say("Couldn't save that. Try again.");
+        }
       });
       const view = document.createElement("a");
       view.className = "member-card__profile";
@@ -396,6 +390,7 @@
       $("project-missing").hidden = false;
       return;
     }
+    follows = await loadFollows();
     const shared = await loadSharedComments(project.id);
     commentLikes = shared;
     comments = shared.comments.concat(getSavedComments(project.id).slice().reverse(), project.comments || []);   // newest first

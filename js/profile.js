@@ -23,6 +23,36 @@ function fillStats(prefix, projects) {
   document.getElementById(prefix + "-stat-likes").textContent = formatCount(sum("likes"));
 }
 
+// Follow button and the followers count
+async function setupFollow(name) {
+  const follows = await loadFollows();
+  const key = followKey(name);
+  const button = document.getElementById("profile-follow");
+  const total = document.getElementById("profile-stat-followers");
+  function paint() {
+    const on = follows.mine.has(key);
+    button.setAttribute("aria-pressed", String(on));
+    button.textContent = on ? "Following" : "Follow";
+    total.textContent = formatCount(follows.counts[key] || 0);
+  }
+  paint();
+  button.hidden = isMe(name);
+  button.addEventListener("click", async function () {
+    if (!requireLogin("follow students")) return;
+    const on = !follows.mine.has(key);
+    function change(state) {
+      if (state) { follows.mine.add(key); follows.counts[key] = (follows.counts[key] || 0) + 1; }
+      else { follows.mine.delete(key); follows.counts[key] = Math.max(0, (follows.counts[key] || 0) - 1); }
+      paint();
+    }
+    change(on);                                    // show it right away, undo it if saving fails
+    if (!(await setFollow(name, on))) {
+      change(!on);
+      showToast("Couldn't save that. Try again.");
+    }
+  });
+}
+
 async function initProfile() {
   hideProfileMessage();
 
@@ -67,6 +97,7 @@ async function initProfile() {
 
     applyMajorColor(document.querySelector(".profile-card"), major);
     fillStats("profile", projects);
+    setupFollow(name);
     document.getElementById("profile-share").addEventListener("click", function () {
       copyText(window.location.href);
       showToast("Profile link copied");
