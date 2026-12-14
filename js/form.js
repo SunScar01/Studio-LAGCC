@@ -1,6 +1,6 @@
 // Saves the submitted project in this browser (localStorage) only. Needs auth.js, data.js, bookmarks.js and cards.js.
 // Demo only: nothing is uploaded, saved or sent. Needs auth.js, bookmarks.js and cards.js.
-(function () {
+(async function () {
   const $ = function (id) { return document.getElementById(id); };
   const form = $("submit-form");
   const MAX_IMAGE = 5 * 1024 * 1024;
@@ -19,7 +19,10 @@
 
   // submit.html?edit=ID opens one of your own projects for editing
   const editId = new URLSearchParams(window.location.search).get("edit");
-  const existing = editId ? getSubmissions().find(function (item) { return item.id === editId; }) : null;
+  let existing = null;
+  if (editId) {
+    try { existing = (await loadProjects()).find(function (item) { return item.id === editId; }) || null; } catch (error) { console.error(error); }
+  }
   if (editId && !isOwnProject(existing, user)) {
     $("submit-flow").hidden = true;
     $("edit-missing").hidden = false;
@@ -110,13 +113,13 @@
       const url = URL.createObjectURL(file);
       const img = new Image();
       img.onload = function () {
-        const scale = Math.min(1, 800 / img.width);
+        const scale = Math.min(1, 640 / img.width);
         const canvas = document.createElement("canvas");
         canvas.width = Math.round(img.width * scale);
         canvas.height = Math.round(img.height * scale);
         canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
         URL.revokeObjectURL(url);
-        resolve(canvas.toDataURL("image/jpeg", 0.8));
+        resolve(canvas.toDataURL("image/jpeg", 0.72));
       };
       img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("Could not read the image")); };
       img.src = url;
@@ -134,7 +137,7 @@
       const name = $("f-name").value.trim();
       if (editing) {
         const team = (existing.team || []).map(function (member, index) { return index === 0 ? Object.assign({}, member, { name: name }) : member; });
-        const saved = updateSubmission(existing.id, {
+        const saved = await updateSubmission(existing.id, {
           title: $("f-title").value.trim(),
           creator: name,
           major: $("f-major").value.trim(),
@@ -146,11 +149,12 @@
         });
         if (!saved) throw new Error("storage full");
         $("done-view").href = "project.html?id=" + encodeURIComponent(existing.id);
+        showWhere(existing.ownerUid ? "remote" : "local");
         show(4);
         return;
       }
       const project = {
-        id: "local-" + Date.now(),
+        id: "p-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
         title: $("f-title").value.trim(),
         creator: name,
         creatorEmail: user.email,
@@ -169,7 +173,9 @@
         team: [{ name: name, role: "" }],
         submitted: true
       };
-      if (!addSubmission(project)) throw new Error("storage full");
+      const where = await addSubmission(project);
+      if (!where) throw new Error("storage full");
+      showWhere(where);
       $("done-view").href = "project.html?id=" + encodeURIComponent(project.id);
       show(4);
     } catch (problem) {
@@ -180,6 +186,13 @@
     } finally {
       button.disabled = false;
     }
+  }
+
+  // Tells the person whether everyone can see the project or only this browser
+  function showWhere(where) {
+    $("done-note").textContent = where === "remote"
+      ? "Your project is live on STUDIO. Everyone can find it in the gallery."
+      : "Saved in this browser only, so other people can\u2019t see it yet. Log in with a cloud account to publish projects for everyone.";
   }
 
   function show(n) {

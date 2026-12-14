@@ -125,6 +125,25 @@ function loadFirebase() {
   return firebasePromise;
 }
 
+// Firestore (the shared database). Only downloaded when someone saves, edits or deletes a project.
+let dbPromise = null;
+function loadDb() {
+  if (!dbPromise) {
+    dbPromise = (async function () {
+      const auth = await loadFirebase();
+      if (!auth) return null;
+      try {
+        await loadScript("https://www.gstatic.com/firebasejs/" + FIREBASE_VERSION + "/firebase-firestore-compat.js");
+        return firebase.firestore();
+      } catch (error) {
+        console.error(error);
+        return null;
+      }
+    })();
+  }
+  return dbPromise;
+}
+
 // Turns a Firebase error into a message for the person
 function authMessage(error) {
   switch (error && error.code) {
@@ -145,7 +164,7 @@ function authMessage(error) {
 function cacheCloudUser(cloudUser, remember, fullName) {
   const old = getUser();
   saveUser(cloudUser.email, remember, fullName || cloudUser.displayName || undefined);
-  const keep = { cloud: true };
+  const keep = { cloud: true, uid: cloudUser.uid };
   if (old && old.email === cloudUser.email && old.avatar) keep.avatar = old.avatar;   // keep a profile photo chosen here
   updateUser(keep);
 }
@@ -230,7 +249,8 @@ function verifyCloudSession() {
     if (!auth) return;
     const stop = auth.onAuthStateChanged(function (current) {
       stop();
-      if (!current) { clearUser(); window.location.reload(); }
+      if (!current) { clearUser(); window.location.reload(); return; }
+      if (user.uid !== current.uid) updateUser({ uid: current.uid });     // accounts that logged in before uids were saved
     });
   }, 1500);
 }

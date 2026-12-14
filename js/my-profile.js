@@ -145,7 +145,7 @@ function addOwnerControls(projects, grid, user) {
     remove.addEventListener("click", async function () {
       const sure = await confirmDialog("Delete this project?", "\u201c" + project.title + "\u201d will be removed from STUDIO. This can't be undone.", "Delete project");
       if (!sure) return;
-      if (!removeSubmission(project.id)) { showProfileError("Couldn't delete the project. Reload the page and try again."); return; }
+      if (!(await removeSubmission(project.id))) { showProfileError("Couldn't delete the project. Reload the page and try again."); return; }
       await loadAll();
       renderMyProjects(user);
     });

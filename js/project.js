@@ -335,7 +335,7 @@
     $("delete-project").addEventListener("click", async function () {
       const sure = await confirmDialog("Delete this project?", "\u201c" + project.title + "\u201d will be removed from STUDIO. This can't be undone.", "Delete project");
       if (!sure) return;
-      if (removeSubmission(project.id)) window.location.href = "my-profile.html";
+      if (await removeSubmission(project.id)) window.location.href = "my-profile.html";
       else say("Couldn't delete the project. Reload the page and try again.");
     });
   }
