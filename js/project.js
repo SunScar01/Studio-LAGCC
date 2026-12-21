@@ -51,6 +51,7 @@
     $("project-major").textContent = project.major;
     $("project-title").textContent = project.title;
     $("views-count").textContent = (project.views || 0).toLocaleString("en-US");
+    $("project-meta").textContent = formatMonth(project.date) + " \u00b7 " + (project.views || 0).toLocaleString("en-US") + " views";
     $("like-count").textContent = project.likes;
     const likeButton = $("like-pill");
     likeButton.setAttribute("aria-pressed", String(Boolean(project.liked)));

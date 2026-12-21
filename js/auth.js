@@ -477,3 +477,15 @@ if (signupForm) setupSignup(signupForm);
 if (loginForm || signupForm) loadFirebase();      // start downloading Firebase while the person types
 verifyCloudSession();
 keepNext();
+
+// Phone login/sign-up screens have a back arrow instead of the header: go back if there is somewhere to go back to
+document.addEventListener("DOMContentLoaded", function () {
+  const back = document.querySelector(".auth-back");
+  if (!back) return;
+  back.addEventListener("click", function (event) {
+    if (document.referrer && new URL(document.referrer).origin === window.location.origin && window.history.length > 1) {
+      event.preventDefault();
+      window.history.back();
+    }
+  });
+});

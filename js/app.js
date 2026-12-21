@@ -208,6 +208,15 @@ function setupFilters() {
     updateGallery();
     if (currentQuery && stickyHeader()) scrollToResults();      // phones: wait for Enter, or the page jumps back to the box
   });
+  // phones: the header search is in the menu, so the Featured section has its own search box that drives the same one
+  const phoneSearch = document.getElementById("featured-search");
+  if (phoneSearch) {
+    phoneSearch.addEventListener("input", function () {
+      search.value = phoneSearch.value;
+      search.dispatchEvent(new Event("input"));
+    });
+    search.addEventListener("input", function () { if (phoneSearch.value !== search.value) phoneSearch.value = search.value; });
+  }
   search.addEventListener("keydown", function (event) {
     if (event.key !== "Enter" || !currentQuery) return;
     scrollToResults();
@@ -269,6 +278,7 @@ function setupFilters() {
 
   document.getElementById("clear-filters").addEventListener("click", function () {
     search.value = "";
+    if (document.getElementById("featured-search")) document.getElementById("featured-search").value = "";
     currentQuery = "";
     currentMajor = "";
     currentTool = "";
@@ -288,6 +298,8 @@ function setupFilters() {
   currentMajor = (params.get("major") || "").trim();
   currentTool = (params.get("tool") || "").trim();
   search.value = currentQuery;
+  const phoneBox = document.getElementById("featured-search");
+  if (phoneBox) phoneBox.value = currentQuery;
 }
 
 async function init() {

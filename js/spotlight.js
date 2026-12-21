@@ -42,6 +42,8 @@
   let resumeAt = 0;
   let lastTime = 0;
   let suppressClick = false;
+  let flat = false;            // phones: a plain row you swipe sideways, no curved wall
+  const phone = window.matchMedia("(max-width: 700px)");
 
   document.getElementById("spotlight-title").textContent = new Date().toLocaleString("en-US", { month: "long" });
 
@@ -105,7 +107,39 @@
     return item;
   }
 
+  function buildFlat() {
+    flat = true;
+    stage.classList.add("is-flat");
+    stage.style.height = "";
+    stage.style.perspective = "";
+    track.removeAttribute("style");
+    track.textContent = "";
+    nodes = [];
+    pool.forEach(function (project) {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.className = "spotlight__flat";
+      link.href = "project.html?id=" + encodeURIComponent(project.id);
+      const image = document.createElement("img");
+      image.src = project.thumbnail;
+      image.alt = "";
+      image.loading = "lazy";
+      image.onerror = function () { image.onerror = null; image.src = "assets/images/no-image.svg"; };
+      const title = document.createElement("strong");
+      title.textContent = project.title;
+      const meta = document.createElement("span");
+      meta.textContent = project.creator + ", " + project.major;
+      link.append(image, title, meta);
+      item.appendChild(link);
+      track.appendChild(item);
+    });
+    lastWidth = stage.clientWidth;
+  }
+
   function build() {
+    if (phone.matches) { buildFlat(); return; }
+    flat = false;
+    stage.classList.remove("is-flat");
     layout();
     list = pool.slice();
     while (list.length * step < 300) list = list.concat(pool);       // very few projects: repeat them to fill the wall
@@ -125,6 +159,7 @@
 
   // places the wall at the current angle, hides the cards that are too far round, and picks the middle card
   function apply() {
+    if (flat) return;
     track.style.transform = "translateZ(" + radius + "px) rotateY(" + angle.toFixed(3) + "deg)";
     let best = 0;
     let bestDistance = Infinity;
@@ -181,6 +216,7 @@
   let captured = false;
 
   stage.addEventListener("pointerdown", function (event) {
+    if (flat) return;
     if (event.pointerType === "mouse" && event.button !== 0) return;
     dragging = true;
     captured = false;
@@ -219,7 +255,7 @@
 
   // sideways trackpad swipes
   stage.addEventListener("wheel", function (event) {
-    if (Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;           // up and down still scrolls the page
+    if (flat || Math.abs(event.deltaX) <= Math.abs(event.deltaY)) return;           // up and down still scrolls the page
     event.preventDefault();
     angle += event.deltaX * DEGREES_PER_PIXEL();
     target = null;
@@ -228,7 +264,7 @@
   }, { passive: false });
 
   stage.addEventListener("keydown", function (event) {
-    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    if (flat || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
     event.preventDefault();
     const direction = event.key === "ArrowRight" ? 1 : -1;
     const base = target !== null ? target : Math.round(angle / step) * step;
@@ -258,7 +294,8 @@
   window.addEventListener("resize", function () {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () {
-      if (pool.length && Math.abs(stage.clientWidth - lastWidth) > 1) { const keep = angle; build(); angle = keep % period; apply(); }
+      if (!pool.length) return;
+      if (phone.matches !== flat || Math.abs(stage.clientWidth - lastWidth) > 1) { const keep = angle; build(); if (!flat) { angle = keep % period; apply(); } }
     }, 150);
   });
 
