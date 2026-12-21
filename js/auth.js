@@ -316,6 +316,77 @@ function renderHeaderProfile(user) {
   if (user.avatar) image.src = user.avatar;
   profileLink.querySelector(".avatar-icon").hidden = Boolean(user.avatar);
   renderProfileMenu(profileLink, user);
+  renderPhoneProfile(user);
+}
+
+// Phones: a profile button next to the menu button opens a full-screen profile panel
+function renderPhoneProfile(user) {
+  const header = document.querySelector(".site-header .site-header__inner");
+  const logo = header && header.querySelector(".site-logo");
+  if (!logo) return;
+  const initials = (user.name || user.email || "?").trim().split(/\s+/).map(function (part) { return part.charAt(0); }).join("").slice(0, 2).toUpperCase();
+  const face = function (cls) {
+    return user.avatar ? '<span class="' + cls + '"><img src="' + user.avatar.replace(/"/g, "&quot;") + '" alt=""></span>' : '<span class="' + cls + '">' + initials.replace(/[<>&]/g, "") + "</span>";
+  };
+  let button = document.getElementById("phone-profile-button");
+  if (!button) {
+    button = document.createElement("button");
+    button.type = "button";
+    button.id = "phone-profile-button";
+    button.className = "phone-profile";
+    button.setAttribute("aria-label", "Open profile");
+    button.setAttribute("aria-controls", "phone-profile-panel");
+    logo.after(button);
+  }
+  button.innerHTML = face("phone-profile__face");
+  let panel = document.getElementById("phone-profile-panel");
+  if (panel) panel.remove();
+  panel = document.createElement("div");
+  panel.className = "phone-profile-panel";
+  panel.id = "phone-profile-panel";
+  panel.hidden = true;
+  panel.setAttribute("role", "dialog");
+  panel.setAttribute("aria-label", "Your profile");
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "phone-profile-panel__close";
+  close.setAttribute("aria-label", "Close profile");
+  close.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  const big = document.createElement("div");
+  big.className = "phone-profile-panel__photo";
+  big.innerHTML = face("phone-profile-panel__face");
+  const name = document.createElement("p");
+  name.className = "phone-profile-panel__name";
+  name.textContent = user.name || "";
+  const email = document.createElement("p");
+  email.className = "phone-profile-panel__email";
+  email.textContent = user.email || "";
+  const list = document.createElement("ul");
+  list.className = "phone-profile-panel__list";
+  [["Projects", "my-profile.html"], ["Help", "privacy.html#contact"], ["Policy", "privacy.html"], ["Settings", "settings.html"]].forEach(function (item) {
+    const row = document.createElement("li");
+    const anchor = document.createElement("a");
+    anchor.href = item[1];
+    anchor.textContent = item[0];
+    row.appendChild(anchor);
+    list.appendChild(row);
+  });
+  const out = document.createElement("button");
+  out.type = "button";
+  out.className = "phone-profile-panel__signout";
+  out.textContent = "Sign out";
+  out.addEventListener("click", function () { signOutUser(getUser()); });
+  panel.append(close, big, name, email, list, out);
+  document.body.appendChild(panel);
+  const setOpen = function (open) {
+    panel.hidden = !open;
+    document.body.classList.toggle("has-profile-panel", open);
+    button.setAttribute("aria-expanded", String(open));
+    if (open) close.focus(); else button.focus();
+  };
+  button.onclick = function () { setOpen(true); };
+  close.addEventListener("click", function () { setOpen(false); });
+  document.addEventListener("keydown", function (event) { if (event.key === "Escape" && !panel.hidden) setOpen(false); });
 }
 
 function renderProfileMenu(profileLink, user) {
