@@ -1099,3 +1099,14 @@ button.pill--like[aria-pressed="true"]:hover { background: var(--color-brand-red
 .profile-menu__list a, .profile-menu__signout { display: block; width: 100%; padding: 10px 12px; border: 0; border-radius: 8px; background: none; color: var(--color-text); font: inherit; font-size: 1.0625rem; text-align: left; text-decoration: none; cursor: pointer; }
 .profile-menu__list a:hover, .profile-menu__list a:focus-visible, .profile-menu__signout:hover, .profile-menu__signout:focus-visible { background: var(--color-surface); color: var(--color-link-hover); }
 .profile-menu__signout { width: calc(100% - 2 * var(--space-4)); margin: var(--space-3) var(--space-4) 0; padding-top: 12px; border-top: 1px solid var(--color-border); border-radius: 0 0 8px 8px; }
+/* About page: Projects by field donut */
+.about-intro__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: var(--space-12); align-items: center; }
+.field-chart { margin: 0; }
+.field-chart__ring { position: relative; width: 220px; margin: 0 auto var(--space-6); }
+.field-chart__ring svg { display: block; width: 100%; height: auto; }
+.field-chart__ring figcaption { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 56px; font-size: 0.9375rem; font-weight: 600; line-height: 1.2; text-align: center; }
+.field-chart__legend { margin: 0; padding: 0; list-style: none; }
+.field-chart__legend li { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding-block: 7px; font-size: 1rem; }
+.field-chart__legend strong { font-weight: 800; }
+.field-dot { width: 16px; height: 16px; border-radius: 50%; }
+@media (max-width: 900px) { .about-intro__grid { grid-template-columns: 1fr; gap: var(--space-8); } }
