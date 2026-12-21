@@ -1248,8 +1248,9 @@ button.pill--like[aria-pressed="true"]:hover { background: var(--color-brand-red
 /* ---------- Phone profile button + full-screen profile panel ---------- */
 .phone-profile, .phone-profile-panel { display: none; }
 @media (max-width: 700px) {
-  .phone-profile { order: 2; display: grid; place-items: center; width: 44px; height: 44px; margin-left: 0; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
-  .site-header__inner .nav-toggle { order: 1; margin-left: auto; }
+  .phone-profile { order: 1; display: grid; place-items: center; width: 44px; height: 44px; margin-left: auto; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+  .site-header__inner .nav-toggle { order: 2; margin-left: 0; }
+  .site-header__inner .phone-profile + .nav-toggle, .site-header__inner .nav-toggle { margin-left: 0; }
   .phone-profile:focus-visible { outline: 2px solid var(--color-brand-red); outline-offset: 2px; }
   .phone-profile__face, .phone-profile-panel__face { display: grid; place-items: center; overflow: hidden; border-radius: 50%; background: color-mix(in srgb, var(--color-brand-red) 14%, var(--color-bg)); color: var(--color-brand-red); font-weight: 800; }
   .phone-profile__face { width: 36px; height: 36px; font-size: 0.9375rem; }
