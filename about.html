@@ -40,10 +40,26 @@
 
   <main>
     <section class="about-intro">
-      <div class="container">
-        <p class="about-pill">About LAGCC STUDIO</p>
-        <h1>Where student<br>work gets seen.</h1>
-        <p class="about-intro__text">STUDIO is a gallery of real projects from LaGuardia students. Nursing posters, film shorts, apps, bridges, zines. If you made it in class, it can live here.</p>
+      <div class="container about-intro__grid">
+        <div>
+          <p class="about-pill">About LAGCC STUDIO</p>
+          <h1>Where student<br>work gets seen.</h1>
+          <p class="about-intro__text">STUDIO is a gallery of real projects from LaGuardia students. Nursing posters, film shorts, apps, bridges, zines. If you made it in class, it can live here.</p>
+        </div>
+        <figure class="field-chart" aria-labelledby="field-chart-title">
+          <div class="field-chart__ring">
+            <svg viewBox="0 0 140 140" role="img" aria-label="Donut chart of projects by field"><g id="field-ring" transform="rotate(-90 70 70)"></g></svg>
+            <figcaption id="field-chart-title">Projects by field</figcaption>
+          </div>
+          <ul class="field-chart__legend" id="field-legend">
+            <li><span class="field-dot" style="background:#D1488B"></span><span>Arts, Design &amp; Media</span><strong>25%</strong></li>
+            <li><span class="field-dot" style="background:#4A83D4"></span><span>Technology</span><strong>25%</strong></li>
+            <li><span class="field-dot" style="background:#4AD38D"></span><span>Health &amp; Science</span><strong>24%</strong></li>
+            <li><span class="field-dot" style="background:#D39A4A"></span><span>Business &amp; Law</span><strong>18%</strong></li>
+            <li><span class="field-dot" style="background:#49C6D4"></span><span>Engineering</span><strong>5%</strong></li>
+            <li><span class="field-dot" style="background:#D06C4A"></span><span>Education</span><strong>3%</strong></li>
+          </ul>
+        </figure>
       </div>
     </section>
 
@@ -204,5 +220,6 @@
   <script src="js/explore.js"></script>
   <script src="js/footer.js"></script>
   <script src="js/search.js"></script>
+  <script src="js/about.js"></script>
 </body>
 </html>
