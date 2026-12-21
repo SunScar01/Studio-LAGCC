@@ -1086,3 +1086,16 @@ button.pill--like[aria-pressed="true"]:hover { background: var(--color-brand-red
 [data-theme="dark"] .page-home .section--featured { background: var(--color-bg); }
 [data-theme="dark"] .page-home .journey-card { background: transparent; border: 1px solid var(--color-border); box-shadow: none; }
 [data-theme="dark"] .page-home .project-card { background: #111; border-color: var(--color-border); }
+/* profile menu: opens when you hover (or tap, on touch screens) the profile picture in the header */
+.profile-menu { position: relative; display: flex; align-items: center; }
+.profile-menu__panel { position: absolute; top: 100%; right: 0; z-index: 50; display: none; width: 280px; margin-top: 10px; padding: var(--space-6) 0 var(--space-4); border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-bg); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18); text-align: center; }
+.profile-menu__panel::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }   /* keeps the menu open while the mouse crosses the gap */
+.profile-menu:hover .profile-menu__panel, .profile-menu:focus-within .profile-menu__panel, .profile-menu.is-open .profile-menu__panel { display: block; }
+.profile-menu__avatar { display: grid; place-items: center; width: 80px; height: 80px; margin: 0 auto var(--space-4); overflow: hidden; border-radius: 50%; background: color-mix(in srgb, var(--color-brand-red) 14%, var(--color-bg)); color: var(--color-brand-red); font-size: 1.75rem; font-weight: 800; }
+.profile-menu__avatar img { width: 100%; height: 100%; object-fit: cover; }
+.profile-menu__name { margin: 0; font-size: 1.25rem; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+.profile-menu__email { margin: var(--space-1) var(--space-4) var(--space-6); font-size: 0.9375rem; color: var(--color-text-muted); overflow-wrap: anywhere; }
+.profile-menu__list { margin: 0; padding: 0 var(--space-4); list-style: none; text-align: left; }
+.profile-menu__list a, .profile-menu__signout { display: block; width: 100%; padding: 10px 12px; border: 0; border-radius: 8px; background: none; color: var(--color-text); font: inherit; font-size: 1.0625rem; text-align: left; text-decoration: none; cursor: pointer; }
+.profile-menu__list a:hover, .profile-menu__list a:focus-visible, .profile-menu__signout:hover, .profile-menu__signout:focus-visible { background: var(--color-surface); color: var(--color-link-hover); }
+.profile-menu__signout { width: calc(100% - 2 * var(--space-4)); margin: var(--space-3) var(--space-4) 0; padding-top: 12px; border-top: 1px solid var(--color-border); border-radius: 0 0 8px 8px; }
