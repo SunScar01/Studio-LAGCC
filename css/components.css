@@ -1081,3 +1081,8 @@ button.pill--like[aria-pressed="true"]:hover { background: var(--color-brand-red
   .about-stats__grid li:nth-child(odd) { padding-left: 0; border-left: 0; }
   .about-trust__cards { grid-template-columns: 1fr; }
 }
+/* Home page, dark theme: near-black finish below the hero (hero keeps its own colors) */
+[data-theme="dark"] .page-home { --color-bg: #0B0B0B; --color-surface: #161616; --color-border: #2A2A2A; background: var(--color-bg); }
+[data-theme="dark"] .page-home .section--featured { background: var(--color-bg); }
+[data-theme="dark"] .page-home .journey-card { background: transparent; border: 1px solid var(--color-border); box-shadow: none; }
+[data-theme="dark"] .page-home .project-card { background: #111; border-color: var(--color-border); }
