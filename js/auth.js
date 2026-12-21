@@ -384,9 +384,18 @@ function renderPhoneProfile(user) {
     button.setAttribute("aria-expanded", String(open));
     if (open) close.focus(); else button.focus();
   };
-  button.onclick = function () { setOpen(true); };
-  close.addEventListener("click", function () { setOpen(false); });
-  document.addEventListener("keydown", function (event) { if (event.key === "Escape" && !panel.hidden) setOpen(false); });
+  window.__setPhoneProfile = setOpen;     // always points at the newest panel, even after the header is redrawn
+  if (!window.__phoneProfileWired) {
+    window.__phoneProfileWired = true;
+    document.addEventListener("click", function (event) {
+      const target = event.target.closest ? event.target.closest("#phone-profile-button, .phone-profile-panel__close") : null;
+      if (target) window.__setPhoneProfile(target.id === "phone-profile-button");
+    });
+    document.addEventListener("keydown", function (event) {
+      const open = document.getElementById("phone-profile-panel");
+      if (event.key === "Escape" && open && !open.hidden) window.__setPhoneProfile(false);
+    });
+  }
 }
 
 function renderProfileMenu(profileLink, user) {
