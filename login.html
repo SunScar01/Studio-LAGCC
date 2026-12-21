@@ -45,13 +45,14 @@
     </aside>
     <section class="auth-panel" aria-labelledby="auth-title">
       <div class="auth-panel__inner">
-        <h1 class="auth-title" id="auth-title">Welcome Back</h1>
+        <a class="auth-back" href="index.html" aria-label="Go back"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" aria-hidden="true"><path d="M20 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <h1 class="auth-title" id="auth-title">Welcome Back!</h1>
         <p class="auth-lead">Sign in with your email</p>
         <form class="auth-form" id="login-form" novalidate>
           <div class="auth-field">
             <label class="auth-label" for="email">Email</label>
             <div class="auth-input-wrap">
-              <input class="auth-input" id="email" name="email" type="email" placeholder="name@gmail.com" autocomplete="email" aria-describedby="email-error" required>
+              <input class="auth-input" id="email" name="email" type="email" placeholder="johndoe@gmail.com" autocomplete="email" aria-describedby="email-error" required>
             </div>
             <p class="auth-error" id="email-error" role="alert" hidden></p>
           </div>
