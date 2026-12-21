@@ -1244,3 +1244,24 @@ button.pill--like[aria-pressed="true"]:hover { background: var(--color-brand-red
   .legal__help p, .legal__help .legal__help-title, .legal__help a { color: #fff; }
   .legal__help a { font-weight: 800; }
 }
+
+/* ---------- Phone profile button + full-screen profile panel ---------- */
+.phone-profile, .phone-profile-panel { display: none; }
+@media (max-width: 700px) {
+  .phone-profile { order: 2; display: grid; place-items: center; width: 44px; height: 44px; margin-left: 0; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+  .site-header__inner .nav-toggle { order: 1; margin-left: auto; }
+  .phone-profile:focus-visible { outline: 2px solid var(--color-brand-red); outline-offset: 2px; }
+  .phone-profile__face, .phone-profile-panel__face { display: grid; place-items: center; overflow: hidden; border-radius: 50%; background: color-mix(in srgb, var(--color-brand-red) 14%, var(--color-bg)); color: var(--color-brand-red); font-weight: 800; }
+  .phone-profile__face { width: 36px; height: 36px; font-size: 0.9375rem; }
+  .phone-profile__face img, .phone-profile-panel__face img { width: 100%; height: 100%; object-fit: cover; }
+  .phone-profile-panel:not([hidden]) { position: fixed; inset: 0; z-index: 200; display: block; overflow-y: auto; padding: var(--space-4) var(--gutter, 16px) var(--space-8); background: var(--color-bg); color: var(--color-text); text-align: center; }
+  .phone-profile-panel__close { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 0 0 auto; border: 0; border-radius: 50%; background: none; color: var(--color-text); cursor: pointer; }
+  .phone-profile-panel__photo { display: grid; place-items: center; margin: var(--space-2) 0 var(--space-6); }
+  .phone-profile-panel__face { width: 160px; height: 160px; font-size: 3.5rem; }
+  .phone-profile-panel__name { margin: 0; font-size: 1.5rem; font-weight: 800; overflow-wrap: anywhere; }
+  .phone-profile-panel__email { margin: var(--space-1) 0 var(--space-8); font-size: 1.125rem; color: var(--color-text-muted); overflow-wrap: anywhere; }
+  .phone-profile-panel__list { margin: 0; padding: 0; list-style: none; text-align: left; }
+  .phone-profile-panel__list a, .phone-profile-panel__signout { display: block; width: 100%; padding: 14px 8px; border: 0; background: none; color: var(--color-text); font: inherit; font-size: 1.25rem; text-align: left; text-decoration: none; cursor: pointer; }
+  .phone-profile-panel__signout { margin-top: var(--space-4); padding-top: 18px; border-top: 1px solid var(--color-border); }
+  body.has-profile-panel { overflow: hidden; }
+}
