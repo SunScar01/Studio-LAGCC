@@ -291,7 +291,21 @@ function verifyCloudSession() {
   }, 1500);
 }
 
-// Header: signed-in people get a profile icon (their photo if they set one)
+// Ends the session (and the cloud session too, without ever getting stuck waiting), then reloads the page
+async function signOutUser(user) {
+  clearUser();
+  if (user && user.cloud) {
+    try {
+      const auth = await Promise.race([loadFirebase(), new Promise(function (resolve) { setTimeout(resolve, 3000); })]);
+      if (auth) await auth.signOut();
+    } catch (error) {
+      console.error(error);
+    }
+  }
+  window.location.reload();
+}
+
+// Header: signed-in people get a profile icon (their photo if they set one) with a small menu on hover
 function renderHeaderProfile(user) {
   const profileLink = document.getElementById("profile-link");
   if (!profileLink) return;
@@ -301,9 +315,68 @@ function renderHeaderProfile(user) {
   image.hidden = !user.avatar;
   if (user.avatar) image.src = user.avatar;
   profileLink.querySelector(".avatar-icon").hidden = Boolean(user.avatar);
+  renderProfileMenu(profileLink, user);
 }
 
-// On every page: the header link says Log In, or Log Out when someone is signed in
+function renderProfileMenu(profileLink, user) {
+  let wrap = profileLink.closest(".profile-menu");
+  if (!wrap) {
+    wrap = document.createElement("div");
+    wrap.className = "profile-menu";
+    profileLink.parentNode.insertBefore(wrap, profileLink);
+    wrap.appendChild(profileLink);
+    const panel = document.createElement("div");
+    panel.className = "profile-menu__panel";
+    panel.id = "profile-menu-panel";
+    wrap.appendChild(panel);
+    profileLink.setAttribute("aria-haspopup", "true");
+    profileLink.setAttribute("aria-controls", "profile-menu-panel");
+    profileLink.addEventListener("click", function (event) {
+      if (window.matchMedia("(hover: none)").matches) {        // touch screens have no hover, so a tap opens the menu
+        event.preventDefault();
+        wrap.classList.toggle("is-open");
+      }
+    });
+    document.addEventListener("click", function (event) { if (!wrap.contains(event.target)) wrap.classList.remove("is-open"); });
+    document.addEventListener("keydown", function (event) { if (event.key === "Escape") wrap.classList.remove("is-open"); });
+  }
+  const panel = wrap.querySelector(".profile-menu__panel");
+  panel.textContent = "";
+  const picture = document.createElement("div");
+  picture.className = "profile-menu__avatar";
+  if (user.avatar) {
+    const photo = document.createElement("img");
+    photo.src = user.avatar;
+    photo.alt = "";
+    picture.appendChild(photo);
+  } else {
+    picture.textContent = (user.name || user.email || "?").trim().split(/\s+/).map(function (part) { return part.charAt(0); }).join("").slice(0, 2).toUpperCase();
+  }
+  const name = document.createElement("p");
+  name.className = "profile-menu__name";
+  name.textContent = user.name || "";
+  const email = document.createElement("p");
+  email.className = "profile-menu__email";
+  email.textContent = user.email || "";
+  const list = document.createElement("ul");
+  list.className = "profile-menu__list";
+  [["Projects", "my-profile.html"], ["Help", "privacy.html#contact"], ["Policy", "privacy.html"], ["Settings", "settings.html"]].forEach(function (item) {
+    const row = document.createElement("li");
+    const anchor = document.createElement("a");
+    anchor.href = item[1];
+    anchor.textContent = item[0];
+    row.appendChild(anchor);
+    list.appendChild(row);
+  });
+  const out = document.createElement("button");
+  out.type = "button";
+  out.className = "profile-menu__signout";
+  out.textContent = "Sign out";
+  out.addEventListener("click", function () { signOutUser(getUser()); });
+  panel.append(picture, name, email, list, out);
+}
+
+// On every page: the header link says Log In (signed-in people use the profile menu to sign out)
 function setupHeaderLink() {
   const link = document.getElementById("auth-link");
   if (!link) return;
@@ -317,18 +390,10 @@ function setupHeaderLink() {
     }
     link.textContent = "Log out";
     link.title = "Signed in as " + user.email;
-    link.addEventListener("click", async function (event) {
+    link.hidden = Boolean(document.getElementById("profile-link"));   // the profile menu has Sign out, so the text link only stays on pages without that icon
+    link.addEventListener("click", function (event) {
       event.preventDefault();
-      clearUser();
-      if (user.cloud) {                                  // also end the cloud session (but never get stuck waiting)
-        try {
-          const auth = await Promise.race([loadFirebase(), new Promise(function (resolve) { setTimeout(resolve, 3000); })]);
-          if (auth) await auth.signOut();
-        } catch (error) {
-          console.error(error);
-        }
-      }
-      window.location.reload();
+      signOutUser(user);
     });
   }
 }
